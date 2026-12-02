@@ -1,23 +1,22 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { CategoryPanel } from "./components/CategoryPanel.jsx";
-import { Header } from "./components/Header.jsx";
-import { useCategoryPanel } from "./hooks/useCategoryPanel.js";
-import "./Login.css";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CategoryPanel } from './components/CategoryPanel.jsx';
+import { Header } from './components/Header.jsx';
+import { useCategoryPanel } from './hooks/useCategoryPanel.js';
+import './Login.css';
 
 const accountLinks = [
-  { to: "/login/email", label: "이름으로 로그인", variant: "login" },
-  { to: "/signup", label: "이메일로 회원가입", variant: "signup" },
+  { to: '/login/email', label: '이름으로 로그인', variant: 'login' },
+  { to: '/signup', label: '이메일로 회원가입', variant: 'signup' },
 ];
 
-export function AuthLayout({ accountActions, className = "", children }) {
-  const { activeCategory, toggleCategory, handleCategoryKeyDown } =
-    useCategoryPanel();
+export function AuthLayout({ accountActions, className = '', children }) {
+  const { activeCategory, toggleCategory, handleCategoryKeyDown } = useCategoryPanel();
 
   return (
     <div className="storefront auth-page" onKeyDown={handleCategoryKeyDown}>
       <Header
-        links={{ best: "/#outfits", outfits: "/#outfits" }}
+        links={{ best: '/#outfits' }}
         activeCategory={activeCategory}
         onCategoryClick={toggleCategory}
         accountActions={accountActions}
@@ -69,14 +68,7 @@ export function LoginScreen({ accountActions }) {
   );
 }
 
-export function PasswordField({
-  id,
-  label,
-  error,
-  markRequired,
-  required,
-  ...props
-}) {
+export function PasswordField({ id, label, error, markRequired, required, ...props }) {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -89,7 +81,7 @@ export function PasswordField({
         <input
           {...props}
           id={id}
-          type={visible ? "text" : "password"}
+          type={visible ? 'text' : 'password'}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
@@ -123,24 +115,24 @@ export function PasswordField({
 }
 
 function Login({ accountActions }) {
-  const [login, setLogin] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [login, setLogin] = useState('');
+  const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
 
   const handleLogin = async (event) => {
     event.preventDefault();
     const name = login.trim();
     if (name.length < 2 || name.length > 20) {
-      setMessage("이름은 2자 이상 20자 이하로 입력해주세요.");
+      setMessage('이름은 2자 이상 20자 이하로 입력해주세요.');
       return;
     }
     try {
-      const response = await fetch("http://localhost:8080/login", {
-        method: "POST",
+      const response = await fetch('http://localhost:8080/login', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
-        credentials: "include",
+        credentials: 'include',
         body: new URLSearchParams({
           username: name,
           password: password,
@@ -148,14 +140,14 @@ function Login({ accountActions }) {
       });
 
       if (response.ok) {
-        window.location.href = "/";
+        window.location.href = '/';
       } else if (response.status === 401) {
-        setMessage("로그인 정보가 올바르지 않습니다.");
+        setMessage('로그인 정보가 올바르지 않습니다.');
       } else {
-        setMessage("로그인에 실패했습니다. 다시 시도해주세요.");
+        setMessage('로그인에 실패했습니다. 다시 시도해주세요.');
       }
     } catch {
-      setMessage("로그인 중 오류가 발생했습니다.");
+      setMessage('로그인 중 오류가 발생했습니다.');
     }
   };
 

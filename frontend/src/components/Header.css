@@ -37,7 +37,11 @@
 }
 
 .site-header-brand {
-  font: 800 21px/24px Paperlogy, Pretendard, system-ui, sans-serif;
+  font:
+    800 21px/24px Paperlogy,
+    Pretendard,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.04em;
 }
 
@@ -97,7 +101,11 @@
 .site-header-categories {
   gap: 8px 26px;
   color: #1f1f1f;
-  font: 500 15px/22px Paperlogy, Pretendard, Arial, sans-serif;
+  font:
+    500 15px/22px Paperlogy,
+    Pretendard,
+    Arial,
+    sans-serif;
 }
 
 .site-header-categories [data-category] {

@@ -34,7 +34,10 @@
 }
 
 .intro h1 {
-  font: 500 25px/24px Pretendard, system-ui, sans-serif;
+  font:
+    500 25px/24px Pretendard,
+    system-ui,
+    sans-serif;
 }
 
 .intro p {
@@ -56,7 +59,10 @@
   border-radius: 10px;
   background: #000;
   color: #fff;
-  font: 700 17px/24px Pretendard, system-ui, sans-serif;
+  font:
+    700 17px/24px Pretendard,
+    system-ui,
+    sans-serif;
   text-decoration: none;
 }
 
@@ -66,7 +72,10 @@
 
 .outfits h2 {
   margin-bottom: 26px;
-  font: 800 30px/24px Pretendard, system-ui, sans-serif;
+  font:
+    800 30px/24px Pretendard,
+    system-ui,
+    sans-serif;
 }
 
 .outfit-grid {

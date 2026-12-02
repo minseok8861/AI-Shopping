@@ -6,7 +6,15 @@ import { SearchBox } from '../components/SearchBox.jsx';
 import { useCategoryPanel } from '../hooks/useCategoryPanel.js';
 import './WomenScreen.css';
 
-const relatedDressTerms = ['롱원피스', '여자 하객룩 원피스', '미니원피스', '여름원피스', '니트원피스', '가을원피스', '레이어드 원피스'];
+const relatedDressTerms = [
+  '롱원피스',
+  '여자 하객룩 원피스',
+  '미니원피스',
+  '여름원피스',
+  '니트원피스',
+  '가을원피스',
+  '레이어드 원피스',
+];
 
 export function SearchScreen({ accountActions }) {
   const [params] = useSearchParams();
@@ -16,7 +24,7 @@ export function SearchScreen({ accountActions }) {
   return (
     <div className="storefront" onKeyDown={handleCategoryKeyDown}>
       <Header
-        links={{ home: '/', best: '/#outfits', outfits: '/#outfits' }}
+        links={{ home: '/', best: '/#outfits' }}
         activeCategory={activeCategory}
         onCategoryClick={toggleCategory}
         accountActions={accountActions}
@@ -28,7 +36,9 @@ export function SearchScreen({ accountActions }) {
           {query.includes('원피스') && (
             <nav className="search-related" aria-label="연관 검색어">
               {relatedDressTerms.map((term) => (
-                <Link key={term} to={{ search: new URLSearchParams({ q: term }).toString() }}>{term}</Link>
+                <Link key={term} to={{ search: new URLSearchParams({ q: term }).toString() }}>
+                  {term}
+                </Link>
               ))}
             </nav>
           )}
@@ -37,9 +47,12 @@ export function SearchScreen({ accountActions }) {
           <>
             <aside className="women-catalog-sidebar search-catalog-filters">
               <h1>필터</h1>
-              <ul><li>필터1</li><li>필터2</li></ul>
+              <ul>
+                <li>필터1</li>
+                <li>필터2</li>
+              </ul>
             </aside>
-            <CatalogResults key={query} label={`${query} 검색 결과`} />
+            <CatalogResults key={query} label={`${query} 검색 결과`} keyword={query} />
           </>
         )}
         <CategoryPanel activeCategory={activeCategory} />

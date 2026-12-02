@@ -6,7 +6,11 @@
   padding: 23px calc(var(--page-gutter) - 1px);
   border: 1px solid #dadada;
   background: #fff;
-  font: 400 18px/24px Paperlogy, Pretendard, system-ui, sans-serif;
+  font:
+    400 18px/24px Paperlogy,
+    Pretendard,
+    system-ui,
+    sans-serif;
   letter-spacing: 0.08em;
 }
 

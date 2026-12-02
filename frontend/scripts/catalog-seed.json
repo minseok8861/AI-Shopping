@@ -1,0 +1,532 @@
+[
+  {
+    "productName": "싱글 맥 코트",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "BEIGE",
+    "price": 159000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT001.jpg"
+  },
+  {
+    "productName": "크롭 울 블루종",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "CHARCOAL",
+    "price": 99000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT002.jpg"
+  },
+  {
+    "productName": "릴렉스드 오버핏 블레이저",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 109000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT003.jpg"
+  },
+  {
+    "productName": "캔버스 워크 자켓",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "BEIGE",
+    "price": 89000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT004.jpg"
+  },
+  {
+    "productName": "데님 트러커 자켓",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "BLUE",
+    "price": 79000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT005.jpg"
+  },
+  {
+    "productName": "퀼팅 라이너 자켓",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "KHAKI",
+    "price": 69000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT006.jpg"
+  },
+  {
+    "productName": "투웨이 후드 집업",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "GRAY",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT007.jpg"
+  },
+  {
+    "productName": "나일론 윈드브레이커",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "OLIVE",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT008.jpg"
+  },
+  {
+    "productName": "비건 레더 블루종",
+    "category": "OUTER",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 99000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/OUT009.jpg"
+  },
+  {
+    "productName": "헤비웨이트 무지 반팔 티셔츠",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "WHITE",
+    "price": 19000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP001.jpg"
+  },
+  {
+    "productName": "헤비웨이트 무지 반팔 티셔츠",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "CHARCOAL",
+    "price": 19000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP002.jpg"
+  },
+  {
+    "productName": "레이어드 롱슬리브",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "WHITE",
+    "price": 24000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP003.jpg"
+  },
+  {
+    "productName": "골지 슬리브리스 탑",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 19000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP004.jpg"
+  },
+  {
+    "productName": "옥스포드 오버핏 셔츠",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "SKY_BLUE",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP005.jpg"
+  },
+  {
+    "productName": "스트라이프 오버핏 셔츠",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "SKY_BLUE",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP006.jpg"
+  },
+  {
+    "productName": "샴브레이 셔츠",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "BLUE",
+    "price": 45000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP007.jpg"
+  },
+  {
+    "productName": "체크 플란넬 셔츠",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "BURGUNDY",
+    "price": 45000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP008.jpg"
+  },
+  {
+    "productName": "크루넥 니트 풀오버",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "CHARCOAL",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP009.jpg"
+  },
+  {
+    "productName": "네이비 하프집업 니트",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "NAVY",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP010.jpg"
+  },
+  {
+    "productName": "브이넥 니트 가디건",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "BURGUNDY",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP011.jpg"
+  },
+  {
+    "productName": "니트 베스트",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "OLIVE",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP012.jpg"
+  },
+  {
+    "productName": "무지 헤비웨이트 맨투맨",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "GRAY",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP013.jpg"
+  },
+  {
+    "productName": "그래픽 맨투맨",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "GRAY",
+    "price": 45000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP014.jpg"
+  },
+  {
+    "productName": "네이비 오버핏 후드 티셔츠",
+    "category": "TOP",
+    "gender": "UNISEX",
+    "color": "NAVY",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/TOP015.jpg"
+  },
+  {
+    "productName": "와이드 생지 데님 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "INDIGO",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM001.jpg"
+  },
+  {
+    "productName": "스트레이트 데님 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "BLUE",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM002.jpg"
+  },
+  {
+    "productName": "워싱 와이드 데님 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "CHARCOAL",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM003.jpg"
+  },
+  {
+    "productName": "카펜터 데님 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "BLUE",
+    "price": 69000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM004.jpg"
+  },
+  {
+    "productName": "투턱 와이드 슬랙스",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "CHARCOAL",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM005.jpg"
+  },
+  {
+    "productName": "세미 와이드 슬랙스",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM006.jpg"
+  },
+  {
+    "productName": "원턱 치노 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "BEIGE",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM007.jpg"
+  },
+  {
+    "productName": "퍼티그 코튼 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "KHAKI",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM008.jpg"
+  },
+  {
+    "productName": "파라슈트 나일론 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "GRAY",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM009.jpg"
+  },
+  {
+    "productName": "코튼 카고 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "KHAKI",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM010.jpg"
+  },
+  {
+    "productName": "와이드 스웨트 팬츠",
+    "category": "BOTTOM",
+    "gender": "UNISEX",
+    "color": "GRAY",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/BTM011.jpg"
+  },
+  {
+    "productName": "로우라이즈 데님 미니스커트",
+    "category": "BOTTOM",
+    "gender": "WOMEN",
+    "color": "INDIGO",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SKT001.jpg"
+  },
+  {
+    "productName": "플리츠 미니스커트",
+    "category": "BOTTOM",
+    "gender": "WOMEN",
+    "color": "CHARCOAL",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SKT002.jpg"
+  },
+  {
+    "productName": "코튼 H라인 롱 스커트",
+    "category": "BOTTOM",
+    "gender": "WOMEN",
+    "color": "BEIGE",
+    "price": 45000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SKT003.jpg"
+  },
+  {
+    "productName": "나일론 카고 롱 스커트",
+    "category": "BOTTOM",
+    "gender": "WOMEN",
+    "color": "KHAKI",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SKT004.jpg"
+  },
+  {
+    "productName": "데님 롱 스커트",
+    "category": "BOTTOM",
+    "gender": "WOMEN",
+    "color": "BLUE",
+    "price": 59000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SKT005.jpg"
+  },
+  {
+    "productName": "니트 저지 롱 스커트",
+    "category": "BOTTOM",
+    "gender": "WOMEN",
+    "color": "BLACK",
+    "price": 39000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SKT006.jpg"
+  },
+  {
+    "productName": "슬리브리스 롱 원피스",
+    "category": "DRESS",
+    "gender": "WOMEN",
+    "color": "BLACK",
+    "price": 49000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/DRS001.jpg"
+  },
+  {
+    "productName": "데님 오버롤 원피스",
+    "category": "DRESS",
+    "gender": "WOMEN",
+    "color": "INDIGO",
+    "price": 79000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/DRS002.jpg"
+  },
+  {
+    "productName": "브이넥 피나포어 원피스",
+    "category": "DRESS",
+    "gender": "WOMEN",
+    "color": "CHARCOAL",
+    "price": 69000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/DRS003.jpg"
+  },
+  {
+    "productName": "오버핏 셔츠형 롱 원피스",
+    "category": "DRESS",
+    "gender": "WOMEN",
+    "color": "BEIGE",
+    "price": 69000,
+    "size": "M",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/DRS004.jpg"
+  },
+  {
+    "productName": "캔버스 스니커즈",
+    "category": "SHOES",
+    "gender": "UNISEX",
+    "color": "WHITE",
+    "price": 49000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO001.jpg"
+  },
+  {
+    "productName": "캔버스 스니커즈",
+    "category": "SHOES",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 49000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO002.jpg"
+  },
+  {
+    "productName": "로우탑 코트 스니커즈",
+    "category": "SHOES",
+    "gender": "UNISEX",
+    "color": "WHITE",
+    "price": 59000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO003.jpg"
+  },
+  {
+    "productName": "로우탑 코트 스니커즈",
+    "category": "SHOES",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 59000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO004.jpg"
+  },
+  {
+    "productName": "더비 슈즈",
+    "category": "SHOES",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 69000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO005.jpg"
+  },
+  {
+    "productName": "페니 로퍼",
+    "category": "SHOES",
+    "gender": "UNISEX",
+    "color": "BLACK",
+    "price": 69000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO006.jpg"
+  },
+  {
+    "productName": "양털 앵클부츠",
+    "category": "SHOES",
+    "gender": "UNISEX",
+    "color": "CHESTNUT",
+    "price": 79000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO007.jpg"
+  },
+  {
+    "productName": "롱부츠",
+    "category": "SHOES",
+    "gender": "WOMEN",
+    "color": "BLACK",
+    "price": 99000,
+    "size": "250",
+    "stockQuantity": 10,
+    "imagePath": "/catalog/SHO008.jpg"
+  }
+]

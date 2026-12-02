@@ -10,7 +10,10 @@
   padding: 8px 12px;
   border: 1px solid transparent;
   border-radius: 4px;
-  font: 700 14px/20px Pretendard, system-ui, sans-serif;
+  font:
+    700 14px/20px Pretendard,
+    system-ui,
+    sans-serif;
   cursor: pointer;
 }
 
@@ -36,13 +39,19 @@
 .ui-button-account {
   width: 96px;
   color: #000;
-  font: 300 12px/22px Pretendard, system-ui, sans-serif;
+  font:
+    300 12px/22px Pretendard,
+    system-ui,
+    sans-serif;
 }
 
 .ui-button-delete {
   width: 90px;
   color: #6a6a6a;
-  font: 400 15px/22px Pretendard, system-ui, sans-serif;
+  font:
+    400 15px/22px Pretendard,
+    system-ui,
+    sans-serif;
 }
 
 .ui-button:disabled {

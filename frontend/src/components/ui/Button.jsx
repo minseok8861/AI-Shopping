@@ -9,7 +9,11 @@ const variantClasses = {
 
 export function Button({ variant = 'white', type = 'button', className = '', children, ...props }) {
   return (
-    <button {...props} type={type} className={`ui-button ${variantClasses[variant] ?? ''} ${className}`}>
+    <button
+      {...props}
+      type={type}
+      className={`ui-button ${variantClasses[variant] ?? ''} ${className}`}
+    >
       {children}
     </button>
   );

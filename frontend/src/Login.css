@@ -98,7 +98,6 @@
   width: clamp(16px, 2.08vw, 30px);
 }
 
-
 .login-form-page.storefront-main {
   padding-top: clamp(28px, 12vh, 132px);
 }

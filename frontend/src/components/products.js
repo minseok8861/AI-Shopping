@@ -60,4 +60,3 @@ export const products = [
 ];
 
 export const numberFormat = new Intl.NumberFormat('ko-KR');
-

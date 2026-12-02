@@ -5,6 +5,7 @@ import Signup from './SIgnup.jsx';
 import Account from './Account.jsx';
 import { Button } from './components/ui/index.js';
 import { HomeScreen } from './screens/HomeScreen.jsx';
+import { AIStylistScreen } from './screens/AIStylistScreen.jsx';
 import { WomenScreen } from './screens/WomenScreen.jsx';
 import { SearchScreen } from './screens/SearchScreen.jsx';
 import { ProductDetailScreen } from './screens/ProductDetailScreen.jsx';
@@ -58,19 +59,23 @@ function Storefront({ Screen = HomeScreen }) {
 
   return (
     <Screen
-      accountActions={member ? (
-        <>
-          <span>환영합니다!</span>
-          <Link to="/account" className="site-header-account ui-button ui-button-account">내 정보 관리</Link>
-          <Button variant="account" className="site-header-account" onClick={handleLogout}>
-            로그아웃
-          </Button>
-        </>
-      ) : (
-        <Link to="/login" className="site-header-account ui-button ui-button-account">
-          로그인 / 회원가입
-        </Link>
-      )}
+      accountActions={
+        member ? (
+          <>
+            <span>환영합니다!</span>
+            <Link to="/account" className="site-header-account ui-button ui-button-account">
+              내 정보 관리
+            </Link>
+            <Button variant="account" className="site-header-account" onClick={handleLogout}>
+              로그아웃
+            </Button>
+          </>
+        ) : (
+          <Link to="/login" className="site-header-account ui-button ui-button-account">
+            로그인 / 회원가입
+          </Link>
+        )
+      }
     />
   );
 }
@@ -91,17 +96,23 @@ export default function App() {
     const key = JSON.stringify([product.id, color, size]);
     setCartItems((items) => {
       const existing = items.find((item) => item.key === key);
+      if ((existing?.quantity ?? 0) + quantity > (product.stockQuantity ?? Infinity)) return items;
       if (!existing) return [...items, { key, product, color, size, quantity }];
-      return items.map((item) => item === existing
-        ? { ...item, quantity: item.quantity + quantity }
-        : item);
+      return items.map((item) =>
+        item === existing ? { ...item, product, quantity: item.quantity + quantity } : item,
+      );
     });
   }
 
   function changeCartQuantity(key, delta) {
-    setCartItems((items) => items.map((item) => item.key === key
-      ? { ...item, quantity: Math.max(1, item.quantity + delta) }
-      : item));
+    setCartItems((items) =>
+      items.map((item) =>
+        item.key === key &&
+        (delta <= 0 || item.quantity + delta <= (item.product.stockQuantity ?? Infinity))
+          ? { ...item, quantity: Math.max(1, item.quantity + delta) }
+          : item,
+      ),
+    );
   }
 
   function removeCartItems(keys) {
@@ -114,23 +125,34 @@ export default function App() {
       const current = items.find((item) => item.key === key);
       if (!current) return items;
       if (!items.some((item) => item.key === nextKey)) {
-        return items.map((item) => item === current ? { ...item, key: nextKey, color, size } : item);
+        return items.map((item) =>
+          item === current ? { ...item, key: nextKey, color, size } : item,
+        );
       }
-      return items.filter((item) => item !== current).map((item) => item.key === nextKey
-        ? { ...item, quantity: item.quantity + current.quantity }
-        : item);
+      return items
+        .filter((item) => item !== current)
+        .map((item) =>
+          item.key === nextKey ? { ...item, quantity: item.quantity + current.quantity } : item,
+        );
     });
   }
 
   return (
     <BrowserRouter>
-      <CartContext.Provider value={{ cartItems, addToCart, changeCartQuantity, removeCartItems, changeCartOptions }}>
+      <CartContext.Provider
+        value={{ cartItems, addToCart, changeCartQuantity, removeCartItems, changeCartOptions }}
+      >
         <ProductLikesContext.Provider value={{ likesById, setLikesById }}>
           <Routes>
             <Route path="/" element={<Storefront />} />
-            <Route path="/women/all" element={<Storefront Screen={WomenScreen} />} />
+            <Route path="/ai-stylist" element={<Storefront Screen={AIStylistScreen} />} />
+            <Route path="/women/:category" element={<Storefront Screen={WomenScreen} />} />
+            <Route path="/men/:category" element={<Storefront Screen={WomenScreen} />} />
             <Route path="/search" element={<Storefront Screen={SearchScreen} />} />
-            <Route path="/products/:productId" element={<Storefront Screen={ProductDetailScreen} />} />
+            <Route
+              path="/products/:productId"
+              element={<Storefront Screen={ProductDetailScreen} />}
+            />
             <Route path="/cart" element={<Storefront Screen={CartScreen} />} />
             <Route path="/login" element={<Storefront Screen={LoginScreen} />} />
             <Route path="/login/email" element={<Storefront Screen={Login} />} />

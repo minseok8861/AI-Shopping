@@ -4,7 +4,7 @@ export function useCategoryPanel() {
   const [activeCategory, setActiveCategory] = useState(null);
 
   function toggleCategory(category) {
-    setActiveCategory((current) => current === category ? null : category);
+    setActiveCategory((current) => (current === category ? null : category));
   }
 
   function handleCategoryKeyDown(event) {

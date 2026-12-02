@@ -52,15 +52,42 @@ export function SearchBox({ initialQuery = '', showSuggestions = false }) {
         if (event.key === 'Escape') setExpandedAt(null);
       }}
     >
-      <form className="site-header-search" role="search" aria-label={showSuggestions ? '상단 상품 검색' : '결과 내 상품 검색'}
-        onSubmit={(event) => { event.preventDefault(); search(query); }}>
-        <input type="search" aria-label="검색어" required value={query}
-          onFocus={() => { if (showSuggestions) { setRecent(readRecent()); setExpandedAt(key); } }}
-          onClick={() => { if (showSuggestions) setExpandedAt(key); }}
-          onChange={(event) => setQuery(event.target.value)} />
+      <form
+        className="site-header-search"
+        role="search"
+        aria-label={showSuggestions ? '상단 상품 검색' : '결과 내 상품 검색'}
+        onSubmit={(event) => {
+          event.preventDefault();
+          search(query);
+        }}
+      >
+        <input
+          type="search"
+          aria-label="검색어"
+          required
+          value={query}
+          onFocus={() => {
+            if (showSuggestions) {
+              setRecent(readRecent());
+              setExpandedAt(key);
+            }
+          }}
+          onClick={() => {
+            if (showSuggestions) setExpandedAt(key);
+          }}
+          onChange={(event) => setQuery(event.target.value)}
+        />
         <button type="submit" aria-label="상품 검색">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"
-            fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+          >
             <path d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm-1.3 3.2 3.3 3.3" />
           </svg>
         </button>
@@ -71,16 +98,27 @@ export function SearchBox({ initialQuery = '', showSuggestions = false }) {
           <ul className="search-recent">
             {recent.map((term) => (
               <li key={term}>
-                <button type="button" onClick={() => search(term)}>{term}</button>
-                <button type="button" aria-label={`${term} 삭제`}
-                  onClick={() => updateRecent(recent.filter((item) => item !== term))}>×</button>
+                <button type="button" onClick={() => search(term)}>
+                  {term}
+                </button>
+                <button
+                  type="button"
+                  aria-label={`${term} 삭제`}
+                  onClick={() => updateRecent(recent.filter((item) => item !== term))}
+                >
+                  ×
+                </button>
               </li>
             ))}
           </ul>
           <h2>인기 검색어</h2>
           <ol className="search-popular">
             {popular.map((term) => (
-              <li key={term}><button type="button" onClick={() => search(term)}>{term}</button></li>
+              <li key={term}>
+                <button type="button" onClick={() => search(term)}>
+                  {term}
+                </button>
+              </li>
             ))}
           </ol>
         </section>

@@ -8,6 +8,10 @@ const variantClasses = {
 
 export function TextInput({ variant = 'white', type = 'text', className = '', ...props }) {
   return (
-    <input {...props} type={type} className={`ui-text-input ${variantClasses[variant] ?? ''} ${className}`} />
+    <input
+      {...props}
+      type={type}
+      className={`ui-text-input ${variantClasses[variant] ?? ''} ${className}`}
+    />
   );
 }

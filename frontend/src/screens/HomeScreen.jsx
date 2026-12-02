@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CategoryPanel } from '../components/CategoryPanel.jsx';
 import { Header } from '../components/Header.jsx';
 import { useCategoryPanel } from '../hooks/useCategoryPanel.js';
@@ -15,7 +16,7 @@ export function HomeScreen({ accountActions }) {
   return (
     <div className="storefront" onKeyDown={handleCategoryKeyDown}>
       <Header
-        links={{ home: './', best: '#outfits', outfits: '#outfits' }}
+        links={{ home: './', best: '#outfits' }}
         activeCategory={activeCategory}
         onCategoryClick={toggleCategory}
         accountActions={accountActions}
@@ -24,8 +25,10 @@ export function HomeScreen({ accountActions }) {
       <main className="storefront-main">
         <section className="intro">
           <h1>당신의 취향, 온도를 읽다.</h1>
-          <p>오늘의 기분부터 나만의 스타일 <span>발견까지.</span></p>
-          <a href="#outfits">AI 코디네이터 시작하기</a>
+          <p>
+            오늘의 기분부터 나만의 스타일 <span>발견까지.</span>
+          </p>
+          <Link to="/ai-stylist">AI 코디네이터 시작하기</Link>
         </section>
         <section id="outfits" className="outfits">
           <h2>오늘의 코디 추천</h2>

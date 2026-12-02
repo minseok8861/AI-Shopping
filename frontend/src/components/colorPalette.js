@@ -46,6 +46,4 @@ export const colorPalette = {
   실버: '#C5C7C9',
 };
 
-export const colorNames = Object.fromEntries(
-  Object.keys(colorPalette).map((name) => [name, name]),
-);
+export const colorNames = Object.fromEntries(Object.keys(colorPalette).map((name) => [name, name]));

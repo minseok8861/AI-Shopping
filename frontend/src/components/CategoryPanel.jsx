@@ -1,23 +1,27 @@
 import { Link } from 'react-router-dom';
-import { womenCategories } from './categories.js';
+import { categoryLabels, categoryPath, menCategories, womenCategories } from './categories.js';
 import './CategoryPanel.css';
 
 const categories = {
   women: womenCategories,
-  men: ['ALL', '아우터', '상의', '하의', '액세서리'],
+  men: menCategories,
 };
 
-export function CategoryPanel({ activeCategory, onWomenAllClick }) {
+export function CategoryPanel({ activeCategory, onCategorySelect }) {
   return (
-    <div id="category-panel" className="category-panel" data-category={activeCategory}
-      hidden={!activeCategory}>
+    <div
+      id="category-panel"
+      className="category-panel"
+      data-category={activeCategory}
+      hidden={!activeCategory}
+    >
       {activeCategory && (
         <ul aria-label={activeCategory === 'women' ? '여성 상품 분류' : '남성 상품 분류'}>
           {categories[activeCategory].map((category) => (
             <li key={category}>
-              {activeCategory === 'women' && category === 'ALL'
-                ? <Link to="/women/all" onClick={onWomenAllClick}>ALL</Link>
-                : category}
+              <Link to={categoryPath(activeCategory, category)} onClick={onCategorySelect}>
+                {categoryLabels[category]}
+              </Link>
             </li>
           ))}
         </ul>

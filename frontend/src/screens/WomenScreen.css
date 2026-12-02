@@ -17,7 +17,10 @@
   margin: 0;
   padding-bottom: 22px;
   border-bottom: 2px solid #000;
-  font: 600 18px/24px Pretendard, system-ui, sans-serif;
+  font:
+    600 18px/24px Pretendard,
+    system-ui,
+    sans-serif;
 }
 
 .women-catalog-sidebar ul {
@@ -29,6 +32,15 @@
   color: #555;
   font-size: 14px;
   line-height: 24px;
+}
+
+.women-catalog-sidebar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.women-catalog-sidebar a:hover {
+  text-decoration: underline;
 }
 
 .women-catalog-sidebar [aria-current] {
@@ -73,6 +85,13 @@
   position: absolute;
   inset: 0;
   content: '';
+}
+
+.women-product-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .women-product-media {
