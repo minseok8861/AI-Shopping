@@ -67,12 +67,39 @@ public class ProductController {
   public Page<ProductResponseDto> getProductsByFilters(
       @RequestParam(required = false) String gender,
       @RequestParam(required = false) String category,
+      @RequestParam(required = false) String subCategory,
+      @RequestParam(required = false) String fit,
+      @RequestParam(required = false) String pattern,
+      @RequestParam(required = false) String length,
+      @RequestParam(required = false) String sleeveLength,
+      @RequestParam(required = false) String neckline,
+      @RequestParam(required = false) Integer minPrice,
+      @RequestParam(required = false) Integer maxPrice,
       @RequestParam(required = false) String color,
       @RequestParam(required = false) String size,
+      @RequestParam(required = false) Boolean inStock,
+      @RequestParam(required = false) String keyword,
       @RequestParam(defaultValue = "0") int page,
       @RequestParam(defaultValue = "10") int pageSize,
       @RequestParam(defaultValue = "latest") String sort) {
-    return productService.getProductsByFilters(gender, category, color, size, page, pageSize, sort);
+    return productService.getProductsByFilters(
+        gender,
+        category,
+        subCategory,
+        fit,
+        pattern,
+        length,
+        sleeveLength,
+        neckline,
+        minPrice,
+        maxPrice,
+        color,
+        size,
+        inStock,
+        keyword,
+        page,
+        pageSize,
+        sort);
   }
 
   @GetMapping("/sort")
