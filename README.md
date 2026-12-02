@@ -4,7 +4,7 @@ Java 21, Spring Boot 4.1.0, PostgreSQL과 React/Vite를 사용하는 프로젝�
 
 ## 로컬 환경 설정
 
-현재는 카탈로그 연동의 2단계인 상품·옵션 모델과 API까지 반영된 상태입니다. DB 생성·스키마 초기화는 3단계, 상품 데이터·이미지 등록은 4단계에서 추가합니다. 아래 실행 명령은 새 `product`·`product_variant` 구조와 회원 테이블이 준비된 DB를 전제로 합니다. 기존 단일 상품 테이블에서는 실행할 수 없습니다.
+현재는 카탈로그 연동의 3단계인 PostgreSQL 스키마와 초기화 도구까지 반영된 상태입니다. 상품 데이터·이미지 등록은 4단계에서 추가합니다. [로컬 DB 준비 안내](docs/local-database.md)에 따라 DB를 초기화한 뒤 실행합니다. 기존 단일 상품 테이블은 백업 후 명시적으로 교체해야 합니다.
 
 필요한 도구는 JDK 21, PostgreSQL, Node.js와 npm입니다. Gradle은 저장소의 Wrapper를 사용합니다.
 
@@ -36,7 +36,7 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 .\gradlew.bat bootRun --args='--spring.profiles.active=local'
 ```
 
-DB와 계정은 미리 생성돼 있어야 합니다. `ddl-auto=validate`는 기존 테이블 구조를 확인하며 테이블을 생성하거나 변경하지 않습니다. 아직 스키마가 준비되지 않은 DB에서는 기동이 실패합니다.
+DB와 계정은 미리 생성돼 있어야 합니다. `scripts/initialize-local-database.ps1`이 회원·상품·옵션 테이블을 준비합니다. `ddl-auto=validate`는 기존 테이블 구조를 확인하며 테이블을 생성하거나 변경하지 않습니다. 아직 스키마가 준비되지 않은 DB에서는 기동이 실패합니다.
 
 프론트엔드는 별도 터미널에서 실행합니다.
 
@@ -56,7 +56,7 @@ npm run dev
 .\gradlew.bat test
 ```
 
-상품 데이터 50개·옵션 53개는 테스트 fixture로만 등록됩니다. 실제 PostgreSQL에 등록되거나 이미지 파일이 복사되지는 않습니다. PostgreSQL의 실제 스키마와 정적 이미지 동작은 이후 단계에서 검증합니다.
+상품 데이터 50개·옵션 53개는 테스트 fixture로만 등록됩니다. 실제 PostgreSQL에 등록되거나 이미지 파일이 복사되지는 않습니다. PostgreSQL 초기화·회원 보존·롤백·백업 복원 검증은 [DB 안내](docs/local-database.md)의 `scripts/test-local-database.ps1`로 재실행할 수 있습니다. 정적 이미지 동작은 4단계에서 검증합니다.
 
 ## 상품 API
 
