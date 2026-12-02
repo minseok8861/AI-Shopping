@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../hooks/useCart.js';
 import { Button } from './ui/index.js';
 import { SearchBox } from './SearchBox.jsx';
@@ -54,6 +54,13 @@ export function Header({
                 </>
               );
 
+              if (key === 'outfits') {
+                return (
+                  <NavLink key={key} to="/ai-stylist" data-utility={key}>
+                    {content}
+                  </NavLink>
+                );
+              }
               if (links[key]) return <a key={key} href={links[key]} data-utility={key}>{content}</a>;
               if (key === 'cart' && cart) return <Link key={key} to="/cart" data-utility={key}>{content}</Link>;
               if (showUnavailableActions) {

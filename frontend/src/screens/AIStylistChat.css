@@ -1,0 +1,174 @@
+.ai-chat {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 933fr) minmax(0, 412fr);
+  gap: 25px;
+  width: min(calc(100% - 2 * var(--page-gutter)), 1370px);
+  margin: 8px auto 60px;
+  font-family: Pretendard, system-ui, sans-serif;
+}
+
+.ai-chat > .category-panel {
+  z-index: 1;
+}
+
+.ai-chat-panel,
+.ai-chat-recommendation {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 776px;
+  border: 1px solid var(--stylist-outline);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.ai-chat-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 26px 29px 25px;
+}
+
+.ai-chat-heading {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #e8e8e8;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.ai-chat-heading h1,
+.ai-chat-recommendation h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.ai-chat-heading p,
+.ai-chat-recommendation p {
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.ai-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  min-height: 0;
+  padding: 45px 6px 24px 0;
+  overflow-y: auto;
+}
+
+.ai-chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  min-width: 0;
+}
+
+.ai-chat-avatar {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d9d9d9;
+  font-size: 5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ai-chat-bubble {
+  box-sizing: border-box;
+  max-width: min(500px, 100% - 59px);
+  padding: 17px 19px;
+  border-radius: 20px;
+  background: #efefef;
+  font-size: 19px;
+  line-height: 25px;
+  overflow-wrap: anywhere;
+}
+
+.ai-chat-message-user {
+  justify-content: flex-end;
+}
+
+.ai-chat-message-user .ai-chat-bubble {
+  display: grid;
+  align-items: center;
+  min-height: 66px;
+  background: #e5f4fa;
+}
+
+.ai-chat-panel .ai-stylist-composer {
+  justify-self: center;
+  margin-top: 0;
+}
+
+.ai-chat-recommendation {
+  display: flex;
+  flex-direction: column;
+  padding: 27px 20px;
+}
+
+.ai-chat-occasion {
+  margin: 27px 0 10px;
+}
+
+.ai-chat-recommendation img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 369 / 219;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.ai-chat-recommendation h3 {
+  margin: 12px 0 8px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.ai-chat-recommendation .ai-chat-products {
+  align-self: center;
+  width: min(100%, 351px);
+  min-height: 60px;
+  margin-top: auto;
+  border-radius: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 850px) {
+  .ai-chat {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-chat-panel {
+    height: max(560px, 70svh);
+    padding: 24px 16px 16px;
+  }
+
+  .ai-chat-messages {
+    gap: 28px;
+    padding-top: 28px;
+  }
+
+  .ai-chat-bubble {
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .ai-chat-recommendation {
+    height: auto;
+  }
+
+  .ai-chat-recommendation .ai-chat-products {
+    margin-top: 24px;
+  }
+}
