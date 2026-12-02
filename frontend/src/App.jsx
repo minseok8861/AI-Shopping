@@ -5,6 +5,7 @@ import Signup from './SIgnup.jsx';
 import Account from './Account.jsx';
 import { Button } from './components/ui/index.js';
 import { HomeScreen } from './screens/HomeScreen.jsx';
+import { AIStylistScreen } from './screens/AIStylistScreen.jsx';
 import { WomenScreen } from './screens/WomenScreen.jsx';
 import { SearchScreen } from './screens/SearchScreen.jsx';
 import { ProductDetailScreen } from './screens/ProductDetailScreen.jsx';
@@ -128,6 +129,7 @@ export default function App() {
         <ProductLikesContext.Provider value={{ likesById, setLikesById }}>
           <Routes>
             <Route path="/" element={<Storefront />} />
+            <Route path="/ai-stylist" element={<Storefront Screen={AIStylistScreen} />} />
             <Route path="/women/all" element={<Storefront Screen={WomenScreen} />} />
             <Route path="/search" element={<Storefront Screen={SearchScreen} />} />
             <Route path="/products/:productId" element={<Storefront Screen={ProductDetailScreen} />} />
