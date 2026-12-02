@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import winterDateOutfit from '../assets/ai-stylist-winter-date.png';
+import { colorLabel, numberFormat } from '../lib/catalog.js';
 import './AIStylistChat.css';
 
 function DodoMessage({ children }) {
@@ -16,6 +16,8 @@ function DodoMessage({ children }) {
 
 export function AIStylistChat({ messages: conversation, isSending, composer, children }) {
   const messages = useRef(null);
+  const latestAnswer = conversation.findLast((message) => message.role === 'assistant' && !message.isError);
+  const recommendations = latestAnswer?.recommendations ?? [];
 
   useEffect(() => {
     const log = messages.current;
@@ -48,16 +50,22 @@ export function AIStylistChat({ messages: conversation, isSending, composer, chi
       </section>
       <aside className="ai-chat-recommendation" aria-labelledby="ai-chat-recommendation-title">
         <h2 id="ai-chat-recommendation-title">도도의 추천 코디</h2>
-        <p className="ai-chat-occasion">겨울 데이트룩</p>
-        <img
-          src={winterDateOutfit}
-          alt="울 코트와 크림색 터틀넥, 검정 슬랙스로 구성한 겨울 코디"
-        />
-        <h3>포근한 클래식 데이트룩</h3>
-        <p>코트 + 니트 + 슬랙스</p>
-        <Link className="ui-button ui-button-black ai-chat-products" to="/search?q=코트">
-          제품 보러 가기
-        </Link>
+        <div className="ai-chat-recommendation-list" aria-live="polite" aria-busy={isSending}>
+          {recommendations.length === 0 ? (
+            <p className="ai-chat-occasion">추천할 상품이 선택되면 여기에 보여드릴게요.</p>
+          ) : recommendations.map((product) => (
+            <article className="ai-chat-product" key={product.variantId}>
+              <img src={product.imageUrl} alt={product.productName} />
+              <h3>{product.productName}</h3>
+              <p>{colorLabel(product.color)} · {product.size}</p>
+              <p>{numberFormat.format(product.price)}{product.currency === 'KRW' ? '원' : ` ${product.currency}`}</p>
+              <Link className="ui-button ui-button-black ai-chat-products"
+                to={`/products/${product.productId}?${new URLSearchParams({ color: product.color })}`}>
+                제품 보러 가기
+              </Link>
+            </article>
+          ))}
+        </div>
       </aside>
     </main>
   );

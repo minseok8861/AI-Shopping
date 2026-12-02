@@ -95,3 +95,13 @@ GEMINI_MODEL=gemini-4-hydrogen
 ```
 
 Without `GEMINI_API_KEY`, the endpoint returns HTTP 503 with a setup message. Requests use `store: false`; the frontend sends recent conversation turns with each message.
+
+### 쇼핑몰 DB 상품 추천
+
+`POST /ai-stylist/chat`은 재고가 있는 DB 옵션의 상품명·분류·가격·색상·사이즈·핏·스타일/상황/계절 태그를 Gemini에 전달합니다. 기존 질문/대화 입력은 유지하며, 응답은 `reply`와 `recommendations[]`입니다. 각 추천에는 `productId`, `variantId`, `sku`, `productName`, `price`, `currency`, `color`, `size`, `stockQuantity`, `imageUrl`이 포함됩니다.
+
+Gemini는 후보의 옵션 ID를 최대 4개 선택하고, 백엔드는 후보 ID와 최신 재고를 검증해 DB 값으로 카드를 만듭니다. 같은 상품은 중복 표시하지 않습니다. 추천 중 품절되거나 존재하지 않는 옵션을 선택하면 오류로 처리하며, 조건에 맞는 추천이 없으면 빈 추천 배열을 반환할 수 있습니다. 화면 오른쪽의 고정 코디 예시는 실제 상품 카드로 대체했습니다.
+
+현재 소규모 카탈로그에서는 재고 옵션을 최대 100개까지 한 번의 Gemini 요청에 전달합니다. 상품 수가 증가하면 조건 검색으로 후보를 줄이는 기능이 필요합니다. 예산·스타일 등 자연어 조건의 판단은 Gemini가 담당하므로 복잡한 조건의 정확성은 별도 검증이 필요합니다. 사진·날씨·회원 옷장·유사도 검색은 이번 구현에 포함되지 않습니다.
+
+관련 백엔드 회귀 테스트는 `ProductRecommendationServiceTest`, 브라우저 테스트는 `cd frontend` 후 `npm run test:e2e -- ai-stylist.spec.js`로 실행합니다. 브라우저 테스트에는 실행 중인 로컬 DB/백엔드가 필요하고 Gemini 응답은 모의 처리합니다.

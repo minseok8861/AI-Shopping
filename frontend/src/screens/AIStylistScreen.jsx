@@ -51,7 +51,9 @@ export function AIStylistScreen({ accountActions }) {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || '답변을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
-      setMessages((previous) => [...previous, { role: 'assistant', text: result.reply }]);
+      setMessages((previous) => [...previous, {
+        role: 'assistant', text: result.reply, recommendations: result.recommendations ?? [],
+      }]);
     } catch (error) {
       setMessages((previous) => [
         ...previous,

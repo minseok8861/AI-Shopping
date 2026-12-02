@@ -18,11 +18,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/ai-stylist")
 @RequiredArgsConstructor
 public class AIStylistController {
-  private final GeminiChatService geminiChatService;
+  private final ProductRecommendationService recommendationService;
 
   @PostMapping("/chat")
   public ChatResponse chat(@Valid @RequestBody ChatRequest request) {
-    return new ChatResponse(geminiChatService.reply(request.message(), request.history()));
+    return recommendationService.chat(request.message(), request.history());
   }
 
   @ExceptionHandler(GeminiUnavailableException.class)
@@ -45,7 +45,7 @@ public class AIStylistController {
       @NotBlank @Pattern(regexp = "user|assistant") String role,
       @NotBlank @Size(max = 12000) String text) {}
 
-  public record ChatResponse(String reply) {}
+  public record ChatResponse(String reply, List<ProductRecommendationService.Recommendation> recommendations) {}
 
   public record ErrorResponse(String message) {}
 }
