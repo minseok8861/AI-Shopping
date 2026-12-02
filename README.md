@@ -4,14 +4,16 @@ Java 21, Spring Boot 4.1.0, PostgreSQL과 React/Vite를 사용하는 프로젝�
 
 ## 로컬 환경 설정
 
-현재는 카탈로그 연동의 5단계인 실제 상품 API와 화면 연결까지 반영된 상태입니다. 새 환경은 [로컬 DB 준비 안내](docs/local-database.md)와 [카탈로그 등록 안내](docs/catalog.md)에 따라 초기화·등록한 뒤 실행합니다. 기존 단일 상품 테이블은 백업 후 명시적으로 교체해야 합니다. 프론트 실행·검증은 [프론트 안내](docs/frontend.md)를 참고합니다.
+상품 데이터·이미지와 실제 상품 API·화면 연결을 완료했습니다. [로컬 실행 안내](docs/local-run.md)에서 이 PC의 재실행, 새 PC의 최초 설정, 환경변수와 오류 해결 방법을 순서대로 확인할 수 있습니다. [최종 검증 기록](docs/validation.md)에 테스트 결과와 남은 범위를 정리했습니다.
+
+세부 절차는 [DB 준비](docs/local-database.md), [카탈로그 등록](docs/catalog.md), [프론트 안내](docs/frontend.md)를 참고합니다. 기존 단일 상품 테이블은 백업 후 명시적으로 교체해야 합니다. `frontend/README.md`는 기존 React + Vite 원문을 유지합니다.
 
 필요한 도구는 JDK 21, PostgreSQL, Node.js와 npm입니다. 카탈로그 등록 파일 생성에는 Python 3.9 이상이 필요하며 외부 Python 패키지는 사용하지 않습니다. Gradle은 저장소의 Wrapper를 사용합니다.
 
 저장소 루트에서 실행합니다.
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 ```
 
 `.env`의 `DB_PASSWORD`를 로컬 PostgreSQL 계정의 실제 비밀번호로 바꾸고, 필요하면 URL과 사용자명도 수정합니다. `.env`는 Git에서 제외됩니다.
