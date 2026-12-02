@@ -50,4 +50,4 @@ $schemaPath = Join-Path $workspaceRoot 'sql/initialize_local.sql'
 & $psql @connection --no-psqlrc --set=ON_ERROR_STOP=1 "--set=replace_catalog=$replaceValue" --single-transaction --file=$schemaPath
 if ($LASTEXITCODE -ne 0) { throw "Schema initialization failed and was rolled back. Backup: $backupPath" }
 
-Write-Host 'Schema ready. Member data is preserved. Catalog seed data and images are added in step 4.'
+Write-Host 'Schema ready. Member data is preserved. Import catalog data separately.'

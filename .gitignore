@@ -43,3 +43,7 @@ out/
 src/main/resources/application-*.local.properties
 .runtime/
 *.log
+
+### Python catalog tools ###
+__pycache__/
+*.pyc

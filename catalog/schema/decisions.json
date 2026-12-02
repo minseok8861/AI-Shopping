@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "2.0.0",
+  "productCount": 50,
+  "variantCount": 53,
+  "imageCount": 53,
+  "groupedLegacySkus": [
+    [
+      "TOP001",
+      "TOP002"
+    ],
+    [
+      "SHO001",
+      "SHO002"
+    ],
+    [
+      "SHO003",
+      "SHO004"
+    ]
+  ],
+  "priceOwner": "product",
+  "stockOwner": "product_variant",
+  "displayAndAiCandidateUnit": [
+    "product_id",
+    "color"
+  ],
+  "candidateKeyFormat": "productCode::color",
+  "sizeOnlyDifference": "Merge into availableSizes/options; reuse imageKey and image",
+  "womenSkus": [
+    "SKT001",
+    "SKT002",
+    "SKT003",
+    "SKT004",
+    "SKT005",
+    "SKT006",
+    "DRS001",
+    "DRS002",
+    "DRS003",
+    "DRS004",
+    "SHO008"
+  ],
+  "clothingSize": "M",
+  "shoeSize": "250",
+  "stockEach": 10,
+  "imageConsistencyRule": "Options with the same productCode and color must share imageKey, imageUrl, imageSha256 and color-specific visualMetadata",
+  "noExtraAiTable": true,
+  "vectorStore": "Future feature; keyed by imageKey + image hash + model/preprocess version. No vectors generated now."
+}

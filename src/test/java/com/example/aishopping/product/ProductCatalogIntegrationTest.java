@@ -216,4 +216,20 @@ class ProductCatalogIntegrationTest {
       assertEquals(name,member.get("name").asText());assertEquals(email,member.get("email").asText());
     }
   }
+
+  @Test void all53StaticImagesMatchTheSourceHashesOverHttp() throws Exception {
+    var bundle=mapper.readTree(java.nio.file.Files.readString(java.nio.file.Path.of("catalog/catalog_bundle.json")));
+    assertEquals(53,bundle.get("assets").size());
+    try(var client=HttpClient.newHttpClient()){
+      for(var asset:bundle.get("assets")){
+        String filename=java.nio.file.Path.of(asset.get("imageFile").asText()).getFileName().toString();
+        var request=HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/catalog53/"+filename)).GET().build();
+        var response=client.send(request,HttpResponse.BodyHandlers.ofByteArray());
+        assertEquals(200,response.statusCode(),filename);
+        assertTrue(response.headers().firstValue("Content-Type").orElse("").startsWith("image/png"),filename);
+        String hash=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(response.body()));
+        assertEquals(asset.get("sha256").asText(),hash,filename);
+      }
+    }
+  }
 }

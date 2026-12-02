@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "productCode": {
+      "type": "string",
+      "pattern": "^PRD-[A-Z0-9-]+$",
+      "maxLength": 32
+    },
+    "sku": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{0,39}$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "color": {
+      "enum": [
+        "WHITE",
+        "BLACK",
+        "GRAY",
+        "CHARCOAL",
+        "BEIGE",
+        "KHAKI",
+        "OLIVE",
+        "BLUE",
+        "SKY_BLUE",
+        "NAVY",
+        "BURGUNDY",
+        "INDIGO",
+        "CHESTNUT",
+        "IVORY",
+        "GREEN"
+      ]
+    },
+    "size": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10
+    },
+    "sizeUnit": {
+      "enum": [
+        "ALPHA",
+        "MM"
+      ]
+    },
+    "stockQuantity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "imageKey": {
+      "type": "string",
+      "pattern": "^IMG-[A-Z0-9-]+$"
+    },
+    "imageUrl": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^https?://"
+        }
+      ]
+    },
+    "imageSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "visualMetadata": {
+      "type": "object",
+      "properties": {
+        "secondaryColors": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "WHITE",
+              "BLACK",
+              "GRAY",
+              "CHARCOAL",
+              "BEIGE",
+              "KHAKI",
+              "OLIVE",
+              "BLUE",
+              "SKY_BLUE",
+              "NAVY",
+              "BURGUNDY",
+              "INDIGO",
+              "CHESTNUT",
+              "IVORY",
+              "GREEN"
+            ]
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "searchKeywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "assetSource": {
+          "const": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      },
+      "required": [
+        "secondaryColors",
+        "description",
+        "details",
+        "searchKeywords",
+        "assetSource"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "productCode",
+    "sku",
+    "displayName",
+    "color",
+    "size",
+    "sizeUnit",
+    "stockQuantity",
+    "imageKey",
+    "imageUrl",
+    "imageSha256",
+    "visualMetadata"
+  ],
+  "additionalProperties": false
+}

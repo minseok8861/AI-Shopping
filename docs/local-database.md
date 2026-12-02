@@ -1,6 +1,6 @@
 # 로컬 PostgreSQL 준비
 
-초기화 도구는 PostgreSQL 17용이며, 이미 생성된 로컬 DB에 회원·상품·옵션 테이블을 준비합니다. 상품 데이터와 이미지는 4단계에서 등록하므로 지금은 빈 상품 목록이 정상입니다.
+초기화 도구는 PostgreSQL 17용이며, 이미 생성된 로컬 DB에 회원·상품·옵션 테이블을 준비합니다. 초기화 직후에는 상품 목록이 비어 있습니다. 이후 [카탈로그 등록 안내](catalog.md)에 따라 상품·이미지를 연결합니다.
 
 ## DB와 계정 생성
 
@@ -46,10 +46,10 @@ try {
 | `-PostgresBin` | `C:\Program Files\PostgreSQL\17\bin` | PostgreSQL 실행 파일 폴더 |
 | `-ReplaceCatalog` | 생략 | 기존 상품·옵션 테이블과 데이터를 삭제한 뒤 새 구조로 생성 |
 
-호스트·포트·DB·계정은 `.env`의 JDBC 접속 정보와 일치시킵니다. 예를 들어 55432 포트에서 실행 중인 로컬 PostgreSQL은 다음처럼 지정합니다.
+호스트·포트·DB·계정은 `.env`의 JDBC 접속 정보와 일치시킵니다. 예를 들어 55433 포트에서 실행 중인 로컬 PostgreSQL은 다음처럼 지정합니다.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\initialize-local-database.ps1 -DatabaseHost 127.0.0.1 -Port 55432
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\initialize-local-database.ps1 -DatabaseHost 127.0.0.1 -Port 55433
 ```
 
 도구는 접속 확인 → 전체 DB 백업 → 백업 형식 확인 → 단일 트랜잭션의 스키마 초기화 순서로 실행합니다. 백업은 Git에서 제외되는 `.runtime/backups/<DB>-<시각>-<고유값>.dump`에 저장됩니다. 실패 시 변경을 롤백하며 백업에 실패하면 스키마 변경을 시작하지 않습니다.
@@ -85,7 +85,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\initialize-loc
 `scripts/test-local-database.ps1`은 임시 DB 두 개를 생성해 다음을 확인하고, 자신이 생성한 DB만 정리합니다. 실행 계정은 `postgres` DB 접속과 `CREATEDB` 권한이 필요합니다. 인증은 위와 같이 libpq 설정을 사용합니다.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-local-database.ps1 -DatabaseHost 127.0.0.1 -Port 55432 -Username postgres
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-local-database.ps1 -DatabaseHost 127.0.0.1 -Port 55433 -Username postgres
 ```
 
 - 빈 DB의 세 테이블 생성
@@ -100,12 +100,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-local-dat
 
 ## 이 PC에서 준비한 실행 환경
 
-2026-12-02 검증에서는 기존 5432 서버와 별도로 `.runtime/postgres`에 PostgreSQL 17.6 클러스터를 만들었습니다. 주소는 `127.0.0.1:55432`, DB와 앱 계정은 `ai_shopping_local`입니다. 이 환경의 `.env`에는 생성한 접속 정보를 저장했으며 Git에서 제외했습니다. 다른 PC에서는 위 DB 생성 절차부터 진행합니다.
+이 작업 환경은 기존 서버와 별도로 `.runtime/postgres`의 PostgreSQL 17.6 클러스터를 사용합니다. 현재 주소는 `127.0.0.1:55433`, DB와 앱 계정은 `ai_shopping_local`입니다. 이 환경의 `.env`에는 생성한 접속 정보를 저장했으며 Git에서 제외했습니다. 다른 PC에서는 위 DB 생성 절차부터 진행합니다.
 
 검증 후 서버는 종료합니다. 이 PC에서 다시 실행하려면 저장소 루트에서 다음 명령으로 DB를 시작합니다.
 
 ```powershell
-& 'C:\Program Files\PostgreSQL\17\bin\pg_ctl.exe' -D .runtime/postgres -l .runtime/postgres.log -o '-h 127.0.0.1 -p 55432' -w start
+& 'C:\Program Files\PostgreSQL\17\bin\pg_ctl.exe' -D .runtime/postgres -l .runtime/postgres.log -o '-h 127.0.0.1 -p 55433' -w start
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 .\gradlew.bat bootRun --args='--spring.profiles.active=local'
 ```
@@ -116,4 +116,4 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 & 'C:\Program Files\PostgreSQL\17\bin\pg_ctl.exe' -D .runtime/postgres -m fast -w stop
 ```
 
-검증 결과: 위 PostgreSQL 회귀 시나리오 7개 통과, 일반 앱 계정의 `ddl-auto=validate` 기동 성공, 실제 DB에서 회원가입·로그인·세션 조회와 상품 저장·후보 조회·JSONB 반환·삭제 성공. HTTP 검증은 임시 18080 포트에서 수행했고, 생성한 회원·상품은 검증 후 삭제했습니다. 상품·이미지 카탈로그는 아직 등록하지 않았습니다.
+스키마 검증 결과: 위 PostgreSQL 회귀 시나리오 7개 통과, 일반 앱 계정의 `ddl-auto=validate` 기동 성공, 실제 DB에서 회원가입·로그인·세션 조회와 상품 저장·후보 조회·JSONB 반환·삭제 성공. 스키마 단계의 HTTP 검증은 임시 18080 포트에서 수행했고, 생성한 회원·상품은 검증 후 삭제했습니다. 전체 상품·이미지 카탈로그는 별도 등록 도구로 관리합니다.

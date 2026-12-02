@@ -4,9 +4,9 @@ Java 21, Spring Boot 4.1.0, PostgreSQL과 React/Vite를 사용하는 프로젝�
 
 ## 로컬 환경 설정
 
-현재는 카탈로그 연동의 3단계인 PostgreSQL 스키마와 초기화 도구까지 반영된 상태입니다. 상품 데이터·이미지 등록은 4단계에서 추가합니다. [로컬 DB 준비 안내](docs/local-database.md)에 따라 DB를 초기화한 뒤 실행합니다. 기존 단일 상품 테이블은 백업 후 명시적으로 교체해야 합니다.
+현재는 카탈로그 연동의 4단계인 상품 데이터·이미지 등록까지 반영된 상태입니다. 새 환경은 [로컬 DB 준비 안내](docs/local-database.md)와 [카탈로그 등록 안내](docs/catalog.md)에 따라 초기화·등록한 뒤 실행합니다. 기존 단일 상품 테이블은 백업 후 명시적으로 교체해야 합니다. 상품 화면의 실제 API 연동은 5단계에서 진행합니다.
 
-필요한 도구는 JDK 21, PostgreSQL, Node.js와 npm입니다. Gradle은 저장소의 Wrapper를 사용합니다.
+필요한 도구는 JDK 21, PostgreSQL, Node.js와 npm입니다. 카탈로그 등록 파일 생성에는 Python 3.9 이상이 필요하며 외부 Python 패키지는 사용하지 않습니다. Gradle은 저장소의 Wrapper를 사용합니다.
 
 저장소 루트에서 실행합니다.
 
@@ -56,7 +56,7 @@ npm run dev
 .\gradlew.bat test
 ```
 
-상품 데이터 50개·옵션 53개는 테스트 fixture로만 등록됩니다. 실제 PostgreSQL에 등록되거나 이미지 파일이 복사되지는 않습니다. PostgreSQL 초기화·회원 보존·롤백·백업 복원 검증은 [DB 안내](docs/local-database.md)의 `scripts/test-local-database.ps1`로 재실행할 수 있습니다. 정적 이미지 동작은 4단계에서 검증합니다.
+테스트는 H2의 상품 데이터와 HTTP로 제공되는 이미지 53장의 해시를 확인합니다. 실제 PostgreSQL 데이터는 테스트와 별도로 카탈로그 등록 도구로 넣습니다. PostgreSQL 초기화·회원 보존·롤백·백업 복원 검증은 [DB 안내](docs/local-database.md), 카탈로그 재등록·이미지 URL 변경 검증은 [카탈로그 안내](docs/catalog.md)를 참고합니다.
 
 ## 상품 API
 

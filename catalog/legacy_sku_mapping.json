@@ -1,0 +1,320 @@
+[
+  {
+    "legacySku": "OUT001",
+    "productCode": "PRD-OUT001",
+    "sku": "OUT001",
+    "imageKey": "IMG-OUT001"
+  },
+  {
+    "legacySku": "OUT002",
+    "productCode": "PRD-OUT002",
+    "sku": "OUT002",
+    "imageKey": "IMG-OUT002"
+  },
+  {
+    "legacySku": "OUT003",
+    "productCode": "PRD-OUT003",
+    "sku": "OUT003",
+    "imageKey": "IMG-OUT003"
+  },
+  {
+    "legacySku": "OUT004",
+    "productCode": "PRD-OUT004",
+    "sku": "OUT004",
+    "imageKey": "IMG-OUT004"
+  },
+  {
+    "legacySku": "OUT005",
+    "productCode": "PRD-OUT005",
+    "sku": "OUT005",
+    "imageKey": "IMG-OUT005"
+  },
+  {
+    "legacySku": "OUT006",
+    "productCode": "PRD-OUT006",
+    "sku": "OUT006",
+    "imageKey": "IMG-OUT006"
+  },
+  {
+    "legacySku": "OUT007",
+    "productCode": "PRD-OUT007",
+    "sku": "OUT007",
+    "imageKey": "IMG-OUT007"
+  },
+  {
+    "legacySku": "OUT008",
+    "productCode": "PRD-OUT008",
+    "sku": "OUT008",
+    "imageKey": "IMG-OUT008"
+  },
+  {
+    "legacySku": "OUT009",
+    "productCode": "PRD-OUT009",
+    "sku": "OUT009",
+    "imageKey": "IMG-OUT009"
+  },
+  {
+    "legacySku": "TOP001",
+    "productCode": "PRD-TOP001",
+    "sku": "TOP001",
+    "imageKey": "IMG-TOP001"
+  },
+  {
+    "legacySku": "TOP002",
+    "productCode": "PRD-TOP001",
+    "sku": "TOP002",
+    "imageKey": "IMG-TOP002"
+  },
+  {
+    "legacySku": "TOP003",
+    "productCode": "PRD-TOP003",
+    "sku": "TOP003",
+    "imageKey": "IMG-TOP003"
+  },
+  {
+    "legacySku": "TOP004",
+    "productCode": "PRD-TOP004",
+    "sku": "TOP004",
+    "imageKey": "IMG-TOP004"
+  },
+  {
+    "legacySku": "TOP005",
+    "productCode": "PRD-TOP005",
+    "sku": "TOP005",
+    "imageKey": "IMG-TOP005"
+  },
+  {
+    "legacySku": "TOP006",
+    "productCode": "PRD-TOP006",
+    "sku": "TOP006",
+    "imageKey": "IMG-TOP006"
+  },
+  {
+    "legacySku": "TOP007",
+    "productCode": "PRD-TOP007",
+    "sku": "TOP007",
+    "imageKey": "IMG-TOP007"
+  },
+  {
+    "legacySku": "TOP008",
+    "productCode": "PRD-TOP008",
+    "sku": "TOP008",
+    "imageKey": "IMG-TOP008"
+  },
+  {
+    "legacySku": "TOP009",
+    "productCode": "PRD-TOP009",
+    "sku": "TOP009",
+    "imageKey": "IMG-TOP009"
+  },
+  {
+    "legacySku": "TOP010",
+    "productCode": "PRD-TOP010",
+    "sku": "TOP010",
+    "imageKey": "IMG-TOP010"
+  },
+  {
+    "legacySku": "TOP011",
+    "productCode": "PRD-TOP011",
+    "sku": "TOP011",
+    "imageKey": "IMG-TOP011"
+  },
+  {
+    "legacySku": "TOP012",
+    "productCode": "PRD-TOP012",
+    "sku": "TOP012",
+    "imageKey": "IMG-TOP012"
+  },
+  {
+    "legacySku": "TOP013",
+    "productCode": "PRD-TOP013",
+    "sku": "TOP013",
+    "imageKey": "IMG-TOP013"
+  },
+  {
+    "legacySku": "TOP014",
+    "productCode": "PRD-TOP014",
+    "sku": "TOP014",
+    "imageKey": "IMG-TOP014"
+  },
+  {
+    "legacySku": "TOP015",
+    "productCode": "PRD-TOP015",
+    "sku": "TOP015",
+    "imageKey": "IMG-TOP015"
+  },
+  {
+    "legacySku": "BTM001",
+    "productCode": "PRD-BTM001",
+    "sku": "BTM001",
+    "imageKey": "IMG-BTM001"
+  },
+  {
+    "legacySku": "BTM002",
+    "productCode": "PRD-BTM002",
+    "sku": "BTM002",
+    "imageKey": "IMG-BTM002"
+  },
+  {
+    "legacySku": "BTM003",
+    "productCode": "PRD-BTM003",
+    "sku": "BTM003",
+    "imageKey": "IMG-BTM003"
+  },
+  {
+    "legacySku": "BTM004",
+    "productCode": "PRD-BTM004",
+    "sku": "BTM004",
+    "imageKey": "IMG-BTM004"
+  },
+  {
+    "legacySku": "BTM005",
+    "productCode": "PRD-BTM005",
+    "sku": "BTM005",
+    "imageKey": "IMG-BTM005"
+  },
+  {
+    "legacySku": "BTM006",
+    "productCode": "PRD-BTM006",
+    "sku": "BTM006",
+    "imageKey": "IMG-BTM006"
+  },
+  {
+    "legacySku": "BTM007",
+    "productCode": "PRD-BTM007",
+    "sku": "BTM007",
+    "imageKey": "IMG-BTM007"
+  },
+  {
+    "legacySku": "BTM008",
+    "productCode": "PRD-BTM008",
+    "sku": "BTM008",
+    "imageKey": "IMG-BTM008"
+  },
+  {
+    "legacySku": "BTM009",
+    "productCode": "PRD-BTM009",
+    "sku": "BTM009",
+    "imageKey": "IMG-BTM009"
+  },
+  {
+    "legacySku": "BTM010",
+    "productCode": "PRD-BTM010",
+    "sku": "BTM010",
+    "imageKey": "IMG-BTM010"
+  },
+  {
+    "legacySku": "BTM011",
+    "productCode": "PRD-BTM011",
+    "sku": "BTM011",
+    "imageKey": "IMG-BTM011"
+  },
+  {
+    "legacySku": "SKT001",
+    "productCode": "PRD-SKT001",
+    "sku": "SKT001",
+    "imageKey": "IMG-SKT001"
+  },
+  {
+    "legacySku": "SKT002",
+    "productCode": "PRD-SKT002",
+    "sku": "SKT002",
+    "imageKey": "IMG-SKT002"
+  },
+  {
+    "legacySku": "SKT003",
+    "productCode": "PRD-SKT003",
+    "sku": "SKT003",
+    "imageKey": "IMG-SKT003"
+  },
+  {
+    "legacySku": "SKT004",
+    "productCode": "PRD-SKT004",
+    "sku": "SKT004",
+    "imageKey": "IMG-SKT004"
+  },
+  {
+    "legacySku": "SKT005",
+    "productCode": "PRD-SKT005",
+    "sku": "SKT005",
+    "imageKey": "IMG-SKT005"
+  },
+  {
+    "legacySku": "SKT006",
+    "productCode": "PRD-SKT006",
+    "sku": "SKT006",
+    "imageKey": "IMG-SKT006"
+  },
+  {
+    "legacySku": "DRS001",
+    "productCode": "PRD-DRS001",
+    "sku": "DRS001",
+    "imageKey": "IMG-DRS001"
+  },
+  {
+    "legacySku": "DRS002",
+    "productCode": "PRD-DRS002",
+    "sku": "DRS002",
+    "imageKey": "IMG-DRS002"
+  },
+  {
+    "legacySku": "DRS003",
+    "productCode": "PRD-DRS003",
+    "sku": "DRS003",
+    "imageKey": "IMG-DRS003"
+  },
+  {
+    "legacySku": "DRS004",
+    "productCode": "PRD-DRS004",
+    "sku": "DRS004",
+    "imageKey": "IMG-DRS004"
+  },
+  {
+    "legacySku": "SHO001",
+    "productCode": "PRD-SHO001",
+    "sku": "SHO001",
+    "imageKey": "IMG-SHO001"
+  },
+  {
+    "legacySku": "SHO002",
+    "productCode": "PRD-SHO001",
+    "sku": "SHO002",
+    "imageKey": "IMG-SHO002"
+  },
+  {
+    "legacySku": "SHO003",
+    "productCode": "PRD-SHO003",
+    "sku": "SHO003",
+    "imageKey": "IMG-SHO003"
+  },
+  {
+    "legacySku": "SHO004",
+    "productCode": "PRD-SHO003",
+    "sku": "SHO004",
+    "imageKey": "IMG-SHO004"
+  },
+  {
+    "legacySku": "SHO005",
+    "productCode": "PRD-SHO005",
+    "sku": "SHO005",
+    "imageKey": "IMG-SHO005"
+  },
+  {
+    "legacySku": "SHO006",
+    "productCode": "PRD-SHO006",
+    "sku": "SHO006",
+    "imageKey": "IMG-SHO006"
+  },
+  {
+    "legacySku": "SHO007",
+    "productCode": "PRD-SHO007",
+    "sku": "SHO007",
+    "imageKey": "IMG-SHO007"
+  },
+  {
+    "legacySku": "SHO008",
+    "productCode": "PRD-SHO008",
+    "sku": "SHO008",
+    "imageKey": "IMG-SHO008"
+  }
+]

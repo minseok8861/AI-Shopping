@@ -1,0 +1,129 @@
+{
+  "category": {
+    "OUTER": "아우터",
+    "TOP": "상의",
+    "BOTTOM": "하의",
+    "DRESS": "원피스",
+    "SHOES": "신발"
+  },
+  "gender": {
+    "UNISEX": "남녀공용",
+    "WOMEN": "여성",
+    "MEN": "남성"
+  },
+  "color": {
+    "WHITE": "화이트",
+    "BLACK": "블랙",
+    "GRAY": "그레이",
+    "CHARCOAL": "차콜",
+    "BEIGE": "베이지",
+    "KHAKI": "카키",
+    "OLIVE": "올리브",
+    "BLUE": "블루",
+    "SKY_BLUE": "스카이블루",
+    "NAVY": "네이비",
+    "BURGUNDY": "버건디",
+    "INDIGO": "인디고",
+    "CHESTNUT": "체스트넛",
+    "IVORY": "아이보리",
+    "GREEN": "그린"
+  },
+  "pattern": {
+    "SOLID": "무지",
+    "STRIPE": "스트라이프",
+    "CHECK": "체크",
+    "GRAPHIC": "그래픽"
+  },
+  "fit": {
+    "REGULAR": "레귤러핏",
+    "RELAXED": "릴렉스드핏",
+    "OVERSIZED": "오버핏",
+    "WIDE": "와이드핏",
+    "SEMI_WIDE": "세미와이드핏"
+  },
+  "length": {
+    "CROPPED": "크롭",
+    "REGULAR": "기본 기장",
+    "LONG": "롱 기장",
+    "MINI": "미니",
+    "FULL_LENGTH": "긴 바지"
+  },
+  "styleTags": {
+    "MINIMAL": "미니멀",
+    "CLASSIC": "클래식",
+    "CASUAL": "캐주얼",
+    "STREET": "스트릿",
+    "WORKWEAR": "워크웨어",
+    "SPORTY": "스포티"
+  },
+  "occasionTags": {
+    "DAILY": "일상",
+    "OFFICE": "출근",
+    "INTERVIEW": "면접",
+    "WEDDING_GUEST": "결혼식 하객",
+    "DATE": "데이트",
+    "CAMPUS": "캠퍼스",
+    "TRAVEL": "여행",
+    "LIGHT_OUTDOOR": "가벼운 야외활동",
+    "SOCIAL_OUTING": "모임",
+    "LOUNGE": "실내 휴식"
+  },
+  "seasonTags": {
+    "SPRING": "봄",
+    "SUMMER": "여름",
+    "AUTUMN": "가을",
+    "WINTER": "겨울"
+  },
+  "layeringRoles": {
+    "INNER": "이너",
+    "MID": "중간 레이어",
+    "OUTER": "겉옷",
+    "BOTTOM": "하의",
+    "ONEPIECE": "원피스",
+    "FOOTWEAR": "신발"
+  },
+  "formality": {
+    "CASUAL": "캐주얼",
+    "SMART_CASUAL": "스마트 캐주얼",
+    "DRESSY": "격식 있는 조합에 활용"
+  },
+  "sleeveLength": {
+    "SHORT": "반소매",
+    "LONG": "긴소매",
+    "SLEEVELESS": "민소매"
+  },
+  "bootHeight": {
+    "ANKLE": "앵클",
+    "KNEE_HIGH": "롱부츠"
+  },
+  "neckline": {
+    "COLLAR": "COLLAR",
+    "NOTCHED_LAPEL": "NOTCHED_LAPEL",
+    "ROUND_NECK": "ROUND_NECK",
+    "HOOD": "HOOD",
+    "CREW_NECK": "CREW_NECK",
+    "BUTTON_DOWN_COLLAR": "BUTTON_DOWN_COLLAR",
+    "HALF_ZIP_COLLAR": "HALF_ZIP_COLLAR",
+    "V_NECK": "V_NECK"
+  },
+  "textureTags": {
+    "SMOOTH_WOVEN": "SMOOTH_WOVEN",
+    "WOOL_LIKE": "WOOL_LIKE",
+    "CANVAS_LIKE": "CANVAS_LIKE",
+    "DENIM_LIKE": "DENIM_LIKE",
+    "QUILTED": "QUILTED",
+    "SWEATSHIRT_LIKE": "SWEATSHIRT_LIKE",
+    "NYLON_LIKE": "NYLON_LIKE",
+    "LEATHER_LIKE": "LEATHER_LIKE",
+    "JERSEY_LIKE": "JERSEY_LIKE",
+    "RIBBED": "RIBBED",
+    "OXFORD_LIKE": "OXFORD_LIKE",
+    "CHAMBRAY_LIKE": "CHAMBRAY_LIKE",
+    "FLANNEL_LIKE": "FLANNEL_LIKE",
+    "KNIT": "KNIT",
+    "COTTON_LIKE_WOVEN": "COTTON_LIKE_WOVEN",
+    "RUBBER_LIKE": "RUBBER_LIKE",
+    "SUEDE_LIKE": "SUEDE_LIKE",
+    "FLEECE_LIKE": "FLEECE_LIKE"
+  }
+}

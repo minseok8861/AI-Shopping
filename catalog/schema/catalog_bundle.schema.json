@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "products": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "$ref": "product.schema.json"
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 53,
+      "maxItems": 53,
+      "items": {
+        "$ref": "variant.schema.json"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 53,
+      "maxItems": 53,
+      "items": {
+        "$ref": "asset.schema.json"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "products",
+    "variants",
+    "assets"
+  ],
+  "additionalProperties": false
+}

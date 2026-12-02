@@ -1,0 +1,303 @@
+{
+  "dialect": "PostgreSQL",
+  "schemaVersion": "2.0.0",
+  "tables": [
+    {
+      "name": "product",
+      "columns": [
+        {
+          "column": "id",
+          "jsonField": null,
+          "postgresType": "BIGINT IDENTITY",
+          "javaType": "Long",
+          "nullable": false,
+          "rule": "PK / 자동 생성",
+          "description": "DB 상품 ID. JSON 시드에 임의 번호를 넣지 않음"
+        },
+        {
+          "column": "product_code",
+          "jsonField": "productCode",
+          "postgresType": "VARCHAR(32)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "UNIQUE",
+          "description": "시드 연결용 고유 코드. 예: PRD-TOP001"
+        },
+        {
+          "column": "product_name",
+          "jsonField": "productName",
+          "postgresType": "VARCHAR(200)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "공통 상품명",
+          "description": "색상·사이즈를 뺀 디자인 이름"
+        },
+        {
+          "column": "category",
+          "jsonField": "category",
+          "postgresType": "VARCHAR(20)",
+          "javaType": "String 또는 enum",
+          "nullable": false,
+          "rule": "허용 코드 검사",
+          "description": "OUTER / TOP / BOTTOM / DRESS / SHOES"
+        },
+        {
+          "column": "sub_category",
+          "jsonField": "subCategory",
+          "postgresType": "VARCHAR(50)",
+          "javaType": "String 또는 enum",
+          "nullable": false,
+          "rule": "세부 종류",
+          "description": "예: T_SHIRT, SEMI_WIDE_SLACKS"
+        },
+        {
+          "column": "gender",
+          "jsonField": "gender",
+          "postgresType": "VARCHAR(10)",
+          "javaType": "String 또는 enum",
+          "nullable": false,
+          "rule": "MEN/WOMEN/UNISEX",
+          "description": "스커트 6종·원피스 4종·롱부츠 1종은 WOMEN"
+        },
+        {
+          "column": "price",
+          "jsonField": "price",
+          "postgresType": "INTEGER",
+          "javaType": "Integer",
+          "nullable": false,
+          "rule": "CHECK > 0",
+          "description": "원 단위 정수. 같은 상품의 모든 옵션에 공통"
+        },
+        {
+          "column": "currency",
+          "jsonField": "currency",
+          "postgresType": "CHAR(3)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "기본 KRW",
+          "description": "데모는 원화만 사용"
+        },
+        {
+          "column": "pattern",
+          "jsonField": "pattern",
+          "postgresType": "VARCHAR(20)",
+          "javaType": "String 또는 enum",
+          "nullable": false,
+          "rule": "허용 코드 검사",
+          "description": "SOLID / STRIPE / CHECK / GRAPHIC"
+        },
+        {
+          "column": "fit",
+          "jsonField": "fit",
+          "postgresType": "VARCHAR(20)",
+          "javaType": "String 또는 enum",
+          "nullable": true,
+          "rule": "의류 디자인 기준",
+          "description": "REGULAR / RELAXED / OVERSIZED / WIDE / SEMI_WIDE"
+        },
+        {
+          "column": "length",
+          "jsonField": "length",
+          "postgresType": "VARCHAR(20)",
+          "javaType": "String 또는 enum",
+          "nullable": true,
+          "rule": "핏과 별도",
+          "description": "CROPPED / REGULAR / LONG / MINI / FULL_LENGTH"
+        },
+        {
+          "column": "sleeve_length",
+          "jsonField": "sleeveLength",
+          "postgresType": "VARCHAR(20)",
+          "javaType": "String 또는 enum",
+          "nullable": true,
+          "rule": "해당 의류만",
+          "description": "SHORT / LONG / SLEEVELESS"
+        },
+        {
+          "column": "neckline",
+          "jsonField": "neckline",
+          "postgresType": "VARCHAR(30)",
+          "javaType": "String 또는 enum",
+          "nullable": true,
+          "rule": "해당 의류만",
+          "description": "칼라·크루넥·브이넥 등"
+        },
+        {
+          "column": "ai_metadata",
+          "jsonField": "aiMetadata",
+          "postgresType": "JSONB",
+          "javaType": "JsonNode / DTO",
+          "nullable": false,
+          "rule": "기본 {} / 객체",
+          "description": "스타일·계절·TPO·질감·설명 등 공통 추천 정보"
+        },
+        {
+          "column": "created_at",
+          "jsonField": null,
+          "postgresType": "TIMESTAMPTZ",
+          "javaType": "OffsetDateTime",
+          "nullable": false,
+          "rule": "기본 현재 시각",
+          "description": "생성 시각"
+        },
+        {
+          "column": "updated_at",
+          "jsonField": null,
+          "postgresType": "TIMESTAMPTZ",
+          "javaType": "OffsetDateTime",
+          "nullable": false,
+          "rule": "수정 시 갱신",
+          "description": "기본값만으로 자동 갱신되지는 않음"
+        }
+      ]
+    },
+    {
+      "name": "product_variant",
+      "columns": [
+        {
+          "column": "id",
+          "jsonField": null,
+          "postgresType": "BIGINT IDENTITY",
+          "javaType": "Long",
+          "nullable": false,
+          "rule": "PK / 자동 생성",
+          "description": "실제 구매 옵션 ID"
+        },
+        {
+          "column": "product_id",
+          "jsonField": null,
+          "postgresType": "BIGINT",
+          "javaType": "Long / Product",
+          "nullable": false,
+          "rule": "FK → product.id",
+          "description": "시드의 productCode로 조회한 상품 ID를 저장"
+        },
+        {
+          "column": "sku",
+          "jsonField": "sku",
+          "postgresType": "VARCHAR(40)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "UNIQUE",
+          "description": "판매 옵션 고유 코드. 기존 OUT001 등 53개 유지"
+        },
+        {
+          "column": "display_name",
+          "jsonField": "displayName",
+          "postgresType": "VARCHAR(200)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "색상별 표시명",
+          "description": "상품 카드 이름. 사이즈만으로 표시명을 나누지 않음"
+        },
+        {
+          "column": "color",
+          "jsonField": "color",
+          "postgresType": "VARCHAR(20)",
+          "javaType": "String 또는 enum",
+          "nullable": false,
+          "rule": "대표 색상",
+          "description": "예: WHITE, BLACK. 코디 선택에 사용"
+        },
+        {
+          "column": "size",
+          "jsonField": "size",
+          "postgresType": "VARCHAR(10)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "문자열",
+          "description": "의류 M / 신발 250. 숫자형으로 통일하지 않음"
+        },
+        {
+          "column": "size_unit",
+          "jsonField": "sizeUnit",
+          "postgresType": "VARCHAR(10)",
+          "javaType": "String 또는 enum",
+          "nullable": false,
+          "rule": "ALPHA / MM",
+          "description": "의류 표기와 신발 mm 구분"
+        },
+        {
+          "column": "stock_quantity",
+          "jsonField": "stockQuantity",
+          "postgresType": "INTEGER",
+          "javaType": "Integer",
+          "nullable": false,
+          "rule": "CHECK >= 0",
+          "description": "옵션별 재고. 현재 각 10"
+        },
+        {
+          "column": "image_key",
+          "jsonField": "imageKey",
+          "postgresType": "VARCHAR(64)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "이미지 식별값",
+          "description": "같은 색상 M/L은 같은 키·이미지를 재사용"
+        },
+        {
+          "column": "image_url",
+          "jsonField": "imageUrl",
+          "postgresType": "TEXT",
+          "javaType": "String",
+          "nullable": true,
+          "rule": "호스팅 전 null",
+          "description": "실제 화면 연결 전 접근 가능한 URL을 채움"
+        },
+        {
+          "column": "image_sha256",
+          "jsonField": "imageSha256",
+          "postgresType": "CHAR(64)",
+          "javaType": "String",
+          "nullable": false,
+          "rule": "SHA-256 형식",
+          "description": "이미지 교체·벡터 갱신 판단"
+        },
+        {
+          "column": "visual_metadata",
+          "jsonField": "visualMetadata",
+          "postgresType": "JSONB",
+          "javaType": "JsonNode / DTO",
+          "nullable": false,
+          "rule": "기본 {} / 객체",
+          "description": "보조 색상·색상별 설명·키워드·이미지 디테일"
+        },
+        {
+          "column": "created_at",
+          "jsonField": null,
+          "postgresType": "TIMESTAMPTZ",
+          "javaType": "OffsetDateTime",
+          "nullable": false,
+          "rule": "기본 현재 시각",
+          "description": "생성 시각"
+        },
+        {
+          "column": "updated_at",
+          "jsonField": null,
+          "postgresType": "TIMESTAMPTZ",
+          "javaType": "OffsetDateTime",
+          "nullable": false,
+          "rule": "수정 시 갱신",
+          "description": "백엔드에서 변경 시 갱신"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "product_variant.product_id",
+      "to": "product.id",
+      "cardinality": "N:1",
+      "onDelete": "RESTRICT"
+    }
+  ],
+  "uniqueConstraints": [
+    "product(product_code)",
+    "product_variant(sku)",
+    "product_variant(product_id,color,size_unit,size)"
+  ],
+  "importOnlyFields": {
+    "product_variants.json.productCode": "product.product_code를 조회하여 product_id로 변환; 옵션 테이블에 중복 저장하지 않음",
+    "image_assets.json.imageFile": "ZIP 상대 파일 경로; DB image_url로 그대로 저장하지 않음"
+  }
+}
