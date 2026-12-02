@@ -84,3 +84,14 @@ npm run dev
 등록·수정 요청 예시는 [상품 API 요청 파일](src/test/product-test.http)을 참고합니다. 기존 단일 옵션 요청 필드도 계속 지원합니다. 중복 상품 코드·다른 상품의 SKU는 `409`, 잘못된 입력은 `400`, 없는 상품은 `404`를 반환합니다.
 
 실제 `.env`, 로그, 로컬 DB를 비롯한 실행 데이터용 `.runtime/`는 커밋하지 않습니다. 공통 설정 파일과 `.env.example`만 공유합니다.
+
+## Gemini AI Stylist
+
+The chatbot sends messages to the backend endpoint `POST /ai-stylist/chat`; the backend calls Google's Gemini Interactions API. Keep the API key on the backend only. Add these properties to the repository root `.env` file (copy `.env.example` if needed), then restart Spring Boot:
+
+```properties
+GEMINI_API_KEY=your-Google-AI-Studio-key
+GEMINI_MODEL=gemini-4-hydrogen
+```
+
+Without `GEMINI_API_KEY`, the endpoint returns HTTP 503 with a setup message. Requests use `store: false`; the frontend sends recent conversation turns with each message.

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import winterDateOutfit from '../assets/ai-stylist-winter-date.png';
 import './AIStylistChat.css';
@@ -14,13 +14,13 @@ function DodoMessage({ children }) {
   );
 }
 
-export function AIStylistChat({ questions, composer, children }) {
+export function AIStylistChat({ messages: conversation, isSending, composer, children }) {
   const messages = useRef(null);
 
   useEffect(() => {
     const log = messages.current;
     if (log) log.scrollTop = log.scrollHeight;
-  }, [questions.length]);
+  }, [conversation.length, isSending]);
 
   return (
     <main className="ai-chat" aria-labelledby="ai-stylist-title">
@@ -35,19 +35,14 @@ export function AIStylistChat({ questions, composer, children }) {
             <p>안녕하세요! 저는 도도(DODO)예요.</p>
             <p>오늘은 어떤 스타일을 찾고 계신가요?</p>
           </DodoMessage>
-          {questions.map((question, index) => (
-            <Fragment key={index}>
-              <div className="ai-chat-message ai-chat-message-user" aria-label="나">
-                <p className="ai-chat-bubble">{question}</p>
-              </div>
-              <DodoMessage>
-                <p>
-                  좋아요! 따뜻하면서도 멋스러운 코디를 추천해 드릴게요. 오른쪽에서 추천 아이템을
-                  확인해 보세요.
-                </p>
-              </DodoMessage>
-            </Fragment>
+          {conversation.map(({ role, text }, index) => role === 'user' ? (
+            <div className="ai-chat-message ai-chat-message-user" aria-label="나" key={index}>
+              <p className="ai-chat-bubble">{text}</p>
+            </div>
+          ) : (
+            <DodoMessage key={index}><p>{text.replaceAll('**', '')}</p></DodoMessage>
           ))}
+          {isSending && <DodoMessage><p aria-live="polite">도도가 답변을 생각하고 있어요...</p></DodoMessage>}
         </div>
         {composer}
       </section>

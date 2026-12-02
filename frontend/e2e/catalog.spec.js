@@ -56,9 +56,15 @@ test('real catalog data keeps the original menu, cards and sort controls', async
   await page.getByRole('link', { name: 'AI 코디', exact: true }).click();
   await expect(page).toHaveURL(/\/ai-stylist$/);
   await expect(page.getByRole('heading', { name: '안녕하세요! 저는 도도(DODO)예요.' })).toBeVisible();
+  await page.route('http://localhost:8080/ai-stylist/chat', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ reply: '겨울에는 따뜻한 니트에 코트를 더해 보세요.' }),
+  }));
   await page.getByRole('textbox', { name: '도도에게 스타일 질문' }).fill('겨울 코디 추천해줘');
   await page.getByRole('button', { name: '질문 보내기' }).click();
   await expect(page.getByRole('log', { name: '채팅 메시지' })).toContainText('겨울 코디 추천해줘');
+  await expect(page.getByRole('log', { name: '채팅 메시지' })).toContainText('겨울에는 따뜻한 니트에 코트를 더해 보세요.');
   await expect(page.getByRole('heading', { name: '도도의 추천 코디' })).toBeVisible();
   await page.goto('/women/all');
   await page.screenshot({ path: testInfo.outputPath('catalog-desktop.png'), fullPage: true });
