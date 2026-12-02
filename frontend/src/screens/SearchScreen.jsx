@@ -36,10 +36,9 @@ export function SearchScreen({ accountActions }) {
         {query && (
           <>
             <aside className="women-catalog-sidebar search-catalog-filters">
-              <h1>필터</h1>
-              <ul><li>필터1</li><li>필터2</li></ul>
+              <h1>검색 결과</h1><p>{query}</p><Link to="/products">전체 상품 보기</Link>
             </aside>
-            <CatalogResults key={query} label={`${query} 검색 결과`} />
+            <CatalogResults key={query} label={`${query} 검색 결과`} filters={{ keyword: query }} />
           </>
         )}
         <CategoryPanel activeCategory={activeCategory} />

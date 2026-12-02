@@ -82,6 +82,13 @@
   background: #f1f1f1;
 }
 
+.women-product-media img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.women-catalog-sidebar a { color: inherit; text-decoration: none; }
+.women-catalog-toolbar { gap: 20px; justify-content: space-between; }
+.catalog-state { padding: 40px 0; line-height: 1.8; }
+.catalog-pages { display: flex; gap: 20px; align-items: center; justify-content: center; margin-top: 40px; }
+.catalog-pages button, .catalog-state button { padding: 8px 16px; cursor: pointer; }
+
 .women-product-heart {
   --heart-outline: #555;
   position: absolute;

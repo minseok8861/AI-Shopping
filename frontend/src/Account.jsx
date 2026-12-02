@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Account.css";
+import { API_BASE_URL } from './lib/api.js';
 
-const endpoint = "http://localhost:8080/member/me";
+const endpoint = `${API_BASE_URL}/member/me`;
 
 async function request(options = {}) {
     const response = await fetch(endpoint, { credentials: "include", ...options });

@@ -65,6 +65,6 @@ python scripts/test_prepare_catalog.py
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-catalog-import.ps1 -DatabaseHost 127.0.0.1 -Port 55433 -Username postgres
 ```
 
-4단계에서는 백엔드 데이터·이미지 연결까지 반영합니다. 프론트엔드는 아직 임시 상품 데이터를 사용하며 실제 API와의 연결은 5단계에서 진행합니다.
+백엔드 데이터·이미지 연결을 완료한 뒤에는 `http://localhost:3000/products`에서 연결된 상품 화면을 확인할 수 있습니다. 프론트 실행과 브라우저 검증은 [프론트 안내](frontend.md)를 참고합니다.
 
 검증 결과: Python 검증 5개, 백엔드 테스트 27개, PostgreSQL 등록 회귀 시나리오 4개 통과. 이 PC의 로컬 DB에 상품 50개·옵션 53개·초기 재고 530을 등록했고, 기본 `localhost:8080`에서 상세 50개와 저장된 이미지 URL 53개의 PNG 형식·원본 해시 일치를 확인했습니다. 검증 후 서버는 종료하며 등록 데이터는 DB에 유지합니다.

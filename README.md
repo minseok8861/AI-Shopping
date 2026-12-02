@@ -4,7 +4,7 @@ Java 21, Spring Boot 4.1.0, PostgreSQL과 React/Vite를 사용하는 프로젝�
 
 ## 로컬 환경 설정
 
-현재는 카탈로그 연동의 4단계인 상품 데이터·이미지 등록까지 반영된 상태입니다. 새 환경은 [로컬 DB 준비 안내](docs/local-database.md)와 [카탈로그 등록 안내](docs/catalog.md)에 따라 초기화·등록한 뒤 실행합니다. 기존 단일 상품 테이블은 백업 후 명시적으로 교체해야 합니다. 상품 화면의 실제 API 연동은 5단계에서 진행합니다.
+현재는 카탈로그 연동의 5단계인 실제 상품 API와 화면 연결까지 반영된 상태입니다. 새 환경은 [로컬 DB 준비 안내](docs/local-database.md)와 [카탈로그 등록 안내](docs/catalog.md)에 따라 초기화·등록한 뒤 실행합니다. 기존 단일 상품 테이블은 백업 후 명시적으로 교체해야 합니다. 프론트 실행·검증은 [프론트 안내](docs/frontend.md)를 참고합니다.
 
 필요한 도구는 JDK 21, PostgreSQL, Node.js와 npm입니다. 카탈로그 등록 파일 생성에는 Python 3.9 이상이 필요하며 외부 Python 패키지는 사용하지 않습니다. Gradle은 저장소의 Wrapper를 사용합니다.
 
@@ -46,7 +46,7 @@ npm ci
 npm run dev
 ```
 
-프론트엔드 주소는 `http://localhost:3000`, 기본 백엔드 주소는 `http://localhost:8080`입니다. 현재 프론트엔드의 회원 API 주소와 백엔드 CORS는 이 주소를 기준으로 하므로, 화면과 함께 실행할 때는 기본 포트를 사용합니다. 상품 화면의 실제 API 연동은 5단계에서 반영합니다.
+프론트엔드 주소는 `http://localhost:3000`, 기본 백엔드 주소는 `http://localhost:8080`입니다. 상품·회원 API와 백엔드 CORS는 이 주소를 기준으로 하므로 기본 포트를 사용합니다. `http://localhost:3000/products`에서 실제 상품 목록을 볼 수 있습니다. 필요하면 `frontend/.env.local`의 `VITE_API_BASE_URL`로 상품·회원 API 주소를 함께 바꿀 수 있으며, 이미지 URL과 백엔드 CORS도 접속 환경에 맞춰야 합니다.
 
 ## 검증
 

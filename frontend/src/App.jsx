@@ -11,17 +11,11 @@ import { ProductDetailScreen } from './screens/ProductDetailScreen.jsx';
 import { CartScreen } from './screens/CartScreen.jsx';
 import { CartContext } from './hooks/useCart.js';
 import { ProductLikesContext } from './hooks/useProductLike.js';
+import { addCartItem, cartStorageKey, changeQuantity, createCartItem, readCart, replaceCartOption } from './lib/cart.js';
+import { API_BASE_URL } from './lib/api.js';
 
-const cartStorageKey = 'ondo-cart';
-
-function readCart() {
-  try {
-    const items = JSON.parse(sessionStorage.getItem(cartStorageKey));
-    return Array.isArray(items) ? items : [];
-  } catch {
-    return [];
-  }
-}
+function MenScreen(props) { return <WomenScreen {...props} gender="MEN" />; }
+function AllProductsScreen(props) { return <WomenScreen {...props} gender="" />; }
 
 function Storefront({ Screen = HomeScreen }) {
   const [member, setMember] = useState(null);
@@ -29,7 +23,7 @@ function Storefront({ Screen = HomeScreen }) {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch('http://localhost:8080/member/status', {
+    fetch(`${API_BASE_URL}/member/status`, {
       credentials: 'include',
       signal: controller.signal,
     })
@@ -46,7 +40,7 @@ function Storefront({ Screen = HomeScreen }) {
 
   async function handleLogout() {
     try {
-      const response = await fetch('http://localhost:8080/logout', {
+      const response = await fetch(`${API_BASE_URL}/logout`, {
         method: 'POST',
         credentials: 'include',
       });
@@ -77,7 +71,9 @@ function Storefront({ Screen = HomeScreen }) {
 
 export default function App() {
   const [likesById, setLikesById] = useState({});
-  const [cartItems, setCartItems] = useState(readCart);
+  const [cartItems, setCartItems] = useState(() => {
+    try { return readCart(sessionStorage); } catch { return []; }
+  });
 
   useEffect(() => {
     try {
@@ -88,47 +84,30 @@ export default function App() {
   }, [cartItems]);
 
   function addToCart(product, color, size, quantity) {
-    const key = JSON.stringify([product.id, color, size]);
-    setCartItems((items) => {
-      const existing = items.find((item) => item.key === key);
-      if (!existing) return [...items, { key, product, color, size, quantity }];
-      return items.map((item) => item === existing
-        ? { ...item, quantity: item.quantity + quantity }
-        : item);
-    });
+    setCartItems((items) => addCartItem(items, createCartItem(product, color, size, quantity)));
   }
 
   function changeCartQuantity(key, delta) {
-    setCartItems((items) => items.map((item) => item.key === key
-      ? { ...item, quantity: Math.max(1, item.quantity + delta) }
-      : item));
+    setCartItems((items) => changeQuantity(items, key, delta));
   }
 
   function removeCartItems(keys) {
     setCartItems((items) => items.filter((item) => !keys.includes(item.key)));
   }
 
-  function changeCartOptions(key, nextKey, color, size) {
-    if (key === nextKey) return;
-    setCartItems((items) => {
-      const current = items.find((item) => item.key === key);
-      if (!current) return items;
-      if (!items.some((item) => item.key === nextKey)) {
-        return items.map((item) => item === current ? { ...item, key: nextKey, color, size } : item);
-      }
-      return items.filter((item) => item !== current).map((item) => item.key === nextKey
-        ? { ...item, quantity: item.quantity + current.quantity }
-        : item);
-    });
+  function changeCartOptions(key, product, color, size) {
+    setCartItems((items) => replaceCartOption(items, key, product, color, size));
   }
 
   return (
     <BrowserRouter>
-      <CartContext.Provider value={{ cartItems, addToCart, changeCartQuantity, removeCartItems, changeCartOptions }}>
+      <CartContext.Provider value={{ cartItems, setCartItems, addToCart, changeCartQuantity, removeCartItems, changeCartOptions }}>
         <ProductLikesContext.Provider value={{ likesById, setLikesById }}>
           <Routes>
             <Route path="/" element={<Storefront />} />
             <Route path="/women/all" element={<Storefront Screen={WomenScreen} />} />
+            <Route path="/men/all" element={<Storefront Screen={MenScreen} />} />
+            <Route path="/products" element={<Storefront Screen={AllProductsScreen} />} />
             <Route path="/search" element={<Storefront Screen={SearchScreen} />} />
             <Route path="/products/:productId" element={<Storefront Screen={ProductDetailScreen} />} />
             <Route path="/cart" element={<Storefront Screen={CartScreen} />} />
