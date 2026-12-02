@@ -1,16 +1,12 @@
 import { CatalogResults } from '../components/CatalogResults.jsx';
 import { CategoryPanel } from '../components/CategoryPanel.jsx';
-import { catalogCategories } from '../components/categories.js';
-import { Link, useSearchParams } from 'react-router-dom';
+import { menCategories, womenCategories } from '../components/categories.js';
 import { Header } from '../components/Header.jsx';
 import { useCategoryPanel } from '../hooks/useCategoryPanel.js';
 import './WomenScreen.css';
 
 export function WomenScreen({ accountActions, gender = 'WOMEN' }) {
-  const [params] = useSearchParams();
-  const category = params.get('category') ?? '';
-  const title = gender || 'ALL';
-  const route = gender === 'WOMEN' ? '/women/all' : gender === 'MEN' ? '/men/all' : '/products';
+  const categories = gender === 'MEN' ? menCategories : womenCategories;
   const { activeCategory, toggleCategory, handleCategoryKeyDown } = useCategoryPanel();
   return (
     <div className="storefront women-storefront" onKeyDown={handleCategoryKeyDown}>
@@ -23,17 +19,16 @@ export function WomenScreen({ accountActions, gender = 'WOMEN' }) {
       />
       <main className="women-catalog" aria-labelledby="women-catalog-title">
         <aside className="women-catalog-sidebar">
-          <h1 id="women-catalog-title">{title}</h1>
+          <h1 id="women-catalog-title">{gender || 'WOMEN'}</h1>
           <ul>
-            {catalogCategories.map((item) => (
-              <li key={item.label}>
-                <Link to={`${route}?${new URLSearchParams({ category: item.value })}`}
-                  aria-current={category === item.value ? 'page' : undefined}>{item.label}</Link>
+            {categories.map((category) => (
+              <li key={category} aria-current={category === 'ALL' ? 'page' : undefined}>
+                {category}
               </li>
             ))}
           </ul>
         </aside>
-        <CatalogResults key={`${gender}:${category}`} label={`${title} 상품 목록`} filters={{ gender, category }} />
+        <CatalogResults label={gender === 'MEN' ? '남성 전체 상품' : '여성 전체 상품'} filters={{ gender }} />
         <CategoryPanel
           activeCategory={activeCategory}
           onWomenAllClick={() => toggleCategory(activeCategory)}

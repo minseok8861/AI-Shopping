@@ -65,6 +65,9 @@ function ProductDetail({ product, initialColor }) {
   const sections = [
     { id: 'details', label: '상세정보' },
     { id: 'sizes', label: '사이즈' },
+    { id: 'recommended', label: '추천' },
+    { id: 'reviews', label: `리뷰(${product.reviews ?? '—'})` },
+    { id: 'questions', label: product.questions ? `Q&A(${product.questions})` : 'Q&A' },
   ];
 
   function selectOption(option, current, setOption, setOpen) {
@@ -86,8 +89,13 @@ function ProductDetail({ product, initialColor }) {
         <div className="product-detail-media">{card.imageUrl && <img src={card.imageUrl} alt={card.name} />}</div>
         <section className="product-detail-info" aria-labelledby="product-detail-title">
           <p className="product-detail-brand">{product.brand}</p>
-          <p className="product-detail-category"><Link to="/products">전체 상품</Link> › {categoryLabels[product.category]}</p>
+          <p className="product-detail-category"><Link to="/women/all">WOMEN</Link> › {categoryLabels[product.category]}</p>
           <h1 id="product-detail-title">{card.name}</h1>
+          <p className="product-detail-rating">
+            {product.rating && <><span className="rating-star" aria-hidden="true">★</span> {product.rating} · </>}
+            리뷰 {product.reviews}개
+          </p>
+          <span className="product-detail-shipping-badge">무료배송</span>
 
           <div className="product-detail-price">
             {product.originalPrice && <del>{numberFormat.format(product.originalPrice)}원</del>}
@@ -96,6 +104,11 @@ function ProductDetail({ product, initialColor }) {
               <strong>{numberFormat.format(product.price)}원</strong>
             </p>
           </div>
+
+          <dl className="product-detail-delivery">
+            <dt>배송정보</dt><dd>3일 이내 배송 시작</dd>
+            <dt>배송비</dt><dd>무료배송<small>제주/도서산간 3,000원 추가</small></dd>
+          </dl>
 
           <div className="product-detail-options">
             <OptionPicker label="색상" title="COLOR" options={product.colors.map((entry) => entry.color)} selected={color}
@@ -106,7 +119,6 @@ function ProductDetail({ product, initialColor }) {
               open={sizeOpen} onToggle={() => setSizeOpen(!sizeOpen)}
               onSelect={(option) => selectOption(option, size, setSize, setSizeOpen)} />
           </div>
-          <p className="product-detail-stock" role="status">{option ? `재고 ${option.stockQuantity}개 · 장바구니 ${alreadyInCart}개` : '사이즈를 선택해 주세요.'}</p>
 
           {hasSelection && (
             <>
@@ -116,7 +128,7 @@ function ProductDetail({ product, initialColor }) {
                     <ColorSwatch color={colorLabel(color)} />
                     {colorLabel(color)} · {size}{option.sizeUnit === 'MM' ? ' mm' : ''}
                   </strong>
-                  <p>추가 가능 수량 {remainingStock}개</p>
+                  <p>3일 이내 배송 시작</p>
                 </div>
                 <div className="product-detail-quantity" role="group" aria-label="수량">
                   <button type="button" aria-label="수량 줄이기" disabled={quantity === 1}
@@ -143,11 +155,6 @@ function ProductDetail({ product, initialColor }) {
           </div>
         </section>
       </div>
-      <section className="product-detail-description">
-        <h2>{section === 'sizes' ? '사이즈 안내' : '상세정보'}</h2>
-        <p>{section === 'sizes' ? `${card.options.map((entry) => entry.size + (entry.sizeUnit === 'MM' ? ' mm' : '')).join(', ')} · 색상에 따라 재고가 다릅니다.` : card.visualMetadata.description || product.aiMetadata.description}</p>
-      </section>
-
       <div className="product-detail-sections" role="group" aria-label="상품 정보 메뉴">
         {sections.map(({ id, label }) => (
           <button key={id} type="button" aria-pressed={id === section} onClick={() => setSection(id)}>
@@ -195,7 +202,7 @@ export function ProductDetailScreen({ accountActions }) {
       <main className="product-detail">
         <CategoryPanel activeCategory={activeCategory} />
         {loading && <p role="status">상품을 불러오는 중입니다.</p>}
-        {error && <div role="alert"><h1>{error.message}</h1>{error.status !== 404 && <Button onClick={retry}>다시 시도</Button>}<Link to="/products">상품 목록으로 돌아가기</Link></div>}
+        {error && <div role="alert"><h1>{error.message}</h1>{error.status !== 404 && <Button onClick={retry}>다시 시도</Button>}<Link to="/women/all">여성 상품 목록으로 돌아가기</Link></div>}
         {product && <ProductDetail key={`${product.id}:${initialColor}`} product={product} initialColor={initialColor} />}
       </main>
     </div>

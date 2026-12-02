@@ -8,11 +8,14 @@ export const colorLabels = {
 export const colorLabel = (code) => colorLabels[code] ?? code;
 
 export function toCard(card) {
-  return { ...card, name: card.productName, brand: 'ONDO' };
+  return {
+    ...card, name: card.productName, brand: card.brand ?? '—',
+    rating: card.rating ?? '—', reviews: card.reviews ?? '—', questions: card.questions ?? '—',
+  };
 }
 
 export function toDetail(detail) {
-  return { ...detail, name: detail.productName, brand: 'ONDO', colors: detail.colors.map(toCard) };
+  return { ...toCard(detail), colors: detail.colors.map(toCard) };
 }
 
 export function productLink(product) {

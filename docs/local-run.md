@@ -22,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-브라우저에서 `http://localhost:3000/products`를 엽니다. 처음에는 12개 카드와 전체 53개 표시가 나오며, 다음 페이지로 나머지 상품을 볼 수 있습니다. 상품 카드에서 상세로 이동해 사이즈를 선택하면 장바구니에 담을 수 있습니다.
+브라우저에서 `http://localhost:3000/women/all`을 엽니다. 기존 상품 목록 UI에 DB의 색상별 카드 53개가 표시됩니다. 상품 카드에서 상세로 이동해 사이즈를 선택하면 장바구니에 담을 수 있습니다. `/products` 주소도 같은 목록 UI로 접근할 수 있습니다.
 
 프론트와 백엔드는 각 터미널에서 `Ctrl+C`로 종료한 뒤 DB를 종료합니다. 종료해도 회원·상품 데이터는 유지됩니다.
 
@@ -83,7 +83,7 @@ PostgreSQL 도구는 Spring의 `.env`를 자동으로 읽지 않으므로 `PGPAS
 
 | 주소 | 확인할 내용 |
 | --- | --- |
-| `http://localhost:3000/products` | 전체 53개, 정렬·분류·페이지 전환 |
+| `http://localhost:3000/products` | 카드 53개, 기존 상품 카드와 추천순·가격 정렬 |
 | `http://localhost:3000/search?q=원피스` | 원피스 4개 검색 결과 |
 | `http://localhost:3000/women/all` | 공용 포함 53개 |
 | `http://localhost:3000/men/all` | 공용 포함 42개 |
