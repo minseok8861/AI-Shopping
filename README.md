@@ -64,18 +64,23 @@ npm run dev
 
 | 요청 | 응답 / 동작 |
 | --- | --- |
-| `POST /products` | 공통 상품 정보와 `variants[]`를 함께 등록 |
-| `PUT /products/{id}` | 상품 수정과 옵션 전체 교체. 누락한 옵션은 삭제 |
+| `GET /products` | 상품 레코드 목록. 각 상품에 모든 `variants[]` 포함 |
+| `GET /products/{id}` | 상품 상세와 모든 색상·사이즈 variant |
+| `POST /products` | 상품과 옵션 등록. 단일 옵션 필드 또는 여러 옵션 `variants[]` 지원 |
+| `PUT /products/{id}` | 상품 수정. `variants[]` 입력 시 SKU 기준으로 기존 옵션을 수정하고 새 옵션 추가, 누락 옵션 삭제 |
 | `DELETE /products/{id}` | 옵션을 먼저 삭제한 뒤 상품 삭제 |
-| `GET /products` | 상품·색상별 카드 목록 |
-| `GET /products/{id}` | 공통 상품 정보와 색상별 `colors[]` |
-| `GET /products/filter` | 검색·필터 결과를 페이지의 `content`로 반환 |
-| `GET /products/candidates?category=TOP` | 재고가 있는 AI 추천 후보 목록 |
+| `GET /products/search?keyword=코트` | 상품명 검색 |
+| `GET /products/category?category=TOP` | 분류별 상품 조회 |
+| `GET /products/gender?gender=MEN` | 성별별 상품 조회 |
+| `GET /products/color?color=BLACK`, `GET /products/size?size=M` | variant 색상·사이즈별 상품 조회 |
+| `GET /products/filter` | 속성 필터와 정렬·페이지 조회 |
+| `GET /products/sort?sort=priceAsc` | 정렬 목록 |
+| `GET /products/page?page=0&size=10&sort=latest` | 페이지 조회 |
 
-카드의 `id`는 공통 상품 ID이므로 색상이 다른 카드에서도 같습니다. 카드 구분에는 `candidateKey`(`productCode::color`), 실제 사이즈 옵션 선택에는 `options[].variantId` 또는 `sku`를 사용합니다. 사이즈·재고는 기존 단일 필드 대신 `availableSizes`와 `options[]`에서 읽습니다. 상세 응답의 `colors[]`는 품절 옵션도 포함하며 `availableSizes`에는 재고가 있는 사이즈만 표시합니다.
+상품 응답 최상위에는 `id`, `productCode`, 상품명·분류·성별·가격·기장·핏 등 공통 필드와 `aiMetadata`가 있습니다. `variants[]`에는 옵션별 `id`, `sku`, `color`, `size`, `sizeUnit`, `stockQuantity`, `imageKey`, `imageUrl`, `visualMetadata`가 들어갑니다. 프론트는 이 배열을 색상별 카드와 SKU·사이즈·재고 선택지로 변환합니다. API 응답은 상품 레코드와 옵션 배열 구조입니다.
 
-필터는 `gender`, `category`, `color`, `size`, `sizeUnit`, `minPrice`, `maxPrice`, `keyword`, `subCategory`, `fit`, `pattern`, `inStockOnly`를 지원합니다. 남성·여성 검색에는 공용 상품도 포함됩니다. 의류는 `size=M&sizeUnit=ALPHA`, 신발은 `size=250&sizeUnit=MM`처럼 조회합니다. 페이지는 0부터 시작하며 `pageSize`는 1~100, 정렬은 `latest`, `priceAsc`, `priceDesc`입니다. 기본 목록·후보·필터는 재고가 있는 옵션을 반환합니다.
+`GET /products/filter`는 `gender`, `category`, `subCategory`, `fit`, `pattern`, `length`, `sleeveLength`, `neckline`, `minPrice`, `maxPrice`, `color`, `size`, `inStock`, `keyword`, `page`, `pageSize`, `sort`를 지원합니다. 카테고리는 `TOP`, `BOTTOM`, `OUTER`, `DRESS`, `SHOES`입니다. `MEN`·`WOMEN` 조회에는 `UNISEX` 상품도 포함됩니다. 의류는 `size=M`, 신발은 `size=250`처럼 조회합니다. 페이지는 0부터 시작하고 `pageSize`는 1~100, 정렬 값은 `latest`, `priceAsc`, `priceDesc`입니다. 필터 결과는 상품 레코드 단위로 Page 응답의 `content`에 반환됩니다.
 
-등록·수정 요청 예시는 [상품 API 요청 파일](src/test/product-test.http)을 참고합니다. 상품 코드와 기존 SKU의 색상·사이즈·단위는 변경할 수 없습니다. 중복 상품 코드·다른 상품의 SKU는 `409`, 잘못된 입력은 `400`, 없는 상품은 `404`를 반환합니다.
+등록·수정 요청 예시는 [상품 API 요청 파일](src/test/product-test.http)을 참고합니다. 기존 단일 옵션 요청 필드도 계속 지원합니다. 중복 상품 코드·다른 상품의 SKU는 `409`, 잘못된 입력은 `400`, 없는 상품은 `404`를 반환합니다.
 
 실제 `.env`, 로그, 로컬 DB를 비롯한 실행 데이터용 `.runtime/`는 커밋하지 않습니다. 공통 설정 파일과 `.env.example`만 공유합니다.

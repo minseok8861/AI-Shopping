@@ -156,6 +156,44 @@ class ProductCatalogIntegrationTest {
   }
 
   @Test
+  void bulkUpdatePersistsNewColorAndSizeOptionsToDatabase() throws Exception {
+    ProductRequestDto request = null;
+    for (JsonNode entry : requestFixture()) {
+      if ("PRD-TOP001".equals(entry.get("productCode").asText())) {
+        request = mapper.treeToValue(entry, ProductRequestDto.class);
+        break;
+      }
+    }
+    assertNotNull(request);
+    var whiteM = request.getVariants().get(0);
+    var charcoalM = request.getVariants().get(1);
+    var whiteL = new VariantRequestDto(
+        "TOP001-WHITE-L", whiteM.displayName(), whiteM.color(), "L", whiteM.sizeUnit(),
+        whiteM.stockQuantity(), whiteM.imageKey(), whiteM.imageUrl(), whiteM.imageSha256(),
+        whiteM.visualMetadata());
+
+    request.setVariants(java.util.List.of(whiteM));
+    ProductResponseDto created = service.createProduct(request);
+    assertEquals(1, variants.findByProductId(created.getId()).size());
+
+    request.setVariants(java.util.List.of(whiteM, charcoalM, whiteL));
+    ProductResponseDto updated = service.updateProduct(created.getId(), request);
+
+    var savedOptions = variants.findByProductId(created.getId());
+    assertEquals(3, savedOptions.size());
+    assertEquals(3, updated.getVariants().size());
+    assertTrue(updated.getVariants().stream().allMatch(option -> option.getId() != null));
+    assertEquals(java.util.Set.of("TOP001", "TOP002", "TOP001-WHITE-L"),
+        savedOptions.stream().map(ProductVariant::getSku).collect(java.util.stream.Collectors.toSet()));
+
+    var detail = mapper.readTree(http("GET", "/products/" + created.getId(), null).body());
+    assertEquals(3, detail.get("variants").size());
+    assertEquals(java.util.Set.of("TOP001", "TOP002", "TOP001-WHITE-L"),
+        java.util.stream.StreamSupport.stream(detail.get("variants").spliterator(), false)
+            .map(option -> option.get("sku").asText()).collect(java.util.stream.Collectors.toSet()));
+  }
+
+  @Test
   void duplicateProductCodeAndSkuAreRejected() throws Exception {
     ProductRequestDto request = firstRequest();
     service.createProduct(request);

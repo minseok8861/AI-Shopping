@@ -331,7 +331,8 @@ public class ProductService {
       retainedSkus.add(sku);
       ProductVariant variant = currentBySku.get(sku);
       if (variant == null) {
-        product.getVariants().add(dto.toVariant(product, option));
+        ProductVariant addedVariant = productVariantRepository.save(dto.toVariant(product, option));
+        product.getVariants().add(addedVariant);
       } else {
         ProductVariant replacement = dto.toVariant(product, option);
         variant.setDisplayName(replacement.getDisplayName());

@@ -90,7 +90,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-catalog-i
 
 | 검증 | 결과 | 확인 범위 |
 | --- | --- | --- |
-| 전체 백엔드 Gradle 테스트 | 12개 통과 | 상품 variants·metadata·필터·legacy 단일 옵션 CRUD·이미지 HTTP 해시·회원 가입/로그인 |
+| 전체 백엔드 Gradle 테스트 | 13개 통과 | 상품 variants·metadata·필터·legacy 단일 옵션 CRUD·신규 옵션 DB 저장·이미지 HTTP 해시·회원 가입/로그인 |
 | 프론트 build / lint / 단위 테스트 | 통과 (단위 6개) | 기존 화면·main API variants 변환·장바구니 SKU/재고 |
 | 실제 로컬 PostgreSQL | 통과 | 상품 50·variants 53·재고 530·회원 1, 성별/사이즈 필터·가격 정렬/페이지·원본 메타데이터 일치 |
 | 이미지 HTTP | 통과 | PNG 53장의 DB URL과 원본 SHA-256 |
