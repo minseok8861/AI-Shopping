@@ -9,13 +9,51 @@ export const colorLabel = (code) => colorLabels[code] ?? code;
 
 export function toCard(card) {
   return {
-    ...card, name: card.productName, brand: card.brand ?? '—',
+    ...card, name: card.displayName || card.productName, brand: card.brand ?? '—',
     rating: card.rating ?? '—', reviews: card.reviews ?? '—', questions: card.questions ?? '—',
   };
 }
 
 export function toDetail(detail) {
-  return { ...toCard(detail), colors: detail.colors.map(toCard) };
+  const variants = detail.variants ?? [];
+  const colors = new Map();
+  for (const variant of variants) {
+    if (!colors.has(variant.color)) colors.set(variant.color, []);
+    colors.get(variant.color).push(variant);
+  }
+  const colorCards = [...colors].map(([color, options]) => {
+    const primary = options[0];
+    return toCard({
+      ...detail,
+      ...primary,
+      id: detail.id,
+      productCode: detail.productCode,
+      productName: detail.productName,
+      gender: detail.gender,
+      category: detail.category,
+      price: detail.price,
+      color,
+      candidateKey: `${detail.productCode}::${color}`,
+      imageUrl: primary.imageUrl,
+      imageKey: primary.imageKey,
+      options: options.map((option) => ({
+        variantId: option.id,
+        sku: option.sku,
+        size: option.size,
+        sizeUnit: option.sizeUnit,
+        stockQuantity: option.stockQuantity,
+      })),
+    });
+  });
+  return { ...toCard(detail), colors: colorCards };
+}
+
+export function toColorCards(product) {
+  return toDetail(product).colors.map((color) => ({
+    ...color,
+    candidateKey: `${product.productCode}::${color.color}`,
+    availableSizes: color.options.filter((option) => option.stockQuantity > 0).map((option) => option.size),
+  }));
 }
 
 export function productLink(product) {

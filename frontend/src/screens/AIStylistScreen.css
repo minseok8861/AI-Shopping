@@ -1,0 +1,224 @@
+.ai-stylist {
+  --page-gutter: clamp(16px, 2.36vw, 34px);
+  --stylist-muted: #606060;
+  --stylist-outline: #a4a4a4;
+}
+
+.ai-stylist .site-header {
+  min-height: 180px;
+  padding: 48px var(--page-gutter) 32px;
+}
+
+.ai-stylist .site-header-inner {
+  gap: 20px;
+}
+.ai-stylist .site-header-top {
+  min-height: 32px;
+}
+.ai-stylist .site-header-brand {
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+.ai-stylist .site-header-utilities {
+  column-gap: 28px;
+  font-size: 12px;
+  line-height: 22px;
+}
+.ai-stylist .site-header-utilities svg {
+  width: 18px;
+  height: 18px;
+}
+.ai-stylist .site-header .site-header-account {
+  min-width: 96px;
+  min-height: 32px;
+}
+.ai-stylist .site-header-categories {
+  column-gap: 31px;
+  font-size: 16px;
+}
+.ai-stylist .search-box:not(.search-box-expanded) {
+  width: 250px;
+}
+.ai-stylist .site-header-search {
+  height: 41px;
+}
+
+.ai-stylist-main {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 45px 16px 83px;
+}
+
+.ai-stylist-main > .category-panel {
+  z-index: 1;
+}
+
+.ai-stylist-welcome {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.ai-stylist-avatar {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #d9d9d9;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.ai-stylist-welcome h1 {
+  margin: 30px 0 37px;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.05em;
+}
+
+.ai-stylist-description {
+  display: grid;
+  gap: 3px;
+  font-size: clamp(16px, 3vw, 21px);
+  line-height: 24px;
+  letter-spacing: 0.05em;
+}
+
+.ai-stylist-prompts {
+  display: grid;
+  gap: 9px;
+  width: min(100%, 641px);
+  margin-top: 66px;
+}
+
+.ai-stylist-prompts h2 {
+  margin: 0;
+  color: var(--stylist-muted);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.05em;
+}
+
+.ai-stylist-prompts ul {
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-stylist-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 61px;
+  padding: 10px 24px 10px 23px;
+  border: 1px solid var(--stylist-outline);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(16px, 3vw, 19px);
+  line-height: 24px;
+  letter-spacing: 0.05em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-stylist-prompt:hover {
+  background: #f2f2f2;
+}
+.ai-stylist-prompt svg {
+  flex: none;
+  color: var(--stylist-muted);
+}
+
+.ai-stylist-composer {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 640px);
+  min-height: 65px;
+  margin-top: 117px;
+  padding: 8px 10px;
+  border: 0.5px solid var(--stylist-outline);
+  border-radius: 40px;
+}
+
+.ai-stylist-composer:focus-within {
+  border-color: currentColor;
+}
+
+.ai-stylist-composer .ai-stylist-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(15px, 3vw, 18px);
+  line-height: 24px;
+  letter-spacing: 0.05em;
+}
+
+.ai-stylist-input::placeholder {
+  color: #727272;
+  opacity: 1;
+}
+
+.ai-stylist-composer button {
+  display: grid;
+  flex: 0 0 48px;
+  place-items: center;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+
+.ai-stylist-attach {
+  background: transparent;
+  color: inherit;
+}
+.ai-stylist-send {
+  background: #000;
+  color: #fff;
+}
+.ai-stylist-composer button:disabled {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .ai-stylist .site-header {
+    min-height: auto;
+    padding-block: 24px;
+  }
+  .ai-stylist .site-header-utilities {
+    justify-content: flex-start;
+    column-gap: 14px;
+  }
+  .ai-stylist-main {
+    padding-block: 36px 48px;
+  }
+  .ai-stylist-welcome h1 {
+    line-height: 1.2;
+  }
+  .ai-stylist-prompts {
+    margin-top: 42px;
+  }
+  .ai-stylist-prompt {
+    padding-inline: 16px;
+  }
+  .ai-stylist-composer {
+    gap: 4px;
+    margin-top: 60px;
+  }
+}

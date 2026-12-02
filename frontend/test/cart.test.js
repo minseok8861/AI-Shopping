@@ -5,14 +5,10 @@ import { productLink, toDetail } from '../src/lib/catalog.js';
 import { productQuery } from '../src/lib/api.js';
 
 function detail() {
-  return toDetail({ id: 1, productName: '공통 상품', price: 19000, colors: [
-    { id: 1, productName: '화이트 상품', candidateKey: 'PRD-TEST::WHITE', color: 'WHITE', imageUrl: '/white.png', options: [
-      { sku: 'WHITE-M', variantId: 11, size: 'M', sizeUnit: 'ALPHA', stockQuantity: 3 },
-      { sku: 'WHITE-L', variantId: 12, size: 'L', sizeUnit: 'ALPHA', stockQuantity: 0 },
-    ] },
-    { id: 1, productName: '블랙 상품', candidateKey: 'PRD-TEST::BLACK', color: 'BLACK', imageUrl: '/black.png', options: [
-      { sku: 'BLACK-M', variantId: 13, size: 'M', sizeUnit: 'ALPHA', stockQuantity: 5 },
-    ] },
+  return toDetail({ id: 1, productCode: 'PRD-TEST', productName: '공통 상품', price: 19000, variants: [
+    { id: 11, sku: 'WHITE-M', displayName: '화이트 상품', color: 'WHITE', size: 'M', sizeUnit: 'ALPHA', stockQuantity: 3, imageUrl: '/white.png' },
+    { id: 12, sku: 'WHITE-L', displayName: '화이트 상품', color: 'WHITE', size: 'L', sizeUnit: 'ALPHA', stockQuantity: 0, imageUrl: '/white.png' },
+    { id: 13, sku: 'BLACK-M', displayName: '블랙 상품', color: 'BLACK', size: 'M', sizeUnit: 'ALPHA', stockQuantity: 5, imageUrl: '/black.png' },
   ] });
 }
 
@@ -20,7 +16,7 @@ test('same product ID keeps separate color identities and deep links', () => {
   const [white, black] = detail().colors;
   assert.notEqual(white.candidateKey, black.candidateKey);
   assert.equal(productLink(black), '/products/1?color=BLACK');
-  assert.equal(productQuery({ keyword: '원피스 & 코트', page: 0, inStockOnly: false }), '/products/filter?keyword=%EC%9B%90%ED%94%BC%EC%8A%A4+%26+%EC%BD%94%ED%8A%B8&page=0&inStockOnly=false');
+  assert.equal(productQuery({ keyword: '원피스 & 코트', page: 0, inStock: false }), '/products/filter?keyword=%EC%9B%90%ED%94%BC%EC%8A%A4+%26+%EC%BD%94%ED%8A%B8&page=0&inStock=false');
 });
 
 test('cart uses actual SKU, variant, image and size unit and rejects sold-out options', () => {

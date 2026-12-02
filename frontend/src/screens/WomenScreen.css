@@ -36,6 +36,15 @@
   font-weight: 700;
 }
 
+.women-catalog-sidebar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.women-catalog-sidebar a:hover {
+  text-decoration: underline;
+}
+
 .women-catalog-toolbar {
   display: flex;
   justify-content: flex-end;

@@ -1,205 +1,332 @@
-@baseUrl = http://localhost:8080
-@productId = 1
+### ==========================================
+### 1. 상품 등록 / 상세 조회 / 수정 / 삭제 (CRUD)
+### ==========================================
 
-### 상품 + 옵션 등록 (응답의 id를 productId에 지정)
+### 1-1. 기본 8개 필드만으로 상품 등록 (하위 호환 및 기본값 자동 생성 검증)
 POST http://localhost:8080/products
 Content-Type: application/json
 
 {
-  "productCode": "PRD-HTTP-TEST",
   "productName": "Test T-Shirt",
+  "gender": "MEN",
   "category": "TOP",
-  "subCategory": "T_SHIRT",
-  "gender": "UNISEX",
+  "color": "WHITE",
   "price": 30000,
-  "currency": "KRW",
-  "pattern": "SOLID",
-  "aiMetadata": { "styleTags": ["CASUAL"] },
-  "variants": [{
-    "sku": "HTTP-TEST-WHITE-L",
-    "displayName": "White Test T-Shirt",
-    "color": "WHITE",
-    "size": "L",
-    "sizeUnit": "ALPHA",
-    "stockQuantity": 10,
-    "imageKey": "IMG-HTTP-TEST-WHITE",
-    "imageUrl": "https://example.com/test.jpg",
-    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "visualMetadata": {}
-  }]
+  "imageUrl": "https://ai-shopping-bucket.s3.ap-northeast-2.amazonaws.com/images/TOP001.png",
+  "size": "L",
+  "stockQuantity": 10
 }
 
-### 업데이트 (variants는 전체 목록, 빠진 옵션은 삭제)
+> {%
+    client.test("기본 상품 등록 성공", function () {
+        client.assert(response.status === 200, "상태 코드는 200이어야 합니다.");
+        client.assert(response.body.productCode != null, "productCode가 자동 생성되어야 합니다.");
+        client.assert(response.body.variants.length === 1, "variants 배열에 옵션 1개가 포함되어야 합니다.");
+        client.assert(response.body.variants[0].sizeUnit === "ALPHA", "의류 사이즈 단위는 ALPHA여야 합니다.");
+    });
+    client.global.set("createdProductId", response.body.id);
+%}
 
-PUT {{baseUrl}}/products/{{productId}}
-Content-Type: application/json
-
-{
-  "productCode": "PRD-HTTP-TEST",
-  "productName": "Updated T-Shirt",
-  "category": "TOP",
-  "subCategory": "T_SHIRT",
-  "gender": "UNISEX",
-  "price": 35000,
-  "currency": "KRW",
-  "pattern": "SOLID",
-  "aiMetadata": { "styleTags": ["CASUAL"] },
-  "variants": [{
-    "sku": "HTTP-TEST-WHITE-L",
-    "displayName": "White Test T-Shirt",
-    "color": "WHITE",
-    "size": "L",
-    "sizeUnit": "ALPHA",
-    "stockQuantity": 15,
-    "imageKey": "IMG-HTTP-TEST-WHITE",
-    "imageUrl": "https://example.com/test.jpg",
-    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "visualMetadata": {}
-  }]
-}
-
-### 상세 (colors[].options[] 확인)
-GET {{baseUrl}}/products/{{productId}}
-
-### 의류 추천 후보
-GET {{baseUrl}}/products/candidates?category=TOP&size=M&sizeUnit=ALPHA
-
-### 신발 추천 후보
-GET {{baseUrl}}/products/candidates?category=SHOES&size=250&sizeUnit=MM
-
-### 삭제
-DELETE {{baseUrl}}/products/{{productId}}
-
-### 잘못된 가격 입력
+### 1-2. 전체 스키마 필드(메타데이터 포함)로 상품 등록
 POST http://localhost:8080/products
 Content-Type: application/json
 
 {
-  "productCode": "PRD-INVALID-PRICE",
+  "productCode": "PRD-TEST999",
+  "productName": "테스트 와이드 데님 팬츠",
+  "category": "BOTTOM",
+  "subCategory": "RAW_WIDE_JEANS",
+  "gender": "UNISEX",
+  "price": 59000,
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "fit": "WIDE",
+  "length": "FULL_LENGTH",
+  "sleeveLength": null,
+  "neckline": null,
+  "aiMetadata": {
+    "description": "테스트용 와이드 생지 데님",
+    "styleTags": [
+      "CASUAL",
+      "MINIMAL"
+    ],
+    "seasonTags": [
+      "SPRING",
+      "AUTUMN"
+    ]
+  },
+  "sku": "TEST999-IND-M",
+  "displayName": "인디고 테스트 와이드 데님 팬츠",
+  "color": "INDIGO",
+  "size": "M",
+  "sizeUnit": "ALPHA",
+  "stockQuantity": 15,
+  "imageKey": "IMG-TEST999",
+  "imageUrl": "https://ai-shopping-bucket.s3.ap-northeast-2.amazonaws.com/images/BTM001.png",
+  "visualMetadata": {
+    "secondaryColors": [],
+    "description": "짙은 인디고 컬러 데님",
+    "searchKeywords": [
+      "데님",
+      "와이드팬츠"
+    ]
+  }
+}
+
+> {%
+    client.test("전체 필드 상품 등록 성공", function () {
+        client.assert(response.status === 200, "상태 코드는 200이어야 합니다.");
+        client.assert(response.body.productCode === "PRD-TEST999", "지정한 productCode가 저장되어야 합니다.");
+        client.assert(response.body.variants[0].sku === "TEST999-IND-M", "지정한 SKU가 저장되어야 합니다.");
+    });
+    client.global.set("fullProductId", response.body.id);
+%}
+
+### 1-3. 방금 등록한 상품 단건 상세 조회 (variants 및 S3 URL 확인)
+GET http://localhost:8080/products/{{createdProductId}}
+
+### 1-4. 방금 등록한 상품 및 옵션 수정 (시드 데이터 보호)
+PUT http://localhost:8080/products/{{createdProductId}}
+Content-Type: application/json
+
+{
+  "productName": "Updated T-Shirt",
+  "gender": "MEN",
+  "category": "TOP",
+  "subCategory": "T_SHIRT",
+  "pattern": "SOLID",
+  "fit": "OVERSIZED",
+  "color": "BLACK",
+  "price": 35000,
+  "imageUrl": "https://ai-shopping-bucket.s3.ap-northeast-2.amazonaws.com/images/TOP002.png",
+  "size": "M",
+  "stockQuantity": 15
+}
+
+### 1-5. 테스트용 등록 상품 2건 삭제 (DB 50건 원상복구)
+DELETE http://localhost:8080/products/{{createdProductId}}
+
+### 1-6. 전체 필드 테스트 상품 삭제
+DELETE http://localhost:8080/products/{{fullProductId}}
+
+
+### ==========================================
+### 2. 유효성 검증 (Validation - 모두 400 Bad Request 예상)
+### ==========================================
+
+### 2-1. 잘못된 가격 입력 (음수)
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{
   "productName": "Validation Test",
   "gender": "MEN",
   "category": "TOP",
-  "subCategory": "T_SHIRT",
+  "color": "WHITE",
   "price": -30000,
-  "currency": "KRW",
-  "pattern": "SOLID",
-  "aiMetadata": {},
-  "variants": [{
-    "sku": "INVALID-PRICE-L", "displayName": "White Test T-Shirt",
-    "color": "WHITE", "size": "L", "sizeUnit": "ALPHA", "stockQuantity": 0,
-    "imageKey": "IMG-INVALID-PRICE", "imageUrl": null,
-    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "visualMetadata": {}
-  }]
+  "imageUrl": "https://example.com/test.jpg",
+  "size": "L",
+  "stockQuantity": 0
 }
 
-### 잘못된 상품명 입력
+### 2-2. 잘못된 상품명 입력 (공백)
 POST http://localhost:8080/products
 Content-Type: application/json
 
 {
-  "productCode": "PRD-INVALID-NAME",
   "productName": "",
   "gender": "MEN",
   "category": "TOP",
-  "subCategory": "T_SHIRT",
+  "color": "WHITE",
   "price": 30000,
-  "currency": "KRW",
-  "pattern": "SOLID",
-  "aiMetadata": {},
-  "variants": [{
-    "sku": "INVALID-NAME-L", "displayName": "White Test T-Shirt",
-    "color": "WHITE", "size": "L", "sizeUnit": "ALPHA", "stockQuantity": 0,
-    "imageKey": "IMG-INVALID-NAME", "imageUrl": null,
-    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "visualMetadata": {}
-  }]
+  "imageUrl": "https://example.com/test.jpg",
+  "size": "L",
+  "stockQuantity": 0
 }
 
-### 남성 상품
+### 2-3. 필수 숫자 필드(price, stockQuantity) 누락 (Integer 전환 검증)
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{
+  "productName": "Null Price Test",
+  "gender": "MEN",
+  "category": "TOP",
+  "color": "WHITE",
+  "imageUrl": "https://example.com/test.jpg",
+  "size": "L"
+}
+
+### 2-4. 이미지 URL 누락
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{
+  "productName": "No Image Test",
+  "gender": "MEN",
+  "category": "TOP",
+  "color": "WHITE",
+  "price": 30000,
+  "imageUrl": "",
+  "size": "L",
+  "stockQuantity": 5
+}
+
+### 2-5. 컬럼 최대 길이 초과 (productCode 32자 초과)
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{
+  "productCode": "PRD-THIS-CODE-IS-WAY-TOO-LONG-OVER-32-CHARS",
+  "productName": "Length Limit Test",
+  "gender": "MEN",
+  "category": "TOP",
+  "color": "WHITE",
+  "price": 30000,
+  "imageUrl": "https://example.com/test.jpg",
+  "size": "L",
+  "stockQuantity": 5
+}
+
+
+### ==========================================
+### 3. 시드 데이터 단건·키워드·옵션별 조회
+### ==========================================
+
+### 3-1. 시드 1번 상품 상세 조회 (복수 옵션 variants 배열 확인)
+GET http://localhost:8080/products/1
+
+### 3-2. 상품명 키워드 검색 (데님)
+GET http://localhost:8080/products/search?keyword=데님
+
+### 3-3. 신발 카테고리 조회 (SHOES)
+GET http://localhost:8080/products/category?category=SHOES
+
+### 3-4. 원피스 카테고리 조회 (DRESS)
+GET http://localhost:8080/products/category?category=DRESS
+
+### 3-5. 신규 색상 단건 조회 (INDIGO)
+GET http://localhost:8080/products/color?color=INDIGO
+
+### 3-6. 신발 사이즈 단건 조회 (250mm)
+GET http://localhost:8080/products/size?size=250
+
+
+### ==========================================
+### 4. 필터 조회 (/products/filter)
+### ==========================================
+
+### 4-1. 남성 상품 (MEN + UNISEX 포함)
 GET http://localhost:8080/products/filter?gender=MEN
 
-### 남성 상의
+### 4-2. 남성 상의
 GET http://localhost:8080/products/filter?gender=MEN&category=TOP
 
-### 검정색 상품
+### 4-3. 검정색 상품
 GET http://localhost:8080/products/filter?color=BLACK
 
-### 여성 하의
+### 4-4. 여성 하의 (스커트 등)
 GET http://localhost:8080/products/filter?gender=WOMEN&category=BOTTOM
 
-### 남성 검정색 상의
+### 4-5. 남성 검정색 상의
 GET http://localhost:8080/products/filter?gender=MEN&category=TOP&color=BLACK
 
-### 공용 상품
+### 4-6. 공용 상품
 GET http://localhost:8080/products/filter?gender=UNISEX
 
-### 전체 상품
+### 4-7. 아우터 + 베이지 색상
+GET http://localhost:8080/products/filter?category=OUTER&color=BEIGE
+
+### 4-8. 신발 + 250 사이즈
+GET http://localhost:8080/products/filter?category=SHOES&size=250
+
+### 4-9. 전체 상품 (필터 없음)
 GET http://localhost:8080/products/filter
 
-### 가격 낮은 순
+### 4-10. 가격 범위 필터 (30,000원 ~ 60,000원)
+GET http://localhost:8080/products/filter?minPrice=30000&maxPrice=60000&sort=priceAsc
+
+### 4-11. 최소 가격만 지정 (50,000원 이상)
+GET http://localhost:8080/products/filter?minPrice=50000
+
+### 4-12. 최대 가격만 지정 (40,000원 이하)
+GET http://localhost:8080/products/filter?maxPrice=40000
+
+### 4-13. 잘못된 가격 범위 (minPrice > maxPrice -> 400 Bad Request)
+GET http://localhost:8080/products/filter?minPrice=70000&maxPrice=30000
+
+### 4-14. 핏 + 패턴 + 재고 보유 상품 필터
+GET http://localhost:8080/products/filter?fit=WIDE&pattern=SOLID&inStock=true
+
+### 4-15. 복합 필터 (남성 + 하의 + 키워드 '데님' + 7만원 이하)
+GET http://localhost:8080/products/filter?gender=MEN&category=BOTTOM&keyword=데님&maxPrice=70000&sort=priceAsc
+
+### 4-16. 기장 필터 (CROPPED / FULL_LENGTH)
+GET http://localhost:8080/products/filter?length=CROPPED
+
+### 4-17. 소매 길이 + 넥라인 조합 필터 (긴팔 + 라운드넥)
+GET http://localhost:8080/products/filter?category=TOP&sleeveLength=LONG&neckline=ROUND
+
+### ==========================================
+### 5. 정렬 및 페이지네이션 (/sort, /page, /filter 조합)
+### ==========================================
+
+### 5-1. 가격 낮은 순
 GET http://localhost:8080/products/sort?sort=priceAsc
 
-### 가격 높은 순
+### 5-2. 가격 높은 순
 GET http://localhost:8080/products/sort?sort=priceDesc
 
-### 최신 등록순
+### 5-3. 최신 등록순
 GET http://localhost:8080/products/sort?sort=latest
 
-### 잘못된 정렬 조건
+### 5-4. 잘못된 정렬 조건 (400 Bad Request)
 GET http://localhost:8080/products/sort?sort=abc
 
-### 첫 번째 페이지 (10개)
+### 5-5. 첫 번째 페이지 (10개)
 GET http://localhost:8080/products/page?page=0&size=10
 
-### 두 번째 페이지 (10개)
+### 5-6. 두 번째 페이지 (10개)
 GET http://localhost:8080/products/page?page=1&size=10
 
-### 첫 번째 페이지 (5개)
+### 5-7. 첫 번째 페이지 (5개)
 GET http://localhost:8080/products/page?page=0&size=5
 
-### 잘못된 페이지 번호
+### 5-8. 잘못된 페이지 번호 (400 Bad Request)
 GET http://localhost:8080/products/page?page=-1&size=10
 
-### 너무 큰 페이지 크기
+### 5-9. 너무 큰 페이지 크기 (400 Bad Request)
 GET http://localhost:8080/products/page?page=0&size=101
 
-### 첫 번째 페이지 - 최신순
+### 5-10. 첫 번째 페이지 - 최신순
 GET http://localhost:8080/products/page?page=0&size=10&sort=latest
 
-### 첫 번째 페이지 - 가격 낮은 순
+### 5-11. 첫 번째 페이지 - 가격 낮은 순
 GET http://localhost:8080/products/page?page=0&size=10&sort=priceAsc
 
-### 첫 번째 페이지 - 가격 높은 순
+### 5-12. 첫 번째 페이지 - 가격 높은 순
 GET http://localhost:8080/products/page?page=0&size=10&sort=priceDesc
 
-### 두 번째 페이지 - 가격 낮은 순
+### 5-13. 두 번째 페이지 - 가격 낮은 순
 GET http://localhost:8080/products/page?page=1&size=10&sort=priceAsc
 
-### 정렬 조건 생략 - 최신순 기본 적용
+### 5-14. 정렬 조건 생략 - 최신순 기본 적용
 GET http://localhost:8080/products/page?page=0&size=10
 
-### 잘못된 정렬 조건
+### 5-15. 잘못된 정렬 조건 (400 Bad Request)
 GET http://localhost:8080/products/page?page=0&size=10&sort=abc
 
-### 잘못된 페이지 번호
-GET http://localhost:8080/products/page?page=-1&size=10
-
-### 남성 상품 + 가격 오름차순
+### 5-16. 남성 상품 + 가격 오름차순
 GET http://localhost:8080/products/filter?gender=MEN&sort=priceAsc&page=0&pageSize=10
 
-
-### 여성 상품 + 가격 내림차순
+### 5-17. 여성 상품 + 가격 내림차순
 GET http://localhost:8080/products/filter?gender=WOMEN&sort=priceDesc&page=0&pageSize=10
 
-
-### 여성 + 상의 + 검정색
+### 5-18. 여성 + 상의 + 검정색
 GET http://localhost:8080/products/filter?gender=WOMEN&category=TOP&color=BLACK&sort=priceAsc&page=0&pageSize=10
 
-
-### M 사이즈 + 가격 내림차순
+### 5-19. M 사이즈 + 가격 내림차순
 GET http://localhost:8080/products/filter?size=M&sort=priceDesc&page=0&pageSize=10
 
-
-### 남성 + 상의 + 검정색 + M 사이즈
+### 5-20. 남성 + 상의 + 검정색 + M 사이즈
 GET http://localhost:8080/products/filter?gender=MEN&category=TOP&color=BLACK&size=M&sort=priceAsc&page=0&pageSize=10

@@ -1,6 +1,18 @@
 import { test, expect } from '@playwright/test';
 
 let browserErrors;
+function colorCard(product, color) {
+  const options = product.variants.filter((variant) => variant.color === color);
+  const primary = options[0];
+  return {
+    ...product,
+    productName: primary.displayName,
+    color,
+    imageUrl: primary.imageUrl,
+    options: options.map((variant) => ({ ...variant, variantId: variant.id })),
+  };
+}
+
 test.beforeEach(async ({ page }) => {
   browserErrors = [];
   page.on('pageerror', (error) => browserErrors.push(error.message));
@@ -10,7 +22,7 @@ test.afterEach(() => { expect(browserErrors).toEqual([]); });
 test('real catalog data keeps the original menu, cards and sort controls', async ({ page }, testInfo) => {
   await page.goto('/women/all');
   await expect(page.locator('.women-product')).toHaveCount(53);
-  await expect(page.locator('.women-catalog-sidebar li')).toHaveText(['ALL', 'NEW', '아우터', '상의', '바지', '스커트', '원피스', '액세서리']);
+  await expect(page.locator('.women-catalog-sidebar li')).toHaveText(['ALL', 'NEW', '상의', '하의', '아우터', '원피스', '신발']);
   await expect(page.locator('.women-product-labels').first()).toContainText('무료배송');
   await expect(page.locator('.women-product-stats .rating-star').first()).toBeVisible();
   await expect(page.getByLabel('상품 정렬')).toHaveValue('recommended');
@@ -23,18 +35,32 @@ test('real catalog data keeps the original menu, cards and sort controls', async
   expect(amounts).toEqual([...amounts].sort((a, b) => a - b));
   await expect(page.locator('.catalog-pages')).toHaveCount(0);
   await page.getByRole('button', { name: 'MEN', exact: true }).click();
-  await expect(page.getByRole('list', { name: '남성 상품 분류' }).locator('li')).toHaveText(['ALL', '아우터', '상의', '하의', '액세서리']);
+  await expect(page.getByRole('list', { name: '남성 상품 분류' }).locator('li')).toHaveText(['ALL', '상의', '하의', '아우터', '원피스', '신발']);
   await page.getByRole('list', { name: '남성 상품 분류' }).getByRole('link', { name: 'ALL', exact: true }).click();
   await expect(page).toHaveURL(/\/men\/all$/);
   await expect(page.getByRole('heading', { name: 'MEN', exact: true })).toBeVisible();
   await expect(page.locator('.women-product')).toHaveCount(42);
-  await expect(page.locator('.women-catalog-sidebar li')).toHaveText(['ALL', '아우터', '상의', '하의', '액세서리']);
+  await expect(page.locator('.women-catalog-sidebar li')).toHaveText(['ALL', '상의', '하의', '아우터', '원피스', '신발']);
   await page.getByRole('button', { name: 'MEN', exact: true }).click();
   await page.getByRole('list', { name: '남성 상품 분류' }).getByRole('link', { name: 'ALL', exact: true }).click();
   await expect(page.locator('#category-panel')).toBeHidden();
   await page.getByRole('button', { name: 'WOMEN', exact: true }).click();
   await page.getByRole('list', { name: '여성 상품 분류' }).getByRole('link', { name: 'ALL', exact: true }).click();
   await expect(page.locator('.women-product')).toHaveCount(53);
+  await page.getByRole('button', { name: 'WOMEN', exact: true }).click();
+  await page.getByRole('list', { name: '여성 상품 분류' }).getByRole('link', { name: 'NEW', exact: true }).click();
+  await expect(page).toHaveURL(/\/women\/new$/);
+  await expect.poll(async () => new Set(await page.locator('.women-product').evaluateAll((cards) =>
+    cards.map((card) => card.getAttribute('data-candidate-key')?.split('::')[0]))).size).toBeLessThanOrEqual(10);
+  await expect(page.locator('.women-product')).not.toHaveCount(0);
+  await page.getByRole('link', { name: 'AI 코디', exact: true }).click();
+  await expect(page).toHaveURL(/\/ai-stylist$/);
+  await expect(page.getByRole('heading', { name: '안녕하세요! 저는 도도(DODO)예요.' })).toBeVisible();
+  await page.getByRole('textbox', { name: '도도에게 스타일 질문' }).fill('겨울 코디 추천해줘');
+  await page.getByRole('button', { name: '질문 보내기' }).click();
+  await expect(page.getByRole('log', { name: '채팅 메시지' })).toContainText('겨울 코디 추천해줘');
+  await expect(page.getByRole('heading', { name: '도도의 추천 코디' })).toBeVisible();
+  await page.goto('/women/all');
   await page.screenshot({ path: testInfo.outputPath('catalog-desktop.png'), fullPage: true });
 });
 
@@ -53,9 +79,11 @@ test('search uses the entered keyword, handles empty results and missing details
 });
 
 test('actual color options keep SKU, image, stock limits and cart after reload', async ({ page, request }, testInfo) => {
-  const cards = await (await request.get('http://localhost:8080/products')).json();
-  const first = cards.find((card) => cards.some((other) => other.id === card.id && other.color !== card.color));
-  const second = cards.find((card) => card.id === first.id && card.color !== first.color);
+  const products = await (await request.get('http://localhost:8080/products')).json();
+  const product = products.find((entry) => new Set(entry.variants.map((variant) => variant.color)).size > 1);
+  const colors = [...new Set(product.variants.map((variant) => variant.color))];
+  const first = colorCard(product, colors[0]);
+  const second = colorCard(product, colors[1]);
   await page.goto(`/products/${first.id}?color=${first.color}`);
   await expect(page.getByRole('heading', { name: first.productName, exact: true })).toBeVisible();
   await expect(page.locator('.product-detail-media img')).toHaveAttribute('src', first.imageUrl);
@@ -106,12 +134,11 @@ test('failed list requests can be retried and loading state is visible', async (
 });
 
 test('sold-out size cannot be selected and mobile layout stays within the viewport', async ({ page, request }, testInfo) => {
-  const cards = await (await request.get('http://localhost:8080/products')).json();
-  const card = cards[0];
+  const products = await (await request.get('http://localhost:8080/products')).json();
+  const card = colorCard(products[0], products[0].variants[0].color);
   const detail = await (await request.get(`http://localhost:8080/products/${card.id}`)).json();
-  const selected = detail.colors.find((color) => color.color === card.color);
-  selected.options[0].stockQuantity = 0;
-  selected.availableSizes = [];
+  const selected = detail.variants.filter((variant) => variant.color === card.color);
+  selected[0].stockQuantity = 0;
   await page.route(`http://localhost:8080/products/${card.id}`, (route) => route.fulfill({ json: detail }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/products/${card.id}?color=${card.color}`);
@@ -120,7 +147,7 @@ test('sold-out size cannot be selected and mobile layout stays within the viewpo
   await expect(page.locator('.product-detail-shipping-badge')).toHaveText('무료배송');
   await expect(page.locator('.product-detail-description')).toHaveCount(0);
   await page.getByRole('button', { name: '사이즈 선택', exact: true }).click();
-  await expect(page.getByRole('button', { name: selected.options[0].size + ' (품절)', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: selected[0].size + ' (품절)', exact: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: '장바구니', exact: true })).toBeDisabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('detail-mobile.png'), fullPage: true });

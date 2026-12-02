@@ -2,35 +2,96 @@ package com.example.aishopping.product;
 
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 
-@Entity @Getter @Setter @NoArgsConstructor
-@Table(name = "product", uniqueConstraints = @UniqueConstraint(name="uq_product_code", columnNames="product_code"))
+@Entity
+@Getter
+@Setter
+@Table(name = "product")
+@NoArgsConstructor
 public class Product {
-  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
-  @Column(name="product_code", nullable=false, length=32) private String productCode;
-  @Column(name="product_name", nullable=false, length=200) private String productName;
-  @Column(nullable=false, length=20) private String category;
-  @Column(name="sub_category", nullable=false, length=50) private String subCategory;
-  @Column(nullable=false, length=10) private String gender;
-  @Column(nullable=false) private Integer price;
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(name = "product_code", length = 32, nullable = false, unique = true)
+  private String productCode;
+
+  @Column(name = "product_name", length = 200, nullable = false)
+  private String productName;
+
+  @Column(name = "category", length = 20, nullable = false)
+  private String category;
+
+  @Column(name = "sub_category", length = 50, nullable = false)
+  private String subCategory;
+
+  @Column(name = "gender", length = 10, nullable = false)
+  private String gender;
+
+  @Column(name = "price", nullable = false)
+  private Integer price;
+
   @JdbcTypeCode(SqlTypes.CHAR)
-  @Column(nullable=false, length=3, columnDefinition="char(3)") private String currency="KRW";
-  @Column(nullable=false, length=20) private String pattern;
-  @Column(length=20) private String fit;
-  @Column(length=20) private String length;
-  @Column(name="sleeve_length", length=20) private String sleeveLength;
-  @Column(length=30) private String neckline;
-  @JdbcTypeCode(SqlTypes.JSON) @Column(name="ai_metadata", nullable=false, columnDefinition="jsonb")
-  private Map<String,Object> aiMetadata=new LinkedHashMap<>();
-  @Column(name="created_at", nullable=false, updatable=false) private OffsetDateTime createdAt;
-  @Column(name="updated_at", nullable=false) private OffsetDateTime updatedAt;
-  @PrePersist void onCreate(){createdAt=updatedAt=OffsetDateTime.now();}
-  @PreUpdate void onUpdate(){updatedAt=OffsetDateTime.now();}
+  @Column(name = "currency", columnDefinition = "CHAR(3)", length = 3, nullable = false)
+  private String currency = "KRW";
+
+  @Column(name = "pattern", length = 20, nullable = false)
+  private String pattern;
+
+  @Column(name = "fit", length = 20)
+  private String fit;
+
+  @Column(name = "length", length = 20)
+  private String length;
+
+  @Column(name = "sleeve_length", length = 20)
+  private String sleeveLength;
+
+  @Column(name = "neckline", length = 30)
+  private String neckline;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "ai_metadata", columnDefinition = "jsonb", nullable = false)
+  private JsonNode aiMetadata = JsonNodeFactory.instance.objectNode();
+
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private OffsetDateTime createdAt;
+
+  @Column(name = "updated_at", nullable = false)
+  private OffsetDateTime updatedAt;
+
+  @OneToMany(mappedBy = "product", fetch = FetchType.LAZY)
+  private List<ProductVariant> variants = new ArrayList<>();
+
+  @PrePersist
+  protected void onCreate() {
+    OffsetDateTime now = OffsetDateTime.now();
+    if (this.currency == null) {
+      this.currency = "KRW";
+    }
+    if (this.aiMetadata == null) {
+      this.aiMetadata = JsonNodeFactory.instance.objectNode();
+    }
+    if (this.createdAt == null) {
+      this.createdAt = now;
+    }
+    if (this.updatedAt == null) {
+      this.updatedAt = now;
+    }
+  }
+
+  @PreUpdate
+  protected void onUpdate() {
+    this.updatedAt = OffsetDateTime.now();
+  }
 }

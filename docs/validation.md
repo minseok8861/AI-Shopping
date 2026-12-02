@@ -1,6 +1,6 @@
 # 상품 카탈로그 연동 검증 기록
 
-2026-12-02의 1~5단계 구현 검증을 정리한 기록입니다. 최초 연동 완료 코드 기준은 `7d051f1`이며, 6단계는 문서 정리와 링크·명령문 점검입니다. 6단계 문서 변경 시에는 서버를 다시 시작하거나 전체 테스트를 재실행하지 않았습니다. 이후 기존 UI 복원 검증은 아래에 별도로 기록합니다.
+2026-12-02의 최초 연결 검증은 아래에 이력으로 남깁니다. 최신 main(`daaae42`) 통합 검증은 별도 섹션에 기록합니다. 최초 검증의 색상 카드 API 설명은 당시 응답 기준이며, 최신 통합은 main의 상품 레코드 + `variants` 구조를 사용합니다.
 
 ## 검증 환경
 
@@ -83,6 +83,20 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-catalog-i
 `frontend/README.md`는 원래 React + Vite 템플릿 안내와 동일하게 유지했습니다. 프로젝트 전용 안내는 [로컬 실행](local-run.md), [프론트 상세](frontend.md), [DB](local-database.md), [카탈로그](catalog.md)에 분리했습니다. 원격 푸시는 로컬 커밋과 별도 작업입니다.
 
 6단계에서는 로컬 문서 링크 26개의 대상 파일과 PowerShell 명령 블록 33개의 문법을 점검했습니다. 명령 블록은 실행하지 않고 파서로 검사했습니다. `frontend/README.md`는 최초 기준 커밋 `d428e04`와 차이가 없음을 확인했습니다.
+
+## 최신 main 통합 검증 (2026-12-03)
+
+최신 `origin/main` 커밋 `daaae42`를 `feat/product-data-chatbot`에 병합했습니다. 챗봇 화면·CSS·이미지·`/ai-stylist` 라우트와 상단 진입 링크를 main에서 유지했고, 카테고리는 TOP/BOTTOM/OUTER/DRESS/SHOES로 적용했습니다. 상품 API 응답은 main의 상품 레코드와 `variants` 배열 형식으로 유지하며, 50개 상품/53개 옵션을 이 구조로 등록하도록 기존 단일 variant 요청에 선택형 bulk `variants` 입력을 추가했습니다.
+
+| 검증 | 결과 | 확인 범위 |
+| --- | --- | --- |
+| 전체 백엔드 Gradle 테스트 | 12개 통과 | 상품 variants·metadata·필터·legacy 단일 옵션 CRUD·이미지 HTTP 해시·회원 가입/로그인 |
+| 프론트 build / lint / 단위 테스트 | 통과 (단위 6개) | 기존 화면·main API variants 변환·장바구니 SKU/재고 |
+| 실제 로컬 PostgreSQL | 통과 | 상품 50·variants 53·재고 530·회원 1, 성별/사이즈 필터·가격 정렬/페이지·원본 메타데이터 일치 |
+| 이미지 HTTP | 통과 | PNG 53장의 DB URL과 원본 SHA-256 |
+| Chrome 브라우저 E2E | 6개 통과 | 챗봇 진입·채팅 UI·분류/NEW·상세·장바구니·검색·품절/모바일·회원 기능 |
+
+첫 브라우저 실행에서 없는 상품을 조회할 때 500 응답이 나오는 점을 확인해 API가 404를 반환하도록 수정했고, 전체 브라우저 테스트를 다시 실행해 6개 모두 통과했습니다. Gemini API는 이번 작업 범위에 포함하지 않았습니다. `frontend/README.md`는 원래 React + Vite 템플릿을 그대로 유지합니다.
 
 ## 기존 UI 복원 검증
 
