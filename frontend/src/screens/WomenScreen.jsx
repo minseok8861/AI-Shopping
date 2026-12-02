@@ -1,6 +1,6 @@
 import { CatalogResults } from '../components/CatalogResults.jsx';
 import { CategoryPanel } from '../components/CategoryPanel.jsx';
-import { womenCategories } from '../components/categories.js';
+import { categoryLabels, womenCategories } from '../components/categories.js';
 import { Header } from '../components/Header.jsx';
 import { useCategoryPanel } from '../hooks/useCategoryPanel.js';
 import './WomenScreen.css';
@@ -22,7 +22,7 @@ export function WomenScreen({ accountActions }) {
           <ul>
             {womenCategories.map((category) => (
               <li key={category} aria-current={category === 'ALL' ? 'page' : undefined}>
-                {category}
+                {categoryLabels[category]}
               </li>
             ))}
           </ul>
