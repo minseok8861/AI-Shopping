@@ -36,4 +36,10 @@ out/
 ### VS Code ###
 .vscode/
 
-src/main/resources/application.properties
+### Local configuration and runtime data ###
+.env
+.env.*
+!.env.example
+src/main/resources/application-*.local.properties
+.runtime/
+*.log
