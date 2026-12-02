@@ -4,7 +4,7 @@ Java 21, Spring Boot 4.1.0, PostgreSQL과 React/Vite를 사용하는 프로젝�
 
 ## 로컬 환경 설정
 
-현재는 카탈로그 연동의 1단계인 환경 설정까지 반영된 상태입니다. DB 생성·스키마 초기화는 3단계, 상품 데이터·이미지 등록은 4단계에서 추가합니다. 아래 실행 명령은 현재 코드에 맞는 테이블이 준비된 DB를 전제로 합니다.
+현재는 카탈로그 연동의 2단계인 상품·옵션 모델과 API까지 반영된 상태입니다. DB 생성·스키마 초기화는 3단계, 상품 데이터·이미지 등록은 4단계에서 추가합니다. 아래 실행 명령은 새 `product`·`product_variant` 구조와 회원 테이블이 준비된 DB를 전제로 합니다. 기존 단일 상품 테이블에서는 실행할 수 없습니다.
 
 필요한 도구는 JDK 21, PostgreSQL, Node.js와 npm입니다. Gradle은 저장소의 Wrapper를 사용합니다.
 
@@ -50,12 +50,30 @@ npm run dev
 
 ## 검증
 
-DB 없이 실행할 수 있는 기존 회원 서비스 단위 테스트:
+전체 테스트는 테스트 전용 H2 메모리 DB에서 실행하며 PostgreSQL 준비나 `.env`가 필요하지 않습니다. 상품 통합 테스트는 임의 포트의 HTTP 서버에서 API도 검증합니다.
 
 ```powershell
-.\gradlew.bat test --tests 'com.example.aishopping.member.MemberServiceTest'
+.\gradlew.bat test
 ```
 
-현재 전체 테스트의 `contextLoads`는 DB 연결을 요구합니다. DB와 분리된 H2 상품 통합 테스트 환경은 2단계에서 추가합니다.
+상품 데이터 50개·옵션 53개는 테스트 fixture로만 등록됩니다. 실제 PostgreSQL에 등록되거나 이미지 파일이 복사되지는 않습니다. PostgreSQL의 실제 스키마와 정적 이미지 동작은 이후 단계에서 검증합니다.
+
+## 상품 API
+
+| 요청 | 응답 / 동작 |
+| --- | --- |
+| `POST /products` | 공통 상품 정보와 `variants[]`를 함께 등록 |
+| `PUT /products/{id}` | 상품 수정과 옵션 전체 교체. 누락한 옵션은 삭제 |
+| `DELETE /products/{id}` | 옵션을 먼저 삭제한 뒤 상품 삭제 |
+| `GET /products` | 상품·색상별 카드 목록 |
+| `GET /products/{id}` | 공통 상품 정보와 색상별 `colors[]` |
+| `GET /products/filter` | 검색·필터 결과를 페이지의 `content`로 반환 |
+| `GET /products/candidates?category=TOP` | 재고가 있는 AI 추천 후보 목록 |
+
+카드의 `id`는 공통 상품 ID이므로 색상이 다른 카드에서도 같습니다. 카드 구분에는 `candidateKey`(`productCode::color`), 실제 사이즈 옵션 선택에는 `options[].variantId` 또는 `sku`를 사용합니다. 사이즈·재고는 기존 단일 필드 대신 `availableSizes`와 `options[]`에서 읽습니다. 상세 응답의 `colors[]`는 품절 옵션도 포함하며 `availableSizes`에는 재고가 있는 사이즈만 표시합니다.
+
+필터는 `gender`, `category`, `color`, `size`, `sizeUnit`, `minPrice`, `maxPrice`, `keyword`, `subCategory`, `fit`, `pattern`, `inStockOnly`를 지원합니다. 남성·여성 검색에는 공용 상품도 포함됩니다. 의류는 `size=M&sizeUnit=ALPHA`, 신발은 `size=250&sizeUnit=MM`처럼 조회합니다. 페이지는 0부터 시작하며 `pageSize`는 1~100, 정렬은 `latest`, `priceAsc`, `priceDesc`입니다. 기본 목록·후보·필터는 재고가 있는 옵션을 반환합니다.
+
+등록·수정 요청 예시는 [상품 API 요청 파일](src/test/product-test.http)을 참고합니다. 상품 코드와 기존 SKU의 색상·사이즈·단위는 변경할 수 없습니다. 중복 상품 코드·다른 상품의 SKU는 `409`, 잘못된 입력은 `400`, 없는 상품은 `404`를 반환합니다.
 
 실제 `.env`, 로그, 로컬 DB를 비롯한 실행 데이터용 `.runtime/`는 커밋하지 않습니다. 공통 설정 파일과 `.env.example`만 공유합니다.

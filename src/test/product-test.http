@@ -1,50 +1,96 @@
-### 재고 10개인 상품 등록
+@baseUrl = http://localhost:8080
+@productId = 1
+
+### 상품 + 옵션 등록 (응답의 id를 productId에 지정)
 POST http://localhost:8080/products
 Content-Type: application/json
 
 {
+  "productCode": "PRD-HTTP-TEST",
   "productName": "Test T-Shirt",
-  "gender": "MEN",
   "category": "TOP",
-  "color": "WHITE",
+  "subCategory": "T_SHIRT",
+  "gender": "UNISEX",
   "price": 30000,
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "L",
-  "stockQuantity": 10
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "aiMetadata": { "styleTags": ["CASUAL"] },
+  "variants": [{
+    "sku": "HTTP-TEST-WHITE-L",
+    "displayName": "White Test T-Shirt",
+    "color": "WHITE",
+    "size": "L",
+    "sizeUnit": "ALPHA",
+    "stockQuantity": 10,
+    "imageKey": "IMG-HTTP-TEST-WHITE",
+    "imageUrl": "https://example.com/test.jpg",
+    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "visualMetadata": {}
+  }]
 }
 
-### 업데이트
+### 업데이트 (variants는 전체 목록, 빠진 옵션은 삭제)
 
-PUT http://localhost:8080/products/7
+PUT {{baseUrl}}/products/{{productId}}
 Content-Type: application/json
 
 {
+  "productCode": "PRD-HTTP-TEST",
   "productName": "Updated T-Shirt",
-  "gender": "MEN",
   "category": "TOP",
-  "color": "BLACK",
+  "subCategory": "T_SHIRT",
+  "gender": "UNISEX",
   "price": 35000,
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "M",
-  "stockQuantity": 15
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "aiMetadata": { "styleTags": ["CASUAL"] },
+  "variants": [{
+    "sku": "HTTP-TEST-WHITE-L",
+    "displayName": "White Test T-Shirt",
+    "color": "WHITE",
+    "size": "L",
+    "sizeUnit": "ALPHA",
+    "stockQuantity": 15,
+    "imageKey": "IMG-HTTP-TEST-WHITE",
+    "imageUrl": "https://example.com/test.jpg",
+    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "visualMetadata": {}
+  }]
 }
 
+### 상세 (colors[].options[] 확인)
+GET {{baseUrl}}/products/{{productId}}
+
+### 의류 추천 후보
+GET {{baseUrl}}/products/candidates?category=TOP&size=M&sizeUnit=ALPHA
+
+### 신발 추천 후보
+GET {{baseUrl}}/products/candidates?category=SHOES&size=250&sizeUnit=MM
+
 ### 삭제
-DELETE http://localhost:8080/products/7
+DELETE {{baseUrl}}/products/{{productId}}
 
 ### 잘못된 가격 입력
 POST http://localhost:8080/products
 Content-Type: application/json
 
 {
+  "productCode": "PRD-INVALID-PRICE",
   "productName": "Validation Test",
   "gender": "MEN",
   "category": "TOP",
-  "color": "WHITE",
+  "subCategory": "T_SHIRT",
   "price": -30000,
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "L",
-  "stockQuantity": 0
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "aiMetadata": {},
+  "variants": [{
+    "sku": "INVALID-PRICE-L", "displayName": "White Test T-Shirt",
+    "color": "WHITE", "size": "L", "sizeUnit": "ALPHA", "stockQuantity": 0,
+    "imageKey": "IMG-INVALID-PRICE", "imageUrl": null,
+    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "visualMetadata": {}
+  }]
 }
 
 ### 잘못된 상품명 입력
@@ -52,14 +98,22 @@ POST http://localhost:8080/products
 Content-Type: application/json
 
 {
+  "productCode": "PRD-INVALID-NAME",
   "productName": "",
   "gender": "MEN",
   "category": "TOP",
-  "color": "WHITE",
+  "subCategory": "T_SHIRT",
   "price": 30000,
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "L",
-  "stockQuantity": 0
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "aiMetadata": {},
+  "variants": [{
+    "sku": "INVALID-NAME-L", "displayName": "White Test T-Shirt",
+    "color": "WHITE", "size": "L", "sizeUnit": "ALPHA", "stockQuantity": 0,
+    "imageKey": "IMG-INVALID-NAME", "imageUrl": null,
+    "imageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "visualMetadata": {}
+  }]
 }
 
 ### 남성 상품

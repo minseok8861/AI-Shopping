@@ -1,20 +1,12 @@
 package com.example.aishopping.product;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import java.util.List;
+import java.util.Map;
 
-@Getter
-@Setter
-@NoArgsConstructor
-public class ProductResponseDto {
-  private Long id;
-  private String productName;
-  private String gender;
-  private String category;
-  private String color;
-  private Integer price;
-  private String imageUrl;
-  private String size;
-  private Integer stockQuantity;
-}
+/** One card / AI candidate per product and color, not per size. id is product.id. */
+public record ProductResponseDto(
+    Long id,String productCode,String candidateKey,String productName,
+    String category,String subCategory,String gender,String color,Integer price,String currency,
+    String pattern,String fit,String length,String sleeveLength,String neckline,
+    String imageKey,String imageUrl,List<String> availableSizes,
+    List<CatalogDtos.Option> options,Map<String,Object> aiMetadata,Map<String,Object> visualMetadata) {}
