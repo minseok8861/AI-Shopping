@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CategoryPanel } from '../components/CategoryPanel.jsx';
 import { Header } from '../components/Header.jsx';
 import { useCategoryPanel } from '../hooks/useCategoryPanel.js';
+import { API_BASE_URL } from '../lib/api.js';
 import { AIStylistChat } from './AIStylistChat.jsx';
 import './AIStylistScreen.css';
 
@@ -14,9 +15,10 @@ const prompts = [
 export function AIStylistScreen({ accountActions }) {
   const { activeCategory, toggleCategory, handleCategoryKeyDown } = useCategoryPanel();
   const [prompt, setPrompt] = useState('');
-  const [questions, setQuestions] = useState([]);
+  const [messages, setMessages] = useState([]);
+  const [isSending, setIsSending] = useState(false);
   const promptInput = useRef(null);
-  const isChatOpen = questions.length > 0;
+  const isChatOpen = messages.length > 0;
 
   useEffect(() => {
     if (isChatOpen) promptInput.current?.focus({ preventScroll: true });
@@ -27,13 +29,39 @@ export function AIStylistScreen({ accountActions }) {
     promptInput.current?.focus();
   }
 
-  function sendPrompt(event) {
+  async function sendPrompt(event) {
     event.preventDefault();
     const question = prompt.trim();
-    if (!question) return;
+    if (!question || isSending) return;
 
-    setQuestions((previous) => [...previous, question]);
+    const conversation = [...messages, { role: 'user', text: question }];
+    setMessages(conversation);
     setPrompt('');
+    setIsSending(true);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/ai-stylist/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: question,
+          history: messages.filter(({ isError }) => !isError).slice(-20)
+            .map(({ role, text }) => ({ role, text })),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || '답변을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+      setMessages((previous) => [...previous, {
+        role: 'assistant', text: result.reply, recommendations: result.recommendations ?? [],
+      }]);
+    } catch (error) {
+      setMessages((previous) => [
+        ...previous,
+        { role: 'assistant', isError: true, text: error.message || '서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.' },
+      ]);
+    } finally {
+      setIsSending(false);
+    }
   }
 
   const composer = (
@@ -65,7 +93,7 @@ export function AIStylistScreen({ accountActions }) {
         className="ai-stylist-send"
         type="submit"
         aria-label="질문 보내기"
-        disabled={!prompt.trim()}
+        disabled={!prompt.trim() || isSending}
       >
         <svg
           aria-hidden="true"
@@ -94,7 +122,7 @@ export function AIStylistScreen({ accountActions }) {
         showUnavailableActions
       />
       {isChatOpen ? (
-        <AIStylistChat questions={questions} composer={composer}>
+        <AIStylistChat messages={messages} isSending={isSending} composer={composer}>
           <CategoryPanel activeCategory={activeCategory} />
         </AIStylistChat>
       ) : (

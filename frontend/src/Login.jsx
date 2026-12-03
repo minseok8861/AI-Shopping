@@ -4,6 +4,7 @@ import { CategoryPanel } from "./components/CategoryPanel.jsx";
 import { Header } from "./components/Header.jsx";
 import { useCategoryPanel } from "./hooks/useCategoryPanel.js";
 import "./Login.css";
+import { API_BASE_URL } from './lib/api.js';
 
 const accountLinks = [
   { to: "/login/email", label: "이름으로 로그인", variant: "login" },
@@ -135,7 +136,7 @@ function Login({ accountActions }) {
       return;
     }
     try {
-      const response = await fetch("http://localhost:8080/login", {
+      const response = await fetch(`${API_BASE_URL}/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",

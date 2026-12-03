@@ -1,6 +1,11 @@
 package com.example.aishopping.product;
 
 import java.util.List;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -21,7 +26,7 @@ public class ProductService {
   protected Product findProduct(Long id) {
     return productRepository
         .findById(id)
-        .orElseThrow(() -> new IllegalArgumentException("상품을 찾을 수 없습니다."));
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "상품을 찾을 수 없습니다."));
   }
 
   private Sort resolveSort(String sort) {
@@ -78,9 +83,20 @@ public class ProductService {
 
   @Transactional
   public ProductResponseDto createProduct(ProductRequestDto dto) {
+    validateProductCode(dto.getProductCode(), null);
+    if (dto.getVariants() != null && !dto.getVariants().isEmpty()) {
+      validateVariants(dto, null);
+    }
     Product savedProduct = productRepository.save(dto.toProduct());
-    ProductVariant savedVariant = productVariantRepository.save(dto.toVariant(savedProduct));
-    savedProduct.getVariants().add(savedVariant);
+    if (dto.getVariants() != null && !dto.getVariants().isEmpty()) {
+      for (VariantRequestDto option : dto.getVariants()) {
+        ProductVariant savedVariant = productVariantRepository.save(dto.toVariant(savedProduct, option));
+        savedProduct.getVariants().add(savedVariant);
+      }
+    } else {
+      ProductVariant savedVariant = productVariantRepository.save(dto.toVariant(savedProduct));
+      savedProduct.getVariants().add(savedVariant);
+    }
     return ProductResponseDto.from(savedProduct);
   }
 
@@ -116,6 +132,12 @@ public class ProductService {
     }
     if (dto.getAiMetadata() != null) {
       product.setAiMetadata(dto.getAiMetadata());
+    }
+
+    if (dto.getVariants() != null && !dto.getVariants().isEmpty()) {
+      validateVariants(dto, id);
+      replaceVariants(product, dto);
+      return ProductResponseDto.from(productRepository.save(product));
     }
 
     // 2. 옵션(product_variant) 필드 수정 (SKU가 지정되면 해당 옵션, 없으면 첫 번째 옵션 수정)
@@ -251,5 +273,82 @@ public class ProductService {
 
   private boolean hasText(String value) {
     return value != null && !value.trim().isEmpty();
+  }
+
+  private void validateProductCode(String productCode, Long currentId) {
+    if (!hasText(productCode)) return;
+    productRepository.findByProductCode(productCode.trim().toUpperCase()).ifPresent(existing -> {
+      if (!Objects.equals(existing.getId(), currentId)) {
+        throw new ResponseStatusException(HttpStatus.CONFLICT, "이미 등록된 상품 코드입니다.");
+      }
+    });
+  }
+
+  private void validateVariants(ProductRequestDto dto, Long currentProductId) {
+    Set<String> skus = new HashSet<>();
+    Set<String> options = new HashSet<>();
+    Map<String, VariantRequestDto> firstByColor = new HashMap<>();
+    for (VariantRequestDto option : dto.getVariants()) {
+      if (option == null || !hasText(option.sku()) || !hasText(option.color())
+          || !hasText(option.size()) || !hasText(option.sizeUnit()) || option.stockQuantity() == null
+          || option.stockQuantity() < 0 || !hasText(option.imageKey())
+          || !hasText(option.imageSha256()) || option.visualMetadata() == null) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "상품 옵션 정보가 유효하지 않습니다.");
+      }
+      String sku = option.sku().trim().toUpperCase();
+      String color = option.color().trim().toUpperCase();
+      String size = option.size().trim().toUpperCase();
+      String unit = option.sizeUnit().trim().toUpperCase();
+      if (!skus.add(sku) || !options.add(color + "::" + unit + "::" + size)) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "중복된 SKU 또는 색상·사이즈 옵션입니다.");
+      }
+      productVariantRepository.findBySku(sku).ifPresent(existing -> {
+        if (!Objects.equals(existing.getProduct().getId(), currentProductId)) {
+          throw new ResponseStatusException(HttpStatus.CONFLICT, "다른 상품에 등록된 SKU입니다: " + sku);
+        }
+      });
+      VariantRequestDto prior = firstByColor.putIfAbsent(color, option);
+      if (prior != null && (!prior.imageKey().equals(option.imageKey())
+          || !Objects.equals(prior.imageUrl(), option.imageUrl())
+          || !prior.imageSha256().equals(option.imageSha256())
+          || !prior.visualMetadata().equals(option.visualMetadata()))) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "같은 색상의 옵션은 이미지와 관찰 메타데이터를 공유해야 합니다.");
+      }
+      boolean shoes = "SHOES".equalsIgnoreCase(dto.getCategory());
+      if (shoes ? !"MM".equals(unit) || !size.matches("[1-9][0-9]{2}")
+          : !"ALPHA".equals(unit)) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "상품 분류에 맞는 사이즈와 단위를 입력해주세요.");
+      }
+    }
+  }
+
+  private void replaceVariants(Product product, ProductRequestDto dto) {
+    Map<String, ProductVariant> currentBySku = new HashMap<>();
+    for (ProductVariant current : product.getVariants()) currentBySku.put(current.getSku(), current);
+    Set<String> retainedSkus = new HashSet<>();
+    for (VariantRequestDto option : dto.getVariants()) {
+      String sku = option.sku().trim().toUpperCase();
+      retainedSkus.add(sku);
+      ProductVariant variant = currentBySku.get(sku);
+      if (variant == null) {
+        ProductVariant addedVariant = productVariantRepository.save(dto.toVariant(product, option));
+        product.getVariants().add(addedVariant);
+      } else {
+        ProductVariant replacement = dto.toVariant(product, option);
+        variant.setDisplayName(replacement.getDisplayName());
+        variant.setColor(replacement.getColor());
+        variant.setSize(replacement.getSize());
+        variant.setSizeUnit(replacement.getSizeUnit());
+        variant.setStockQuantity(replacement.getStockQuantity());
+        variant.setImageKey(replacement.getImageKey());
+        variant.setImageUrl(replacement.getImageUrl());
+        variant.setImageSha256(replacement.getImageSha256());
+        variant.setVisualMetadata(replacement.getVisualMetadata());
+      }
+    }
+    List<ProductVariant> removed = product.getVariants().stream()
+        .filter(variant -> !retainedSkus.contains(variant.getSku())).toList();
+    productVariantRepository.deleteAll(removed);
+    product.getVariants().removeAll(removed);
   }
 }

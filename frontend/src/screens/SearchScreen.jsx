@@ -39,7 +39,7 @@ export function SearchScreen({ accountActions }) {
               <h1>필터</h1>
               <ul><li>필터1</li><li>필터2</li></ul>
             </aside>
-            <CatalogResults key={query} label={`${query} 검색 결과`} />
+            <CatalogResults key={query} label={`${query} 검색 결과`} filters={{ keyword: query }} />
           </>
         )}
         <CategoryPanel activeCategory={activeCategory} />

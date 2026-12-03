@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AuthLayout, PasswordField } from './Login.jsx';
 import { Button } from './components/ui/index.js';
 import './SIgnup.css';
+import { API_BASE_URL } from './lib/api.js';
 
 const headings = [
     '이메일과 비밀번호를 입력해주세요.',
@@ -60,7 +61,7 @@ export default function Signup({ accountActions }) {
 
         setSubmitting(true);
         try {
-            const response = await fetch('http://localhost:8080/member/signup', {
+            const response = await fetch(`${API_BASE_URL}/member/signup`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({

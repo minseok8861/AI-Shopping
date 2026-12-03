@@ -1,0 +1,5124 @@
+[
+  {
+    "productCode": "PRD-OUT001",
+    "productName": "싱글 맥 코트",
+    "category": "OUTER",
+    "subCategory": "MAC_COAT",
+    "gender": "UNISEX",
+    "price": 159000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "싱글 맥 코트. 싱글 여밈 / 히든 버튼 / 포인트 칼라 / 세로 포켓.",
+      "textureTags": [
+        "SMOOTH_WOVEN"
+      ],
+      "details": [
+        "싱글 여밈",
+        "히든 버튼",
+        "포인트 칼라",
+        "세로 포켓"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "OUTER"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT001",
+        "displayName": "베이지 싱글 맥 코트",
+        "color": "BEIGE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT001",
+        "imageUrl": null,
+        "imageSha256": "c374157031ff652d0dcb956ba9569cef35708839e58791268e4114fb9d5b66f4",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "베이지색의 긴 싱글 맥 코트. 단정한 칼라와 가려진 앞여밈, 곧게 떨어지는 형태가 특징이다.",
+          "details": [
+            "싱글 여밈",
+            "히든 버튼",
+            "포인트 칼라",
+            "세로 포켓"
+          ],
+          "searchKeywords": [
+            "베이지 싱글 맥 코트",
+            "아우터",
+            "남녀공용",
+            "베이지",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "긴소매",
+            "미니멀",
+            "클래식",
+            "일상",
+            "출근",
+            "데이트",
+            "봄",
+            "가을",
+            "겉옷",
+            "싱글 여밈",
+            "히든 버튼",
+            "포인트 칼라",
+            "세로 포켓"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT002",
+    "productName": "크롭 울 블루종",
+    "category": "OUTER",
+    "subCategory": "WOOL_BLOUSON",
+    "gender": "UNISEX",
+    "price": 99000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "CROPPED",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "크롭 울 블루종. 지퍼 여밈 / 짧은 몸판 / 밑단 시보리 / 박스형 실루엣.",
+      "textureTags": [
+        "WOOL_LIKE"
+      ],
+      "details": [
+        "지퍼 여밈",
+        "짧은 몸판",
+        "밑단 시보리",
+        "박스형 실루엣"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "OUTER"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT002",
+        "displayName": "차콜 크롭 울 블루종",
+        "color": "CHARCOAL",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT002",
+        "imageUrl": null,
+        "imageSha256": "a897d5f04fb31e60fb5adb42f00f045336304dcb6f213eef8c51a960e5fbadd8",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "차콜색의 짧은 블루종. 보송한 표면, 넉넉한 소매와 짧은 몸판이 대비된다.",
+          "details": [
+            "지퍼 여밈",
+            "짧은 몸판",
+            "밑단 시보리",
+            "박스형 실루엣"
+          ],
+          "searchKeywords": [
+            "차콜 크롭 울 블루종",
+            "아우터",
+            "남녀공용",
+            "차콜",
+            "무지",
+            "릴렉스드핏",
+            "크롭",
+            "긴소매",
+            "미니멀",
+            "클래식",
+            "캐주얼",
+            "일상",
+            "출근",
+            "데이트",
+            "가을",
+            "겨울",
+            "겉옷",
+            "지퍼 여밈",
+            "짧은 몸판",
+            "밑단 시보리",
+            "박스형 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT003",
+    "productName": "릴렉스드 오버핏 블레이저",
+    "category": "OUTER",
+    "subCategory": "BLAZER",
+    "gender": "UNISEX",
+    "price": 109000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "OVERSIZED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "NOTCHED_LAPEL",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "릴렉스드 오버핏 블레이저. 싱글 투버튼 / 노치드 라펠 / 플랩 포켓 / 여유 있는 어깨.",
+      "textureTags": [
+        "SMOOTH_WOVEN"
+      ],
+      "details": [
+        "싱글 투버튼",
+        "노치드 라펠",
+        "플랩 포켓",
+        "여유 있는 어깨"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "OFFICE",
+        "INTERVIEW",
+        "WEDDING_GUEST",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "OUTER"
+      ],
+      "formality": "DRESSY",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT003",
+        "displayName": "블랙 릴렉스드 오버핏 블레이저",
+        "color": "BLACK",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT003",
+        "imageUrl": null,
+        "imageSha256": "c2c411faf308b928d8aac15610f54fbdf927d6b140c9000a5e8aa04fc6702807",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 싱글 블레이저. 두 개의 앞단추와 노치드 라펠, 여유 있는 몸판을 갖춘 디자인이다.",
+          "details": [
+            "싱글 투버튼",
+            "노치드 라펠",
+            "플랩 포켓",
+            "여유 있는 어깨"
+          ],
+          "searchKeywords": [
+            "블랙 릴렉스드 오버핏 블레이저",
+            "아우터",
+            "남녀공용",
+            "블랙",
+            "무지",
+            "오버핏",
+            "기본 기장",
+            "긴소매",
+            "미니멀",
+            "클래식",
+            "출근",
+            "면접",
+            "결혼식 하객",
+            "데이트",
+            "봄",
+            "가을",
+            "겉옷",
+            "싱글 투버튼",
+            "노치드 라펠",
+            "플랩 포켓",
+            "여유 있는 어깨"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT004",
+    "productName": "캔버스 워크 자켓",
+    "category": "OUTER",
+    "subCategory": "WORK_JACKET",
+    "gender": "UNISEX",
+    "price": 89000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "캔버스 워크 자켓. 버튼 여밈 / 가슴 패치 포켓 / 하단 패치 포켓 / 대비 스티치.",
+      "textureTags": [
+        "CANVAS_LIKE"
+      ],
+      "details": [
+        "버튼 여밈",
+        "가슴 패치 포켓",
+        "하단 패치 포켓",
+        "대비 스티치"
+      ],
+      "styleTags": [
+        "WORKWEAR",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "OUTER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT004",
+        "displayName": "베이지 캔버스 워크 자켓",
+        "color": "BEIGE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT004",
+        "imageUrl": null,
+        "imageSha256": "e6c39681c0e109c12aab83e6b5e76799730b02c56bf80f5efe2face8492d588e",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "진한 베이지색 워크 자켓. 캔버스처럼 결이 보이는 표면과 세 개의 큰 패치 포켓이 특징이다.",
+          "details": [
+            "버튼 여밈",
+            "가슴 패치 포켓",
+            "하단 패치 포켓",
+            "대비 스티치"
+          ],
+          "searchKeywords": [
+            "베이지 캔버스 워크 자켓",
+            "아우터",
+            "남녀공용",
+            "베이지",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "긴소매",
+            "워크웨어",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "겉옷",
+            "버튼 여밈",
+            "가슴 패치 포켓",
+            "하단 패치 포켓",
+            "대비 스티치"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT005",
+    "productName": "데님 트러커 자켓",
+    "category": "OUTER",
+    "subCategory": "DENIM_TRUCKER",
+    "gender": "UNISEX",
+    "price": 79000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "데님 트러커 자켓. 버튼 여밈 / 가슴 플랩 포켓 / 대비 스티치 / 패널 절개.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "버튼 여밈",
+        "가슴 플랩 포켓",
+        "대비 스티치",
+        "패널 절개"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "WORKWEAR"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "OUTER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT005",
+        "displayName": "중청 데님 트러커 자켓",
+        "color": "BLUE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT005",
+        "imageUrl": null,
+        "imageSha256": "9d668c104790f757a019360ceac3e16b0545e51bdce2cfec86d85e304f704127",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "중청색 데님 트러커 자켓. 가슴 플랩 포켓과 앞면 절개, 대비되는 스티치가 있다.",
+          "details": [
+            "버튼 여밈",
+            "가슴 플랩 포켓",
+            "대비 스티치",
+            "패널 절개"
+          ],
+          "searchKeywords": [
+            "중청 데님 트러커 자켓",
+            "아우터",
+            "남녀공용",
+            "블루",
+            "무지",
+            "레귤러핏",
+            "기본 기장",
+            "긴소매",
+            "캐주얼",
+            "워크웨어",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "겉옷",
+            "버튼 여밈",
+            "가슴 플랩 포켓",
+            "대비 스티치",
+            "패널 절개"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT006",
+    "productName": "퀼팅 라이너 자켓",
+    "category": "OUTER",
+    "subCategory": "QUILTED_LINER",
+    "gender": "UNISEX",
+    "price": 69000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "ROUND_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "퀼팅 라이너 자켓. 다이아몬드 퀼팅 / 스냅 여밈 / 라운드 넥 / 패치 포켓.",
+      "textureTags": [
+        "QUILTED"
+      ],
+      "details": [
+        "다이아몬드 퀼팅",
+        "스냅 여밈",
+        "라운드 넥",
+        "패치 포켓"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "WORKWEAR"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "TRAVEL",
+        "LIGHT_OUTDOOR"
+      ],
+      "seasonTags": [
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID",
+        "OUTER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT006",
+        "displayName": "카키 퀼팅 라이너 자켓",
+        "color": "KHAKI",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT006",
+        "imageUrl": null,
+        "imageSha256": "e4af9dad0c335079b2dc78ddef80964af18bd73db824b82d260c0d89080d245c",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "카키색 퀼팅 라이너. 칼라 없는 둥근 목선과 다이아몬드 퀼팅, 스냅 앞여밈이 있다.",
+          "details": [
+            "다이아몬드 퀼팅",
+            "스냅 여밈",
+            "라운드 넥",
+            "패치 포켓"
+          ],
+          "searchKeywords": [
+            "카키 퀼팅 라이너 자켓",
+            "아우터",
+            "남녀공용",
+            "카키",
+            "무지",
+            "레귤러핏",
+            "기본 기장",
+            "긴소매",
+            "캐주얼",
+            "워크웨어",
+            "일상",
+            "여행",
+            "가벼운 야외활동",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "겉옷",
+            "다이아몬드 퀼팅",
+            "스냅 여밈",
+            "라운드 넥",
+            "패치 포켓",
+            "카키 그린",
+            "올리브톤"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT007",
+    "productName": "투웨이 후드 집업",
+    "category": "OUTER",
+    "subCategory": "ZIP_HOODIE",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "HOOD",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "투웨이 후드 집업. 후드 / 지퍼 여밈 / 분할 캥거루 포켓 / 소매 및 밑단 시보리.",
+      "textureTags": [
+        "SWEATSHIRT_LIKE"
+      ],
+      "details": [
+        "후드",
+        "지퍼 여밈",
+        "분할 캥거루 포켓",
+        "소매 및 밑단 시보리"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "STREET",
+        "SPORTY"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "MID",
+        "OUTER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT007",
+        "displayName": "그레이 투웨이 후드 집업",
+        "color": "GRAY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT007",
+        "imageUrl": null,
+        "imageSha256": "910de73b751d8e99e79457f3ab8b80c61351786590a75fdf5d89955813c3bea1",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "멜란지 그레이 후드 집업. 앞지퍼와 후드, 앞면 양쪽 포켓을 갖춘 캐주얼 디자인이다.",
+          "details": [
+            "후드",
+            "지퍼 여밈",
+            "분할 캥거루 포켓",
+            "소매 및 밑단 시보리"
+          ],
+          "searchKeywords": [
+            "그레이 투웨이 후드 집업",
+            "아우터",
+            "남녀공용",
+            "그레이",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "긴소매",
+            "캐주얼",
+            "스트릿",
+            "스포티",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "중간 레이어",
+            "겉옷",
+            "후드",
+            "지퍼 여밈",
+            "분할 캥거루 포켓",
+            "소매 및 밑단 시보리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT008",
+    "productName": "나일론 윈드브레이커",
+    "category": "OUTER",
+    "subCategory": "WINDBREAKER",
+    "gender": "UNISEX",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "HOOD",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "나일론 윈드브레이커. 후드 / 지퍼 여밈 / 밴딩 소매 / 가벼운 주름 표현.",
+      "textureTags": [
+        "NYLON_LIKE"
+      ],
+      "details": [
+        "후드",
+        "지퍼 여밈",
+        "밴딩 소매",
+        "가벼운 주름 표현"
+      ],
+      "styleTags": [
+        "SPORTY",
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "TRAVEL",
+        "LIGHT_OUTDOOR"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "OUTER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT008",
+        "displayName": "올리브 나일론 윈드브레이커",
+        "color": "OLIVE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT008",
+        "imageUrl": null,
+        "imageSha256": "a780eb26ee8991b6f974dfc315a25e06341c719a8fd31902a5ca78979d60bc30",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "올리브색 후드 바람막이. 바스락거리는 듯한 표면과 밴딩 소매가 보인다. 방수 성능은 정하지 않았다.",
+          "details": [
+            "후드",
+            "지퍼 여밈",
+            "밴딩 소매",
+            "가벼운 주름 표현"
+          ],
+          "searchKeywords": [
+            "올리브 나일론 윈드브레이커",
+            "아우터",
+            "남녀공용",
+            "올리브",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "긴소매",
+            "스포티",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "여행",
+            "가벼운 야외활동",
+            "봄",
+            "가을",
+            "겉옷",
+            "후드",
+            "지퍼 여밈",
+            "밴딩 소매",
+            "가벼운 주름 표현"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-OUT009",
+    "productName": "비건 레더 블루종",
+    "category": "OUTER",
+    "subCategory": "FAUX_LEATHER_BLOUSON",
+    "gender": "UNISEX",
+    "price": 99000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "비건 레더 블루종. 지퍼 여밈 / 밴딩 밑단 / 포인트 칼라 / 매끈한 광택.",
+      "textureTags": [
+        "LEATHER_LIKE"
+      ],
+      "details": [
+        "지퍼 여밈",
+        "밴딩 밑단",
+        "포인트 칼라",
+        "매끈한 광택"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "STREET",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "DATE",
+        "SOCIAL_OUTING"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "OUTER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "OUT009",
+        "displayName": "블랙 비건 레더 블루종",
+        "color": "BLACK",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-OUT009",
+        "imageUrl": null,
+        "imageSha256": "5c1e89009a22a84a4a1eda53dedd4103586189329b3e7213036ba3fd31bac18c",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 레더풍 블루종. 매끈한 광택과 단순한 칼라, 밴딩 밑단을 갖춘 디자인이다.",
+          "details": [
+            "지퍼 여밈",
+            "밴딩 밑단",
+            "포인트 칼라",
+            "매끈한 광택"
+          ],
+          "searchKeywords": [
+            "블랙 비건 레더 블루종",
+            "아우터",
+            "남녀공용",
+            "블랙",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "긴소매",
+            "미니멀",
+            "스트릿",
+            "캐주얼",
+            "일상",
+            "데이트",
+            "모임",
+            "봄",
+            "가을",
+            "겉옷",
+            "지퍼 여밈",
+            "밴딩 밑단",
+            "포인트 칼라",
+            "매끈한 광택"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP001",
+    "productName": "헤비웨이트 무지 반팔 티셔츠",
+    "category": "TOP",
+    "subCategory": "T_SHIRT",
+    "gender": "UNISEX",
+    "price": 19000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "SHORT",
+    "neckline": "CREW_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "헤비웨이트 무지 반팔 티셔츠. 무지 / 크루넥 / 직선 밑단.",
+      "textureTags": [
+        "JERSEY_LIKE"
+      ],
+      "details": [
+        "무지",
+        "크루넥",
+        "직선 밑단"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "INNER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP001",
+        "displayName": "화이트 헤비웨이트 무지 반팔 티셔츠",
+        "color": "WHITE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP001",
+        "imageUrl": null,
+        "imageSha256": "2bd7af02aae9469171853c3a34ccddc1ce2da5d36f486215c7638a5efdb9f381",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "화이트 무지 반팔 티셔츠. 둥근 목선과 여유 있는 몸판으로 구성된 기본 이너다.",
+          "details": [
+            "무지",
+            "크루넥",
+            "직선 밑단"
+          ],
+          "searchKeywords": [
+            "화이트 헤비웨이트 무지 반팔 티셔츠",
+            "상의",
+            "남녀공용",
+            "화이트",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "반소매",
+            "미니멀",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "이너",
+            "크루넥",
+            "직선 밑단"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      },
+      {
+        "sku": "TOP002",
+        "displayName": "차콜 헤비웨이트 무지 반팔 티셔츠",
+        "color": "CHARCOAL",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP002",
+        "imageUrl": null,
+        "imageSha256": "6b87a340e24545bfd49b4c99c44622d9716ea18005c84e275981625cb89667fd",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "차콜 무지 반팔 티셔츠. 장식 없는 둥근 목선과 여유 있는 몸판이 특징이다.",
+          "details": [
+            "무지",
+            "크루넥",
+            "직선 밑단"
+          ],
+          "searchKeywords": [
+            "차콜 헤비웨이트 무지 반팔 티셔츠",
+            "상의",
+            "남녀공용",
+            "차콜",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "반소매",
+            "미니멀",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "이너",
+            "크루넥",
+            "직선 밑단"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP003",
+    "productName": "레이어드 롱슬리브",
+    "category": "TOP",
+    "subCategory": "LONG_SLEEVE",
+    "gender": "UNISEX",
+    "price": 24000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": "LONG",
+    "neckline": "CREW_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "레이어드 롱슬리브. 무지 / 긴 소매 / 직선 밑단.",
+      "textureTags": [
+        "JERSEY_LIKE"
+      ],
+      "details": [
+        "무지",
+        "긴 소매",
+        "직선 밑단"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "INNER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP003",
+        "displayName": "화이트 레이어드 롱슬리브",
+        "color": "WHITE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP003",
+        "imageUrl": null,
+        "imageSha256": "097384afb42d65423f24d1476b3c127bd71dd7b26fae6d589cfd64aac6483fba",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "화이트 긴팔 티셔츠. 단순한 크루넥과 길게 내려오는 몸판으로 레이어드에 활용하도록 기획했다.",
+          "details": [
+            "무지",
+            "긴 소매",
+            "직선 밑단"
+          ],
+          "searchKeywords": [
+            "화이트 레이어드 롱슬리브",
+            "상의",
+            "남녀공용",
+            "화이트",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "긴소매",
+            "미니멀",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "이너",
+            "긴 소매",
+            "직선 밑단"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP004",
+    "productName": "골지 슬리브리스 탑",
+    "category": "TOP",
+    "subCategory": "RIB_TANK",
+    "gender": "UNISEX",
+    "price": 19000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "REGULAR",
+    "sleeveLength": "SLEEVELESS",
+    "neckline": "ROUND_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "골지 슬리브리스 탑. 세로 골지 / 넓은 어깨끈 / 라운드 넥.",
+      "textureTags": [
+        "RIBBED",
+        "JERSEY_LIKE"
+      ],
+      "details": [
+        "세로 골지",
+        "넓은 어깨끈",
+        "라운드 넥"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SUMMER"
+      ],
+      "layeringRoles": [
+        "INNER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP004",
+        "displayName": "블랙 골지 슬리브리스 탑",
+        "color": "BLACK",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP004",
+        "imageUrl": null,
+        "imageSha256": "76ae03f9bd24ceabdd6d8285ff5e9fcb8ca42d990e2562a9b2d1986ce180e2e7",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 골지 슬리브리스 탑. 넓은 어깨끈과 둥근 목선, 세로로 이어지는 골지 표면이 보인다.",
+          "details": [
+            "세로 골지",
+            "넓은 어깨끈",
+            "라운드 넥"
+          ],
+          "searchKeywords": [
+            "블랙 골지 슬리브리스 탑",
+            "상의",
+            "남녀공용",
+            "블랙",
+            "무지",
+            "레귤러핏",
+            "기본 기장",
+            "민소매",
+            "미니멀",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "여행",
+            "여름",
+            "이너",
+            "세로 골지",
+            "넓은 어깨끈",
+            "라운드 넥"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP005",
+    "productName": "옥스포드 오버핏 셔츠",
+    "category": "TOP",
+    "subCategory": "OXFORD_SHIRT",
+    "gender": "UNISEX",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "OVERSIZED",
+    "length": "LONG",
+    "sleeveLength": "LONG",
+    "neckline": "BUTTON_DOWN_COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "옥스포드 오버핏 셔츠. 버튼다운 칼라 / 가슴 포켓 / 라운드 밑단 / 버튼 여밈.",
+      "textureTags": [
+        "OXFORD_LIKE"
+      ],
+      "details": [
+        "버튼다운 칼라",
+        "가슴 포켓",
+        "라운드 밑단",
+        "버튼 여밈"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "INTERVIEW",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "INNER",
+        "MID"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP005",
+        "displayName": "스카이블루 옥스포드 오버핏 셔츠",
+        "color": "SKY_BLUE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP005",
+        "imageUrl": null,
+        "imageSha256": "4fde8681f55e98b06fd831f17917ea4a9f742543b79ab7339bcd3f2a353198b8",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "연한 스카이블루 셔츠. 버튼다운 칼라와 가슴 포켓, 둥근 밑단이 있으며 여유 있는 형태다.",
+          "details": [
+            "버튼다운 칼라",
+            "가슴 포켓",
+            "라운드 밑단",
+            "버튼 여밈"
+          ],
+          "searchKeywords": [
+            "스카이블루 옥스포드 오버핏 셔츠",
+            "상의",
+            "남녀공용",
+            "스카이블루",
+            "무지",
+            "오버핏",
+            "롱 기장",
+            "긴소매",
+            "미니멀",
+            "클래식",
+            "캐주얼",
+            "일상",
+            "출근",
+            "면접",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "이너",
+            "중간 레이어",
+            "버튼다운 칼라",
+            "가슴 포켓",
+            "라운드 밑단",
+            "버튼 여밈"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP006",
+    "productName": "스트라이프 오버핏 셔츠",
+    "category": "TOP",
+    "subCategory": "STRIPED_SHIRT",
+    "gender": "UNISEX",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "STRIPE",
+    "fit": "OVERSIZED",
+    "length": "LONG",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "스트라이프 오버핏 셔츠. 세로 스트라이프 / 가슴 포켓 / 라운드 밑단 / 버튼 여밈.",
+      "textureTags": [
+        "SMOOTH_WOVEN"
+      ],
+      "details": [
+        "세로 스트라이프",
+        "가슴 포켓",
+        "라운드 밑단",
+        "버튼 여밈"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "MINIMAL",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "INNER",
+        "MID"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP006",
+        "displayName": "블루 스트라이프 오버핏 셔츠",
+        "color": "SKY_BLUE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP006",
+        "imageUrl": null,
+        "imageSha256": "9a3d3a6bca86cde469ae8f61974c77233ba6aca6cdfdcedc121159278a886e58",
+        "visualMetadata": {
+          "secondaryColors": [
+            "WHITE"
+          ],
+          "description": "블루와 화이트의 가는 세로 줄무늬 셔츠. 긴 소매와 가슴 포켓, 여유 있는 몸판이 특징이다.",
+          "details": [
+            "세로 스트라이프",
+            "가슴 포켓",
+            "라운드 밑단",
+            "버튼 여밈"
+          ],
+          "searchKeywords": [
+            "블루 스트라이프 오버핏 셔츠",
+            "상의",
+            "남녀공용",
+            "스카이블루",
+            "화이트",
+            "스트라이프",
+            "오버핏",
+            "롱 기장",
+            "긴소매",
+            "클래식",
+            "미니멀",
+            "캐주얼",
+            "일상",
+            "출근",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "이너",
+            "중간 레이어",
+            "세로 스트라이프",
+            "가슴 포켓",
+            "라운드 밑단",
+            "버튼 여밈"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP007",
+    "productName": "샴브레이 셔츠",
+    "category": "TOP",
+    "subCategory": "CHAMBRAY_SHIRT",
+    "gender": "UNISEX",
+    "price": 45000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "샴브레이 셔츠. 가슴 포켓 2개 / 버튼 여밈 / 라운드 밑단.",
+      "textureTags": [
+        "CHAMBRAY_LIKE"
+      ],
+      "details": [
+        "가슴 포켓 2개",
+        "버튼 여밈",
+        "라운드 밑단"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "WORKWEAR"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "INNER",
+        "MID"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP007",
+        "displayName": "블루 샴브레이 셔츠",
+        "color": "BLUE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP007",
+        "imageUrl": null,
+        "imageSha256": "9f5216de5e894ca7efc6767df9a6786bed83a069d61b7f7f0713eb768ae7d2a6",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블루 샴브레이풍 셔츠. 데님과 비슷한 결의 표면에 가슴 포켓 두 개와 버튼 앞여밈이 있다.",
+          "details": [
+            "가슴 포켓 2개",
+            "버튼 여밈",
+            "라운드 밑단"
+          ],
+          "searchKeywords": [
+            "블루 샴브레이 셔츠",
+            "상의",
+            "남녀공용",
+            "블루",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "긴소매",
+            "캐주얼",
+            "워크웨어",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "이너",
+            "중간 레이어",
+            "가슴 포켓 2개",
+            "버튼 여밈",
+            "라운드 밑단"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP008",
+    "productName": "체크 플란넬 셔츠",
+    "category": "TOP",
+    "subCategory": "FLANNEL_SHIRT",
+    "gender": "UNISEX",
+    "price": 45000,
+    "currency": "KRW",
+    "pattern": "CHECK",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "체크 플란넬 셔츠. 격자 체크 / 가슴 포켓 / 버튼 여밈 / 라운드 밑단.",
+      "textureTags": [
+        "FLANNEL_LIKE"
+      ],
+      "details": [
+        "격자 체크",
+        "가슴 포켓",
+        "버튼 여밈",
+        "라운드 밑단"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "WORKWEAR",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "INNER",
+        "MID"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP008",
+        "displayName": "버건디 체크 플란넬 셔츠",
+        "color": "BURGUNDY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP008",
+        "imageUrl": null,
+        "imageSha256": "827a82bd9ffcfaddf11d532878604610bb13136811f972c0cf638c7dd45ed469",
+        "visualMetadata": {
+          "secondaryColors": [
+            "NAVY"
+          ],
+          "description": "버건디와 짙은 네이비 체크 셔츠. 보송한 표면과 가슴 포켓, 둥근 밑단이 보인다.",
+          "details": [
+            "격자 체크",
+            "가슴 포켓",
+            "버튼 여밈",
+            "라운드 밑단"
+          ],
+          "searchKeywords": [
+            "버건디 체크 플란넬 셔츠",
+            "상의",
+            "남녀공용",
+            "버건디",
+            "네이비",
+            "체크",
+            "릴렉스드핏",
+            "롱 기장",
+            "긴소매",
+            "캐주얼",
+            "워크웨어",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "가을",
+            "겨울",
+            "이너",
+            "중간 레이어",
+            "격자 체크",
+            "가슴 포켓",
+            "버튼 여밈",
+            "라운드 밑단"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP009",
+    "productName": "크루넥 니트 풀오버",
+    "category": "TOP",
+    "subCategory": "CREW_KNIT",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "CREW_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "크루넥 니트 풀오버. 무지 / 소매 및 밑단 시보리 / 크루넥.",
+      "textureTags": [
+        "KNIT"
+      ],
+      "details": [
+        "무지",
+        "소매 및 밑단 시보리",
+        "크루넥"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP009",
+        "displayName": "차콜 크루넥 니트 풀오버",
+        "color": "CHARCOAL",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP009",
+        "imageUrl": null,
+        "imageSha256": "ac56d7b012cc7c641db285b49b947844896cc0a097d37643017839e4bb85eddb",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "차콜 크루넥 니트. 장식 없는 몸판과 소매·목선·밑단의 시보리가 특징이다.",
+          "details": [
+            "무지",
+            "소매 및 밑단 시보리",
+            "크루넥"
+          ],
+          "searchKeywords": [
+            "차콜 크루넥 니트 풀오버",
+            "상의",
+            "남녀공용",
+            "차콜",
+            "무지",
+            "레귤러핏",
+            "기본 기장",
+            "긴소매",
+            "미니멀",
+            "클래식",
+            "캐주얼",
+            "일상",
+            "출근",
+            "데이트",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "소매 및 밑단 시보리",
+            "크루넥"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP010",
+    "productName": "네이비 하프집업 니트",
+    "category": "TOP",
+    "subCategory": "HALF_ZIP_KNIT",
+    "gender": "UNISEX",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "HALF_ZIP_COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "네이비 하프집업 니트. 하프집 지퍼 / 세워지는 칼라 / 소매 및 밑단 시보리.",
+      "textureTags": [
+        "KNIT"
+      ],
+      "details": [
+        "하프집 지퍼",
+        "세워지는 칼라",
+        "소매 및 밑단 시보리"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "MINIMAL",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP010",
+        "displayName": "네이비 하프집업 니트",
+        "color": "NAVY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP010",
+        "imageUrl": null,
+        "imageSha256": "04d56b1d1bfb65eaffb7f85d5314f299278a3c1f5a7cf99b3303ad30c3574452",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "네이비 하프집업 니트. 목부터 가슴까지 이어지는 짧은 지퍼와 접거나 세울 수 있는 칼라가 있다.",
+          "details": [
+            "하프집 지퍼",
+            "세워지는 칼라",
+            "소매 및 밑단 시보리"
+          ],
+          "searchKeywords": [
+            "네이비 하프집업 니트",
+            "상의",
+            "남녀공용",
+            "네이비",
+            "무지",
+            "레귤러핏",
+            "기본 기장",
+            "긴소매",
+            "클래식",
+            "미니멀",
+            "캐주얼",
+            "일상",
+            "출근",
+            "데이트",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "하프집 지퍼",
+            "세워지는 칼라",
+            "소매 및 밑단 시보리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP011",
+    "productName": "브이넥 니트 가디건",
+    "category": "TOP",
+    "subCategory": "KNIT_CARDIGAN",
+    "gender": "UNISEX",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "V_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "브이넥 니트 가디건. 브이넥 / 버튼 여밈 / 소매 및 밑단 시보리.",
+      "textureTags": [
+        "KNIT"
+      ],
+      "details": [
+        "브이넥",
+        "버튼 여밈",
+        "소매 및 밑단 시보리"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID",
+        "OUTER"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP011",
+        "displayName": "버건디 브이넥 니트 가디건",
+        "color": "BURGUNDY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP011",
+        "imageUrl": null,
+        "imageSha256": "a177eaa0a2e5a3b7265a417d4925df31f0838c39ecefc362b084e02e71a5d396",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "버건디 브이넥 가디건. 앞단추와 길게 파인 목선, 여유 있는 몸판을 갖춘 니트다.",
+          "details": [
+            "브이넥",
+            "버튼 여밈",
+            "소매 및 밑단 시보리"
+          ],
+          "searchKeywords": [
+            "버건디 브이넥 니트 가디건",
+            "상의",
+            "남녀공용",
+            "버건디",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "긴소매",
+            "클래식",
+            "캐주얼",
+            "일상",
+            "출근",
+            "데이트",
+            "봄",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "겉옷",
+            "브이넥",
+            "버튼 여밈",
+            "소매 및 밑단 시보리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP012",
+    "productName": "니트 베스트",
+    "category": "TOP",
+    "subCategory": "KNIT_VEST",
+    "gender": "UNISEX",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "SLEEVELESS",
+    "neckline": "V_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "니트 베스트. 브이넥 / 민소매 / 골지 테두리.",
+      "textureTags": [
+        "KNIT"
+      ],
+      "details": [
+        "브이넥",
+        "민소매",
+        "골지 테두리"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "CASUAL",
+        "MINIMAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "CAMPUS"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP012",
+        "displayName": "올리브 니트 베스트",
+        "color": "OLIVE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP012",
+        "imageUrl": null,
+        "imageSha256": "039c0ce81612437d904640432adf11fecc1625b0e179e79ef0c0aa8d816206b5",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "올리브 브이넥 니트 베스트. 소매가 없고 목선과 암홀, 밑단에 골지 테두리가 있다.",
+          "details": [
+            "브이넥",
+            "민소매",
+            "골지 테두리"
+          ],
+          "searchKeywords": [
+            "올리브 니트 베스트",
+            "상의",
+            "남녀공용",
+            "올리브",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "민소매",
+            "클래식",
+            "캐주얼",
+            "미니멀",
+            "일상",
+            "출근",
+            "캠퍼스",
+            "봄",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "브이넥",
+            "골지 테두리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP013",
+    "productName": "무지 헤비웨이트 맨투맨",
+    "category": "TOP",
+    "subCategory": "SWEATSHIRT",
+    "gender": "UNISEX",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "CREW_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "무지 헤비웨이트 맨투맨. 무지 / 소매 및 밑단 시보리 / 크루넥.",
+      "textureTags": [
+        "SWEATSHIRT_LIKE"
+      ],
+      "details": [
+        "무지",
+        "소매 및 밑단 시보리",
+        "크루넥"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "MINIMAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP013",
+        "displayName": "그레이 무지 헤비웨이트 맨투맨",
+        "color": "GRAY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP013",
+        "imageUrl": null,
+        "imageSha256": "5a92285d00025dcba0a0f3e30b2d89479c9c2d8cd691910e3c4b535d0a832b3e",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "멜란지 그레이 무지 맨투맨. 둥근 목선과 여유 있는 몸판, 시보리 밑단을 갖춘 디자인이다.",
+          "details": [
+            "무지",
+            "소매 및 밑단 시보리",
+            "크루넥"
+          ],
+          "searchKeywords": [
+            "그레이 무지 헤비웨이트 맨투맨",
+            "상의",
+            "남녀공용",
+            "그레이",
+            "무지",
+            "릴렉스드핏",
+            "기본 기장",
+            "긴소매",
+            "캐주얼",
+            "미니멀",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "소매 및 밑단 시보리",
+            "크루넥"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP014",
+    "productName": "그래픽 맨투맨",
+    "category": "TOP",
+    "subCategory": "GRAPHIC_SWEATSHIRT",
+    "gender": "UNISEX",
+    "price": 45000,
+    "currency": "KRW",
+    "pattern": "GRAPHIC",
+    "fit": "RELAXED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "CREW_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "그래픽 맨투맨. 가슴 원형 그래픽 / 소매 및 밑단 시보리 / 레터링 없음.",
+      "textureTags": [
+        "SWEATSHIRT_LIKE"
+      ],
+      "details": [
+        "가슴 원형 그래픽",
+        "소매 및 밑단 시보리",
+        "레터링 없음"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP014",
+        "displayName": "그레이 그래픽 맨투맨",
+        "color": "GRAY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP014",
+        "imageUrl": null,
+        "imageSha256": "7a6a714d035128a80a3d36ce3b232bc0bb44d2409ee3a188ddd6da548f45b5d8",
+        "visualMetadata": {
+          "secondaryColors": [
+            "GREEN"
+          ],
+          "description": "그레이 맨투맨 앞면에 짙은 초록색 원형 그래픽 하나가 배치된 디자인이다.",
+          "details": [
+            "가슴 원형 그래픽",
+            "소매 및 밑단 시보리",
+            "레터링 없음"
+          ],
+          "searchKeywords": [
+            "그레이 그래픽 맨투맨",
+            "상의",
+            "남녀공용",
+            "그레이",
+            "그린",
+            "그래픽",
+            "릴렉스드핏",
+            "기본 기장",
+            "긴소매",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "가슴 원형 그래픽",
+            "소매 및 밑단 시보리",
+            "레터링 없음"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-TOP015",
+    "productName": "네이비 오버핏 후드 티셔츠",
+    "category": "TOP",
+    "subCategory": "PULLOVER_HOODIE",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "OVERSIZED",
+    "length": "REGULAR",
+    "sleeveLength": "LONG",
+    "neckline": "HOOD",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "네이비 오버핏 후드 티셔츠. 후드 / 캥거루 포켓 / 드롭 숄더 / 소매 및 밑단 시보리.",
+      "textureTags": [
+        "SWEATSHIRT_LIKE"
+      ],
+      "details": [
+        "후드",
+        "캥거루 포켓",
+        "드롭 숄더",
+        "소매 및 밑단 시보리"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "STREET",
+        "SPORTY"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "MID"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "TOP015",
+        "displayName": "네이비 오버핏 후드 티셔츠",
+        "color": "NAVY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-TOP015",
+        "imageUrl": null,
+        "imageSha256": "35d868624e693da3616266d2026a95ca3491008759381bbcdbcad16c45b9d9f9",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "네이비 오버핏 풀오버 후드. 앞지퍼 없이 입는 형태이며 큰 앞포켓과 넉넉한 소매가 있다.",
+          "details": [
+            "후드",
+            "캥거루 포켓",
+            "드롭 숄더",
+            "소매 및 밑단 시보리"
+          ],
+          "searchKeywords": [
+            "네이비 오버핏 후드 티셔츠",
+            "상의",
+            "남녀공용",
+            "네이비",
+            "무지",
+            "오버핏",
+            "기본 기장",
+            "긴소매",
+            "캐주얼",
+            "스트릿",
+            "스포티",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "겨울",
+            "중간 레이어",
+            "후드",
+            "캥거루 포켓",
+            "드롭 숄더",
+            "소매 및 밑단 시보리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM001",
+    "productName": "와이드 생지 데님 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "RAW_WIDE_JEANS",
+    "gender": "UNISEX",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "와이드 생지 데님 팬츠. 와이드 스트레이트 / 벨트 고리 / 5포켓형 허리.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "와이드 스트레이트",
+        "벨트 고리",
+        "5포켓형 허리"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "WORKWEAR",
+        "MINIMAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM001",
+        "displayName": "인디고 와이드 생지 데님 팬츠",
+        "color": "INDIGO",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM001",
+        "imageUrl": null,
+        "imageSha256": "f01f4d151efe82e9f26c53a1fb747d263cc9081cf19f1835ec742516fbae0adb",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "짙은 인디고색 생지풍 와이드 데님. 큰 워싱 없이 곧고 넓게 내려오는 긴 바지다.",
+          "details": [
+            "생지풍 인디고",
+            "와이드 스트레이트",
+            "벨트 고리",
+            "5포켓형 허리"
+          ],
+          "searchKeywords": [
+            "인디고 와이드 생지 데님 팬츠",
+            "하의",
+            "남녀공용",
+            "인디고",
+            "무지",
+            "와이드핏",
+            "긴 바지",
+            "캐주얼",
+            "워크웨어",
+            "미니멀",
+            "일상",
+            "캠퍼스",
+            "데이트",
+            "봄",
+            "가을",
+            "겨울",
+            "생지풍 인디고",
+            "와이드 스트레이트",
+            "벨트 고리",
+            "5포켓형 허리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM002",
+    "productName": "스트레이트 데님 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "STRAIGHT_JEANS",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "스트레이트 데님 팬츠. 스트레이트 실루엣 / 자연스러운 워싱 / 벨트 고리 / 5포켓형 허리.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "스트레이트 실루엣",
+        "자연스러운 워싱",
+        "벨트 고리",
+        "5포켓형 허리"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM002",
+        "displayName": "중청 스트레이트 데님 팬츠",
+        "color": "BLUE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM002",
+        "imageUrl": null,
+        "imageSha256": "cacc96ea2c9b44b1e2a25d78d4a102a34965ca93cf9299af0d176380d9f589ef",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "중청 스트레이트 데님. 자연스러운 워싱과 곧게 내려오는 바짓단이 특징이다.",
+          "details": [
+            "스트레이트 실루엣",
+            "자연스러운 워싱",
+            "벨트 고리",
+            "5포켓형 허리"
+          ],
+          "searchKeywords": [
+            "중청 스트레이트 데님 팬츠",
+            "하의",
+            "남녀공용",
+            "블루",
+            "무지",
+            "레귤러핏",
+            "긴 바지",
+            "캐주얼",
+            "클래식",
+            "일상",
+            "캠퍼스",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "겨울",
+            "스트레이트 실루엣",
+            "자연스러운 워싱",
+            "벨트 고리",
+            "5포켓형 허리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM003",
+    "productName": "워싱 와이드 데님 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "BLACK_WASH_JEANS",
+    "gender": "UNISEX",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "워싱 와이드 데님 팬츠. 흑청 워싱 / 와이드 스트레이트 / 벨트 고리 / 5포켓형 허리.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "흑청 워싱",
+        "와이드 스트레이트",
+        "벨트 고리",
+        "5포켓형 허리"
+      ],
+      "styleTags": [
+        "STREET",
+        "CASUAL",
+        "MINIMAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "SOCIAL_OUTING"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM003",
+        "displayName": "워싱 흑청 와이드 데님 팬츠",
+        "color": "CHARCOAL",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM003",
+        "imageUrl": null,
+        "imageSha256": "21f24ef12c4f7022dc95ca826c9eb9a67c50c2f6b19164b728f90442cbfbea9a",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "워싱한 차콜 흑청 와이드 데님. 봉제선 주변의 밝은 워싱과 넓은 바짓단이 보인다.",
+          "details": [
+            "흑청 워싱",
+            "와이드 스트레이트",
+            "벨트 고리",
+            "5포켓형 허리"
+          ],
+          "searchKeywords": [
+            "워싱 흑청 와이드 데님 팬츠",
+            "하의",
+            "남녀공용",
+            "차콜",
+            "무지",
+            "와이드핏",
+            "긴 바지",
+            "스트릿",
+            "캐주얼",
+            "미니멀",
+            "일상",
+            "캠퍼스",
+            "모임",
+            "봄",
+            "가을",
+            "겨울",
+            "흑청 워싱",
+            "와이드 스트레이트",
+            "벨트 고리",
+            "5포켓형 허리"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM004",
+    "productName": "카펜터 데님 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "CARPENTER_JEANS",
+    "gender": "UNISEX",
+    "price": 69000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "카펜터 데님 팬츠. 해머 루프 / 사이드 유틸리티 포켓 / 와이드 실루엣 / 대비 스티치.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "해머 루프",
+        "사이드 유틸리티 포켓",
+        "와이드 실루엣",
+        "대비 스티치"
+      ],
+      "styleTags": [
+        "WORKWEAR",
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM004",
+        "displayName": "블루 카펜터 데님 팬츠",
+        "color": "BLUE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM004",
+        "imageUrl": null,
+        "imageSha256": "ddfe5716fd2f1fedb24485e4f1aad310e7ac680d323682ea9cb1a52807ae65ae",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블루 카펜터 데님. 옆면 유틸리티 포켓과 해머 루프를 갖춘 넓은 통의 긴 바지다.",
+          "details": [
+            "해머 루프",
+            "사이드 유틸리티 포켓",
+            "와이드 실루엣",
+            "대비 스티치"
+          ],
+          "searchKeywords": [
+            "블루 카펜터 데님 팬츠",
+            "하의",
+            "남녀공용",
+            "블루",
+            "무지",
+            "와이드핏",
+            "긴 바지",
+            "워크웨어",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "해머 루프",
+            "사이드 유틸리티 포켓",
+            "와이드 실루엣",
+            "대비 스티치"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM005",
+    "productName": "투턱 와이드 슬랙스",
+    "category": "BOTTOM",
+    "subCategory": "DOUBLE_PLEAT_SLACKS",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "투턱 와이드 슬랙스. 투턱 / 앞주름 / 벨트 고리 / 와이드 실루엣.",
+      "textureTags": [
+        "SMOOTH_WOVEN"
+      ],
+      "details": [
+        "투턱",
+        "앞주름",
+        "벨트 고리",
+        "와이드 실루엣"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "OFFICE",
+        "INTERVIEW",
+        "WEDDING_GUEST",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "DRESSY",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM005",
+        "displayName": "차콜 투턱 와이드 슬랙스",
+        "color": "CHARCOAL",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM005",
+        "imageUrl": null,
+        "imageSha256": "12e78882c50a89d6b320e8dd52092e0e8d376e4355bd338ec81d8fa21e5100b4",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "차콜 투턱 와이드 슬랙스. 허리 앞의 여러 주름과 넓게 내려오는 다리 실루엣이 특징이다.",
+          "details": [
+            "투턱",
+            "앞주름",
+            "벨트 고리",
+            "와이드 실루엣"
+          ],
+          "searchKeywords": [
+            "차콜 투턱 와이드 슬랙스",
+            "하의",
+            "남녀공용",
+            "차콜",
+            "무지",
+            "와이드핏",
+            "긴 바지",
+            "미니멀",
+            "클래식",
+            "출근",
+            "면접",
+            "결혼식 하객",
+            "데이트",
+            "봄",
+            "가을",
+            "투턱",
+            "앞주름",
+            "벨트 고리",
+            "와이드 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM006",
+    "productName": "세미 와이드 슬랙스",
+    "category": "BOTTOM",
+    "subCategory": "SEMI_WIDE_SLACKS",
+    "gender": "UNISEX",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "SEMI_WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "세미 와이드 슬랙스. 앞주름 / 벨트 고리 / 세미 와이드 실루엣.",
+      "textureTags": [
+        "SMOOTH_WOVEN"
+      ],
+      "details": [
+        "앞주름",
+        "벨트 고리",
+        "세미 와이드 실루엣"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "OFFICE",
+        "INTERVIEW",
+        "WEDDING_GUEST",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "DRESSY",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM006",
+        "displayName": "블랙 세미 와이드 슬랙스",
+        "color": "BLACK",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM006",
+        "imageUrl": null,
+        "imageSha256": "e535d2041019c65e994ce15a035fddcffefa9dedf7bf209c8861c21453220f6e",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 세미 와이드 슬랙스. 과하지 않은 통과 곧은 앞주름으로 구성된 단정한 긴 바지다.",
+          "details": [
+            "앞주름",
+            "벨트 고리",
+            "세미 와이드 실루엣"
+          ],
+          "searchKeywords": [
+            "블랙 세미 와이드 슬랙스",
+            "하의",
+            "남녀공용",
+            "블랙",
+            "무지",
+            "세미와이드핏",
+            "긴 바지",
+            "미니멀",
+            "클래식",
+            "출근",
+            "면접",
+            "결혼식 하객",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "앞주름",
+            "벨트 고리",
+            "세미 와이드 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM007",
+    "productName": "원턱 치노 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "PLEATED_CHINOS",
+    "gender": "UNISEX",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "원턱 치노 팬츠. 원턱 / 벨트 고리 / 스트레이트 실루엣.",
+      "textureTags": [
+        "COTTON_LIKE_WOVEN"
+      ],
+      "details": [
+        "원턱",
+        "벨트 고리",
+        "스트레이트 실루엣"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "CASUAL",
+        "MINIMAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM007",
+        "displayName": "베이지 원턱 치노 팬츠",
+        "color": "BEIGE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM007",
+        "imageUrl": null,
+        "imageSha256": "51c0ed195e2287292c3fd1d0c3a0251a410c79a2b3967101450019d1640a09b4",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "베이지 원턱 치노 팬츠. 허리 앞주름과 여유 있는 직선형 다리 라인이 보인다.",
+          "details": [
+            "원턱",
+            "벨트 고리",
+            "스트레이트 실루엣"
+          ],
+          "searchKeywords": [
+            "베이지 원턱 치노 팬츠",
+            "하의",
+            "남녀공용",
+            "베이지",
+            "무지",
+            "릴렉스드핏",
+            "긴 바지",
+            "클래식",
+            "캐주얼",
+            "미니멀",
+            "일상",
+            "출근",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "원턱",
+            "벨트 고리",
+            "스트레이트 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM008",
+    "productName": "퍼티그 코튼 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "FATIGUE_PANTS",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "퍼티그 코튼 팬츠. 전면 대형 패치 포켓 / 벨트 고리 / 스트레이트 실루엣.",
+      "textureTags": [
+        "COTTON_LIKE_WOVEN"
+      ],
+      "details": [
+        "전면 대형 패치 포켓",
+        "벨트 고리",
+        "스트레이트 실루엣"
+      ],
+      "styleTags": [
+        "WORKWEAR",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM008",
+        "displayName": "카키 퍼티그 코튼 팬츠",
+        "color": "KHAKI",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM008",
+        "imageUrl": null,
+        "imageSha256": "9d12dc740cbe08e7c1586066031cb1ffc28e9b1bbba6464e11f1d8df351242a9",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "카키 퍼티그 팬츠. 양쪽 앞면에 커다란 패치 포켓이 있는 직선형 워크 팬츠다.",
+          "details": [
+            "전면 대형 패치 포켓",
+            "벨트 고리",
+            "스트레이트 실루엣"
+          ],
+          "searchKeywords": [
+            "카키 퍼티그 코튼 팬츠",
+            "하의",
+            "남녀공용",
+            "카키",
+            "무지",
+            "릴렉스드핏",
+            "긴 바지",
+            "워크웨어",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "전면 대형 패치 포켓",
+            "벨트 고리",
+            "스트레이트 실루엣",
+            "카키 그린",
+            "올리브톤"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM009",
+    "productName": "파라슈트 나일론 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "PARACHUTE_PANTS",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "파라슈트 나일론 팬츠. 밴딩 및 스트링 허리 / 밑단 조임끈 / 주름 표현 / 와이드 실루엣.",
+      "textureTags": [
+        "NYLON_LIKE"
+      ],
+      "details": [
+        "밴딩 및 스트링 허리",
+        "밑단 조임끈",
+        "주름 표현",
+        "와이드 실루엣"
+      ],
+      "styleTags": [
+        "STREET",
+        "SPORTY",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL",
+        "LIGHT_OUTDOOR"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM009",
+        "displayName": "그레이 파라슈트 나일론 팬츠",
+        "color": "GRAY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM009",
+        "imageUrl": null,
+        "imageSha256": "991e5e1dae525670b695a6a8dabcbb6411f333f8606a20957f137e0a2e1f5de5",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "연한 그레이 파라슈트 팬츠. 넉넉한 통과 허리 스트링, 조일 수 있는 밑단이 보인다.",
+          "details": [
+            "밴딩 및 스트링 허리",
+            "밑단 조임끈",
+            "주름 표현",
+            "와이드 실루엣"
+          ],
+          "searchKeywords": [
+            "그레이 파라슈트 나일론 팬츠",
+            "하의",
+            "남녀공용",
+            "그레이",
+            "무지",
+            "와이드핏",
+            "긴 바지",
+            "스트릿",
+            "스포티",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "가벼운 야외활동",
+            "봄",
+            "여름",
+            "가을",
+            "밴딩 및 스트링 허리",
+            "밑단 조임끈",
+            "주름 표현",
+            "와이드 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM010",
+    "productName": "코튼 카고 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "CARGO_PANTS",
+    "gender": "UNISEX",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "코튼 카고 팬츠. 허벅지 카고 포켓 / 벨트 고리 / 넓은 바짓단.",
+      "textureTags": [
+        "COTTON_LIKE_WOVEN"
+      ],
+      "details": [
+        "허벅지 카고 포켓",
+        "벨트 고리",
+        "넓은 바짓단"
+      ],
+      "styleTags": [
+        "WORKWEAR",
+        "STREET",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM010",
+        "displayName": "카키 코튼 카고 팬츠",
+        "color": "KHAKI",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM010",
+        "imageUrl": null,
+        "imageSha256": "1459e12310a26cc7e4e6acd52d1630790a253cd0cc6a49f1c4b723a1598b8766",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "카키 카고 팬츠. 양쪽 허벅지의 큰 덮개 포켓과 넓은 바짓단이 특징이다.",
+          "details": [
+            "허벅지 카고 포켓",
+            "벨트 고리",
+            "넓은 바짓단"
+          ],
+          "searchKeywords": [
+            "카키 코튼 카고 팬츠",
+            "하의",
+            "남녀공용",
+            "카키",
+            "무지",
+            "와이드핏",
+            "긴 바지",
+            "워크웨어",
+            "스트릿",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "허벅지 카고 포켓",
+            "벨트 고리",
+            "넓은 바짓단",
+            "카키 그린",
+            "올리브톤"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-BTM011",
+    "productName": "와이드 스웨트 팬츠",
+    "category": "BOTTOM",
+    "subCategory": "SWEATPANTS",
+    "gender": "UNISEX",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "WIDE",
+    "length": "FULL_LENGTH",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "와이드 스웨트 팬츠. 밴딩 및 스트링 허리 / 일자 오픈 밑단 / 와이드 실루엣.",
+      "textureTags": [
+        "SWEATSHIRT_LIKE"
+      ],
+      "details": [
+        "밴딩 및 스트링 허리",
+        "일자 오픈 밑단",
+        "와이드 실루엣"
+      ],
+      "styleTags": [
+        "SPORTY",
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL",
+        "LOUNGE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "BTM011",
+        "displayName": "그레이 와이드 스웨트 팬츠",
+        "color": "GRAY",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-BTM011",
+        "imageUrl": null,
+        "imageSha256": "a4bc50c3b6b237eb749eba58e485231126aeb605f8f4325cea4c9ce2f9ebb4a3",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "멜란지 그레이 와이드 스웨트 팬츠. 허리 스트링과 발목을 조이지 않는 일자 밑단이 있다.",
+          "details": [
+            "밴딩 및 스트링 허리",
+            "일자 오픈 밑단",
+            "와이드 실루엣"
+          ],
+          "searchKeywords": [
+            "그레이 와이드 스웨트 팬츠",
+            "하의",
+            "남녀공용",
+            "그레이",
+            "무지",
+            "와이드핏",
+            "긴 바지",
+            "스포티",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "실내 휴식",
+            "봄",
+            "가을",
+            "겨울",
+            "밴딩 및 스트링 허리",
+            "일자 오픈 밑단",
+            "와이드 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SKT001",
+    "productName": "로우라이즈 데님 미니스커트",
+    "category": "BOTTOM",
+    "subCategory": "DENIM_MINI_SKIRT",
+    "gender": "WOMEN",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "MINI",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "로우라이즈 데님 미니스커트. 로우라이즈형 허리 / 벨트 고리 / 5포켓형 허리 / 짧은 일자 실루엣.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "로우라이즈형 허리",
+        "벨트 고리",
+        "5포켓형 허리",
+        "짧은 일자 실루엣"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SKT001",
+        "displayName": "인디고 로우라이즈 데님 미니스커트",
+        "color": "INDIGO",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SKT001",
+        "imageUrl": null,
+        "imageSha256": "06167133d13c43224e8894c3a8f88928b86eccb519baf3c9046750bb3536866e",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "인디고 데님 미니스커트. 벨트 고리와 데님 포켓 구성이 있는 짧은 일자형 디자인이다.",
+          "details": [
+            "로우라이즈형 허리",
+            "벨트 고리",
+            "5포켓형 허리",
+            "짧은 일자 실루엣"
+          ],
+          "searchKeywords": [
+            "인디고 로우라이즈 데님 미니스커트",
+            "하의",
+            "여성",
+            "인디고",
+            "무지",
+            "레귤러핏",
+            "미니",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "로우라이즈형 허리",
+            "벨트 고리",
+            "5포켓형 허리",
+            "짧은 일자 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SKT002",
+    "productName": "플리츠 미니스커트",
+    "category": "BOTTOM",
+    "subCategory": "PLEATED_MINI_SKIRT",
+    "gender": "WOMEN",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "MINI",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "플리츠 미니스커트. 반복 플리츠 / 깔끔한 허리선 / 미니 기장.",
+      "textureTags": [
+        "SMOOTH_WOVEN"
+      ],
+      "details": [
+        "반복 플리츠",
+        "깔끔한 허리선",
+        "미니 기장"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SKT002",
+        "displayName": "차콜 플리츠 미니스커트",
+        "color": "CHARCOAL",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SKT002",
+        "imageUrl": null,
+        "imageSha256": "c3cdd12cc238d781b0fdd247d2f64aebdffc6073af111205018db92e6d4f8894",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "차콜 플리츠 미니스커트. 허리 아래로 일정한 세로 주름이 반복되는 짧은 스커트다.",
+          "details": [
+            "반복 플리츠",
+            "깔끔한 허리선",
+            "미니 기장"
+          ],
+          "searchKeywords": [
+            "차콜 플리츠 미니스커트",
+            "하의",
+            "여성",
+            "차콜",
+            "무지",
+            "레귤러핏",
+            "미니",
+            "클래식",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "반복 플리츠",
+            "깔끔한 허리선",
+            "미니 기장"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SKT003",
+    "productName": "코튼 H라인 롱 스커트",
+    "category": "BOTTOM",
+    "subCategory": "COTTON_LONG_SKIRT",
+    "gender": "WOMEN",
+    "price": 45000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "LONG",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "코튼 H라인 롱 스커트. H라인 / 앞트임 / 단정한 허리선.",
+      "textureTags": [
+        "COTTON_LIKE_WOVEN"
+      ],
+      "details": [
+        "H라인",
+        "앞트임",
+        "단정한 허리선"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SKT003",
+        "displayName": "베이지 코튼 H라인 롱 스커트",
+        "color": "BEIGE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SKT003",
+        "imageUrl": null,
+        "imageSha256": "dc1dbe6f23c21d341dee878abf754be168cbd447c1f3ae61a48c72e165ccf9d0",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "베이지 H라인 롱 스커트. 직선적인 실루엣과 밑단 앞트임이 특징이다.",
+          "details": [
+            "H라인",
+            "앞트임",
+            "단정한 허리선"
+          ],
+          "searchKeywords": [
+            "베이지 코튼 H라인 롱 스커트",
+            "하의",
+            "여성",
+            "베이지",
+            "무지",
+            "레귤러핏",
+            "롱 기장",
+            "미니멀",
+            "클래식",
+            "캐주얼",
+            "일상",
+            "출근",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "H라인",
+            "앞트임",
+            "단정한 허리선"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SKT004",
+    "productName": "나일론 카고 롱 스커트",
+    "category": "BOTTOM",
+    "subCategory": "CARGO_LONG_SKIRT",
+    "gender": "WOMEN",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "나일론 카고 롱 스커트. 카고 플랩 포켓 / 밴딩 및 스트링 허리 / 모인 밑단 / 주름 표현.",
+      "textureTags": [
+        "NYLON_LIKE"
+      ],
+      "details": [
+        "카고 플랩 포켓",
+        "밴딩 및 스트링 허리",
+        "모인 밑단",
+        "주름 표현"
+      ],
+      "styleTags": [
+        "STREET",
+        "WORKWEAR",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SKT004",
+        "displayName": "카키 나일론 카고 롱 스커트",
+        "color": "KHAKI",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SKT004",
+        "imageUrl": null,
+        "imageSha256": "da91500fab162842649d45e139458b22729b19c095aeda4b439027162b406382",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "카키 카고 롱 스커트. 허리 스트링과 양옆 덮개 포켓, 살짝 모인 밑단이 있다.",
+          "details": [
+            "카고 플랩 포켓",
+            "밴딩 및 스트링 허리",
+            "모인 밑단",
+            "주름 표현"
+          ],
+          "searchKeywords": [
+            "카키 나일론 카고 롱 스커트",
+            "하의",
+            "여성",
+            "카키",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "스트릿",
+            "워크웨어",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "카고 플랩 포켓",
+            "밴딩 및 스트링 허리",
+            "모인 밑단",
+            "주름 표현",
+            "카키 그린",
+            "올리브톤"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SKT005",
+    "productName": "데님 롱 스커트",
+    "category": "BOTTOM",
+    "subCategory": "DENIM_LONG_SKIRT",
+    "gender": "WOMEN",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "REGULAR",
+    "length": "LONG",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "데님 롱 스커트. 앞트임 / 벨트 고리 / 5포켓형 허리 / 직선 실루엣.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "앞트임",
+        "벨트 고리",
+        "5포켓형 허리",
+        "직선 실루엣"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "CLASSIC",
+        "WORKWEAR"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SKT005",
+        "displayName": "블루 데님 롱 스커트",
+        "color": "BLUE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SKT005",
+        "imageUrl": null,
+        "imageSha256": "677bab31a63dfcd6a8e6b711110bf51ec534af68adef47c67997622acae8d0e2",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블루 데님 롱 스커트. 데님 포켓 구성과 앞트임이 있는 긴 직선형 디자인이다.",
+          "details": [
+            "앞트임",
+            "벨트 고리",
+            "5포켓형 허리",
+            "직선 실루엣"
+          ],
+          "searchKeywords": [
+            "블루 데님 롱 스커트",
+            "하의",
+            "여성",
+            "블루",
+            "무지",
+            "레귤러핏",
+            "롱 기장",
+            "캐주얼",
+            "클래식",
+            "워크웨어",
+            "일상",
+            "캠퍼스",
+            "데이트",
+            "봄",
+            "가을",
+            "앞트임",
+            "벨트 고리",
+            "5포켓형 허리",
+            "직선 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SKT006",
+    "productName": "니트 저지 롱 스커트",
+    "category": "BOTTOM",
+    "subCategory": "JERSEY_LONG_SKIRT",
+    "gender": "WOMEN",
+    "price": 39000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "니트 저지 롱 스커트. 밴딩 허리 / 무지 / 직선 실루엣.",
+      "textureTags": [
+        "JERSEY_LIKE"
+      ],
+      "details": [
+        "밴딩 허리",
+        "무지",
+        "직선 실루엣"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "DATE",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "BOTTOM"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SKT006",
+        "displayName": "블랙 니트 저지 롱 스커트",
+        "color": "BLACK",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SKT006",
+        "imageUrl": null,
+        "imageSha256": "aa4b4387c542c136c7291bcd2f2fb6f217e88707297d9963339eac3b12f7a44f",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 저지풍 롱 스커트. 밴딩 허리와 장식 없는 긴 몸판으로 구성되어 있다.",
+          "details": [
+            "밴딩 허리",
+            "무지",
+            "직선 실루엣"
+          ],
+          "searchKeywords": [
+            "블랙 니트 저지 롱 스커트",
+            "하의",
+            "여성",
+            "블랙",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "미니멀",
+            "캐주얼",
+            "일상",
+            "데이트",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "밴딩 허리",
+            "직선 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-DRS001",
+    "productName": "슬리브리스 롱 원피스",
+    "category": "DRESS",
+    "subCategory": "SLEEVELESS_DRESS",
+    "gender": "WOMEN",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": "SLEEVELESS",
+    "neckline": "ROUND_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "슬리브리스 롱 원피스. 민소매 / 라운드 넥 / 완만한 A라인 / 무지.",
+      "textureTags": [
+        "JERSEY_LIKE"
+      ],
+      "details": [
+        "민소매",
+        "라운드 넥",
+        "완만한 A라인",
+        "무지"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "DATE",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "ONEPIECE"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "DRS001",
+        "displayName": "블랙 슬리브리스 롱 원피스",
+        "color": "BLACK",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-DRS001",
+        "imageUrl": null,
+        "imageSha256": "750b2768a597cd0fb1d1431d27196a15d2e51caa599ac8d3a557a00ce545d9f5",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 슬리브리스 롱 원피스. 둥근 목선과 아래로 넓어지는 실루엣을 갖춘 레이어드용 디자인이다.",
+          "details": [
+            "민소매",
+            "라운드 넥",
+            "완만한 A라인",
+            "무지"
+          ],
+          "searchKeywords": [
+            "블랙 슬리브리스 롱 원피스",
+            "원피스",
+            "여성",
+            "블랙",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "민소매",
+            "미니멀",
+            "캐주얼",
+            "일상",
+            "데이트",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "라운드 넥",
+            "완만한 A라인"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-DRS002",
+    "productName": "데님 오버롤 원피스",
+    "category": "DRESS",
+    "subCategory": "DENIM_OVERALL_DRESS",
+    "gender": "WOMEN",
+    "price": 79000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": "SLEEVELESS",
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "데님 오버롤 원피스. 조절 버클형 멜빵 / 가슴 포켓 / 데님 스커트 몸판 / 대비 스티치.",
+      "textureTags": [
+        "DENIM_LIKE"
+      ],
+      "details": [
+        "조절 버클형 멜빵",
+        "가슴 포켓",
+        "데님 스커트 몸판",
+        "대비 스티치"
+      ],
+      "styleTags": [
+        "WORKWEAR",
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "ONEPIECE"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "DRS002",
+        "displayName": "인디고 데님 오버롤 원피스",
+        "color": "INDIGO",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-DRS002",
+        "imageUrl": null,
+        "imageSha256": "21ec56dc917ea0d072498e1e22d09a47ae84b22231d55e01635e5ca98b0ed870",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "인디고 데님 오버롤 원피스. 멜빵과 가슴 포켓 아래로 긴 스커트 몸판이 이어진다.",
+          "details": [
+            "조절 버클형 멜빵",
+            "가슴 포켓",
+            "데님 스커트 몸판",
+            "대비 스티치"
+          ],
+          "searchKeywords": [
+            "인디고 데님 오버롤 원피스",
+            "원피스",
+            "여성",
+            "인디고",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "민소매",
+            "워크웨어",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "가을",
+            "조절 버클형 멜빵",
+            "가슴 포켓",
+            "데님 스커트 몸판",
+            "대비 스티치"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-DRS003",
+    "productName": "브이넥 피나포어 원피스",
+    "category": "DRESS",
+    "subCategory": "PINAFORE_DRESS",
+    "gender": "WOMEN",
+    "price": 69000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "RELAXED",
+    "length": "LONG",
+    "sleeveLength": "SLEEVELESS",
+    "neckline": "V_NECK",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "브이넥 피나포어 원피스. 깊은 브이넥 / 넓은 암홀 / 민소매 / 직선 실루엣.",
+      "textureTags": [
+        "SMOOTH_WOVEN"
+      ],
+      "details": [
+        "깊은 브이넥",
+        "넓은 암홀",
+        "민소매",
+        "직선 실루엣"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "ONEPIECE"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "DRS003",
+        "displayName": "차콜 브이넥 피나포어 원피스",
+        "color": "CHARCOAL",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-DRS003",
+        "imageUrl": null,
+        "imageSha256": "6f94b462421b55ea10646a7a5b1a0373539666e1acad044fbbe5825b6cd3b8d6",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "차콜 피나포어 롱 원피스. 깊은 브이넥과 넓은 암홀로 이너를 겹쳐 입도록 기획한 디자인이다.",
+          "details": [
+            "깊은 브이넥",
+            "넓은 암홀",
+            "민소매",
+            "직선 실루엣"
+          ],
+          "searchKeywords": [
+            "차콜 브이넥 피나포어 원피스",
+            "원피스",
+            "여성",
+            "차콜",
+            "무지",
+            "릴렉스드핏",
+            "롱 기장",
+            "민소매",
+            "미니멀",
+            "클래식",
+            "일상",
+            "출근",
+            "데이트",
+            "봄",
+            "가을",
+            "겨울",
+            "깊은 브이넥",
+            "넓은 암홀",
+            "직선 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-DRS004",
+    "productName": "오버핏 셔츠형 롱 원피스",
+    "category": "DRESS",
+    "subCategory": "SHIRT_DRESS",
+    "gender": "WOMEN",
+    "price": 69000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": "OVERSIZED",
+    "length": "LONG",
+    "sleeveLength": "LONG",
+    "neckline": "COLLAR",
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "오버핏 셔츠형 롱 원피스. 앞면 전체 버튼 / 가슴 포켓 / 포인트 칼라 / 긴 직선 실루엣.",
+      "textureTags": [
+        "COTTON_LIKE_WOVEN"
+      ],
+      "details": [
+        "앞면 전체 버튼",
+        "가슴 포켓",
+        "포인트 칼라",
+        "긴 직선 실루엣"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CASUAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "DATE",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "ONEPIECE",
+        "OUTER"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "DRS004",
+        "displayName": "베이지 오버핏 셔츠형 롱 원피스",
+        "color": "BEIGE",
+        "size": "M",
+        "sizeUnit": "ALPHA",
+        "stockQuantity": 10,
+        "imageKey": "IMG-DRS004",
+        "imageUrl": null,
+        "imageSha256": "3c55a0d4ab6abd05ec1eb40968dd1ca15ffb10a631b0d945ac99b8f232d42173",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "베이지 셔츠형 롱 원피스. 긴 소매와 앞면 전체 버튼, 넉넉한 긴 몸판이 특징이다.",
+          "details": [
+            "앞면 전체 버튼",
+            "가슴 포켓",
+            "포인트 칼라",
+            "긴 직선 실루엣"
+          ],
+          "searchKeywords": [
+            "베이지 오버핏 셔츠형 롱 원피스",
+            "원피스",
+            "여성",
+            "베이지",
+            "무지",
+            "오버핏",
+            "롱 기장",
+            "긴소매",
+            "미니멀",
+            "캐주얼",
+            "클래식",
+            "일상",
+            "데이트",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "겉옷",
+            "앞면 전체 버튼",
+            "가슴 포켓",
+            "포인트 칼라",
+            "긴 직선 실루엣"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SHO001",
+    "productName": "캔버스 스니커즈",
+    "category": "SHOES",
+    "subCategory": "CANVAS_SNEAKERS",
+    "gender": "UNISEX",
+    "price": 49000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": null,
+    "length": null,
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "캔버스 스니커즈. 로우탑 / 레이스업.",
+      "textureTags": [
+        "CANVAS_LIKE",
+        "RUBBER_LIKE"
+      ],
+      "details": [
+        "로우탑",
+        "레이스업"
+      ],
+      "styleTags": [
+        "CASUAL",
+        "CLASSIC",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "FOOTWEAR"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SHO001",
+        "displayName": "화이트 캔버스 스니커즈",
+        "color": "WHITE",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO001",
+        "imageUrl": null,
+        "imageSha256": "01f727fc87e39062ac7e46b96f49a48bf0427878cb3974b0150781f2348447ea",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "화이트 캔버스 로우탑 스니커즈 한 켤레. 화이트 끈과 토캡, 밝은 밑창을 갖춘 디자인이다.",
+          "details": [
+            "로우탑",
+            "레이스업",
+            "고무 토캡",
+            "고무풍 밑창"
+          ],
+          "searchKeywords": [
+            "화이트 캔버스 스니커즈",
+            "신발",
+            "남녀공용",
+            "화이트",
+            "무지",
+            "캐주얼",
+            "클래식",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "로우탑",
+            "레이스업",
+            "고무 토캡",
+            "고무풍 밑창"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      },
+      {
+        "sku": "SHO002",
+        "displayName": "블랙 캔버스 스니커즈",
+        "color": "BLACK",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO002",
+        "imageUrl": null,
+        "imageSha256": "1eb513b9536e1da42f45f4dc25359f58773f3d7029fdd143433d02a6f2db6f3f",
+        "visualMetadata": {
+          "secondaryColors": [
+            "WHITE"
+          ],
+          "description": "블랙 캔버스 로우탑 스니커즈 한 켤레. 화이트 끈과 토캡, 밑창이 대비된다.",
+          "details": [
+            "로우탑",
+            "레이스업",
+            "화이트 토캡",
+            "화이트 스티치"
+          ],
+          "searchKeywords": [
+            "블랙 캔버스 스니커즈",
+            "신발",
+            "남녀공용",
+            "블랙",
+            "화이트",
+            "무지",
+            "캐주얼",
+            "클래식",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "로우탑",
+            "레이스업",
+            "화이트 토캡",
+            "화이트 스티치"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SHO003",
+    "productName": "로우탑 코트 스니커즈",
+    "category": "SHOES",
+    "subCategory": "COURT_SNEAKERS",
+    "gender": "UNISEX",
+    "price": 59000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": null,
+    "length": null,
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "로우탑 코트 스니커즈. 로우탑 / 레이스업 / 패널 절개.",
+      "textureTags": [
+        "LEATHER_LIKE",
+        "RUBBER_LIKE"
+      ],
+      "details": [
+        "로우탑",
+        "레이스업",
+        "패널 절개"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CASUAL",
+        "STREET"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "DATE",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "FOOTWEAR"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SHO003",
+        "displayName": "화이트 로우탑 코트 스니커즈",
+        "color": "WHITE",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO003",
+        "imageUrl": null,
+        "imageSha256": "5f1a4036fb40845125d6a451e4fbc327a234a14a25e5b8065f37b26f4155a3ef",
+        "visualMetadata": {
+          "secondaryColors": [
+            "IVORY",
+            "GRAY"
+          ],
+          "description": "화이트 코트형 로우탑 스니커즈 한 켤레. 매끈한 패널과 앞코 펀칭, 아이보리톤 밑창이 있다.",
+          "details": [
+            "로우탑",
+            "레이스업",
+            "앞코 펀칭",
+            "패널 절개"
+          ],
+          "searchKeywords": [
+            "화이트 로우탑 코트 스니커즈",
+            "신발",
+            "남녀공용",
+            "화이트",
+            "아이보리",
+            "그레이",
+            "무지",
+            "미니멀",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "데이트",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "겨울",
+            "로우탑",
+            "레이스업",
+            "앞코 펀칭",
+            "패널 절개"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      },
+      {
+        "sku": "SHO004",
+        "displayName": "블랙 로우탑 코트 스니커즈",
+        "color": "BLACK",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO004",
+        "imageUrl": null,
+        "imageSha256": "f07d3238ddaa3ec1371bb7879b7d86f64340022f9a7bd9da09482f4b287499b9",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 코트형 로우탑 스니커즈 한 켤레. 갑피와 끈, 밑창까지 블랙으로 구성된 디자인이다.",
+          "details": [
+            "로우탑",
+            "레이스업",
+            "블랙 밑창",
+            "패널 절개"
+          ],
+          "searchKeywords": [
+            "블랙 로우탑 코트 스니커즈",
+            "신발",
+            "남녀공용",
+            "블랙",
+            "무지",
+            "미니멀",
+            "캐주얼",
+            "스트릿",
+            "일상",
+            "캠퍼스",
+            "데이트",
+            "여행",
+            "봄",
+            "여름",
+            "가을",
+            "겨울",
+            "로우탑",
+            "레이스업",
+            "블랙 밑창",
+            "패널 절개"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SHO005",
+    "productName": "더비 슈즈",
+    "category": "SHOES",
+    "subCategory": "DERBY_SHOES",
+    "gender": "UNISEX",
+    "price": 69000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": null,
+    "length": null,
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "더비 슈즈. 오픈 레이싱 / 둥근 앞코 / 낮은 굽 / 매끈한 광택.",
+      "textureTags": [
+        "LEATHER_LIKE"
+      ],
+      "details": [
+        "오픈 레이싱",
+        "둥근 앞코",
+        "낮은 굽",
+        "매끈한 광택"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "MINIMAL"
+      ],
+      "occasionTags": [
+        "OFFICE",
+        "INTERVIEW",
+        "WEDDING_GUEST",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "FOOTWEAR"
+      ],
+      "formality": "DRESSY",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SHO005",
+        "displayName": "블랙 더비 슈즈",
+        "color": "BLACK",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO005",
+        "imageUrl": null,
+        "imageSha256": "39db1d77b80956f0064a6271f62d89215fac8d08e9879f2d300cd641a4818b89",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 더비 슈즈 한 켤레. 오픈 레이싱과 둥근 앞코, 낮은 굽을 갖춘 구두 디자인이다.",
+          "details": [
+            "오픈 레이싱",
+            "둥근 앞코",
+            "낮은 굽",
+            "매끈한 광택"
+          ],
+          "searchKeywords": [
+            "블랙 더비 슈즈",
+            "신발",
+            "남녀공용",
+            "블랙",
+            "무지",
+            "클래식",
+            "미니멀",
+            "출근",
+            "면접",
+            "결혼식 하객",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "겨울",
+            "오픈 레이싱",
+            "둥근 앞코",
+            "낮은 굽",
+            "매끈한 광택"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SHO006",
+    "productName": "페니 로퍼",
+    "category": "SHOES",
+    "subCategory": "PENNY_LOAFERS",
+    "gender": "UNISEX",
+    "price": 69000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": null,
+    "length": null,
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "페니 로퍼. 페니 스트랩 / 슬립온 / 모카신형 앞코 봉제 / 낮은 굽.",
+      "textureTags": [
+        "LEATHER_LIKE"
+      ],
+      "details": [
+        "페니 스트랩",
+        "슬립온",
+        "모카신형 앞코 봉제",
+        "낮은 굽"
+      ],
+      "styleTags": [
+        "CLASSIC",
+        "MINIMAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "OFFICE",
+        "WEDDING_GUEST",
+        "DATE"
+      ],
+      "seasonTags": [
+        "SPRING",
+        "SUMMER",
+        "AUTUMN"
+      ],
+      "layeringRoles": [
+        "FOOTWEAR"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": null,
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SHO006",
+        "displayName": "블랙 페니 로퍼",
+        "color": "BLACK",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO006",
+        "imageUrl": null,
+        "imageSha256": "d63cd703b46bddd771432c67fea577bdf95c1b894856638c7bd1fff9858b46dc",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 페니 로퍼 한 켤레. 발등 스트랩과 앞코의 둥근 봉제선이 보이는 슬립온 디자인이다.",
+          "details": [
+            "페니 스트랩",
+            "슬립온",
+            "모카신형 앞코 봉제",
+            "낮은 굽"
+          ],
+          "searchKeywords": [
+            "블랙 페니 로퍼",
+            "신발",
+            "남녀공용",
+            "블랙",
+            "무지",
+            "클래식",
+            "미니멀",
+            "일상",
+            "출근",
+            "결혼식 하객",
+            "데이트",
+            "봄",
+            "여름",
+            "가을",
+            "페니 스트랩",
+            "슬립온",
+            "모카신형 앞코 봉제",
+            "낮은 굽"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SHO007",
+    "productName": "양털 앵클부츠",
+    "category": "SHOES",
+    "subCategory": "SHEARLING_BOOTS",
+    "gender": "UNISEX",
+    "price": 79000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": null,
+    "length": null,
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "양털 앵클부츠. 앵클 높이 / 보송한 안감 표현 / 라운드 토 / 풀온.",
+      "textureTags": [
+        "SUEDE_LIKE",
+        "FLEECE_LIKE",
+        "RUBBER_LIKE"
+      ],
+      "details": [
+        "앵클 높이",
+        "보송한 안감 표현",
+        "라운드 토",
+        "풀온"
+      ],
+      "styleTags": [
+        "CASUAL"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "CAMPUS",
+        "TRAVEL"
+      ],
+      "seasonTags": [
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "FOOTWEAR"
+      ],
+      "formality": "CASUAL",
+      "bootHeight": "ANKLE",
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SHO007",
+        "displayName": "체스트넛 양털 앵클부츠",
+        "color": "CHESTNUT",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO007",
+        "imageUrl": null,
+        "imageSha256": "24d3c1d0b3bc441413abd682eaab0380f08f70f89a9fbedce857fb0dce373df0",
+        "visualMetadata": {
+          "secondaryColors": [
+            "IVORY"
+          ],
+          "description": "체스트넛색 앵클부츠 한 켤레. 스웨이드풍 겉면과 입구의 밝고 보송한 안감이 보인다.",
+          "details": [
+            "앵클 높이",
+            "보송한 안감 표현",
+            "라운드 토",
+            "풀온"
+          ],
+          "searchKeywords": [
+            "체스트넛 양털 앵클부츠",
+            "신발",
+            "남녀공용",
+            "체스트넛",
+            "아이보리",
+            "무지",
+            "앵클",
+            "캐주얼",
+            "일상",
+            "캠퍼스",
+            "여행",
+            "겨울",
+            "앵클 높이",
+            "보송한 안감 표현",
+            "라운드 토",
+            "풀온"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  },
+  {
+    "productCode": "PRD-SHO008",
+    "productName": "롱부츠",
+    "category": "SHOES",
+    "subCategory": "KNEE_HIGH_BOOTS",
+    "gender": "WOMEN",
+    "price": 99000,
+    "currency": "KRW",
+    "pattern": "SOLID",
+    "fit": null,
+    "length": null,
+    "sleeveLength": null,
+    "neckline": null,
+    "aiMetadata": {
+      "schemaVersion": "2.0.0",
+      "description": "롱부츠. 무릎 아래 높이 / 낮고 넓은 굽 / 둥근 앞코 / 단순한 절개.",
+      "textureTags": [
+        "LEATHER_LIKE"
+      ],
+      "details": [
+        "무릎 아래 높이",
+        "낮고 넓은 굽",
+        "둥근 앞코",
+        "단순한 절개"
+      ],
+      "styleTags": [
+        "MINIMAL",
+        "CLASSIC"
+      ],
+      "occasionTags": [
+        "DAILY",
+        "DATE",
+        "SOCIAL_OUTING"
+      ],
+      "seasonTags": [
+        "AUTUMN",
+        "WINTER"
+      ],
+      "layeringRoles": [
+        "FOOTWEAR"
+      ],
+      "formality": "SMART_CASUAL",
+      "bootHeight": "KNEE_HIGH",
+      "materialComposition": null,
+      "measurements": null,
+      "provenance": {
+        "identity": "USER_CATALOG_BRIEF_AND_GENERATION_PLAN",
+        "attributes": "MANUAL_IMAGE_REVIEW_ESTIMATE",
+        "styling": "CURATED_SUGGESTION_NOT_OBJECTIVE_GROUND_TRUTH",
+        "commerce": "USER_APPROVED_SYNTHETIC_DEMO_PRICE"
+      }
+    },
+    "variants": [
+      {
+        "sku": "SHO008",
+        "displayName": "블랙 롱부츠",
+        "color": "BLACK",
+        "size": "250",
+        "sizeUnit": "MM",
+        "stockQuantity": 10,
+        "imageKey": "IMG-SHO008",
+        "imageUrl": null,
+        "imageSha256": "e462a0b98de812ca6bb22529f000364004a707436cf24fa34ecfd07656d652c3",
+        "visualMetadata": {
+          "secondaryColors": [],
+          "description": "블랙 롱부츠 한 켤레. 곧게 올라오는 긴 부츠 몸통과 낮고 넓은 굽, 둥근 앞코가 특징이다.",
+          "details": [
+            "무릎 아래 높이",
+            "낮고 넓은 굽",
+            "둥근 앞코",
+            "단순한 절개"
+          ],
+          "searchKeywords": [
+            "블랙 롱부츠",
+            "신발",
+            "여성",
+            "블랙",
+            "무지",
+            "롱부츠",
+            "미니멀",
+            "클래식",
+            "일상",
+            "데이트",
+            "모임",
+            "가을",
+            "겨울",
+            "무릎 아래 높이",
+            "낮고 넓은 굽",
+            "둥근 앞코",
+            "단순한 절개"
+          ],
+          "assetSource": "AI_GENERATED_DEMO_PRODUCT"
+        }
+      }
+    ]
+  }
+]

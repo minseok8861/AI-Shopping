@@ -90,6 +90,7 @@
   font-size: 19px;
   line-height: 25px;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .ai-chat-message-user {
@@ -116,6 +117,22 @@
 
 .ai-chat-occasion {
   margin: 27px 0 10px;
+}
+
+.ai-chat-recommendation-list {
+  min-height: 0;
+  margin-top: 24px;
+  overflow-y: auto;
+}
+
+.ai-chat-product + .ai-chat-product {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.ai-chat-product .ai-chat-products {
+  margin-top: 16px;
 }
 
 .ai-chat-recommendation img {

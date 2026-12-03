@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "productCode": {
+      "type": "string",
+      "pattern": "^PRD-[A-Z0-9-]+$",
+      "maxLength": 32
+    },
+    "productName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "category": {
+      "enum": [
+        "OUTER",
+        "TOP",
+        "BOTTOM",
+        "DRESS",
+        "SHOES"
+      ]
+    },
+    "subCategory": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "gender": {
+      "enum": [
+        "UNISEX",
+        "WOMEN",
+        "MEN"
+      ]
+    },
+    "price": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "currency": {
+      "const": "KRW"
+    },
+    "pattern": {
+      "enum": [
+        "SOLID",
+        "STRIPE",
+        "CHECK",
+        "GRAPHIC"
+      ]
+    },
+    "fit": {
+      "enum": [
+        "REGULAR",
+        "RELAXED",
+        "OVERSIZED",
+        "WIDE",
+        "SEMI_WIDE",
+        null
+      ]
+    },
+    "length": {
+      "enum": [
+        "CROPPED",
+        "REGULAR",
+        "LONG",
+        "MINI",
+        "FULL_LENGTH",
+        null
+      ]
+    },
+    "sleeveLength": {
+      "enum": [
+        "SHORT",
+        "LONG",
+        "SLEEVELESS",
+        null
+      ]
+    },
+    "neckline": {
+      "enum": [
+        "COLLAR",
+        "NOTCHED_LAPEL",
+        "ROUND_NECK",
+        "HOOD",
+        "CREW_NECK",
+        "BUTTON_DOWN_COLLAR",
+        "HALF_ZIP_COLLAR",
+        "V_NECK",
+        null
+      ]
+    },
+    "aiMetadata": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "2.0.0"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "textureTags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "styleTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "MINIMAL",
+              "CLASSIC",
+              "CASUAL",
+              "STREET",
+              "WORKWEAR",
+              "SPORTY"
+            ]
+          }
+        },
+        "occasionTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "DAILY",
+              "OFFICE",
+              "INTERVIEW",
+              "WEDDING_GUEST",
+              "DATE",
+              "CAMPUS",
+              "TRAVEL",
+              "LIGHT_OUTDOOR",
+              "SOCIAL_OUTING",
+              "LOUNGE"
+            ]
+          }
+        },
+        "seasonTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "SPRING",
+              "SUMMER",
+              "AUTUMN",
+              "WINTER"
+            ]
+          }
+        },
+        "layeringRoles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "INNER",
+              "MID",
+              "OUTER",
+              "BOTTOM",
+              "ONEPIECE",
+              "FOOTWEAR"
+            ]
+          }
+        },
+        "formality": {
+          "enum": [
+            "CASUAL",
+            "SMART_CASUAL",
+            "DRESSY"
+          ]
+        },
+        "bootHeight": {
+          "enum": [
+            "ANKLE",
+            "KNEE_HIGH",
+            null
+          ]
+        },
+        "materialComposition": {
+          "type": "null"
+        },
+        "measurements": {
+          "type": "null"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "identity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attributes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "styling": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commerce": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "identity",
+            "attributes",
+            "styling",
+            "commerce"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "description",
+        "textureTags",
+        "details",
+        "styleTags",
+        "occasionTags",
+        "seasonTags",
+        "layeringRoles",
+        "formality",
+        "bootHeight",
+        "materialComposition",
+        "measurements",
+        "provenance"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "productCode",
+    "productName",
+    "category",
+    "subCategory",
+    "gender",
+    "price",
+    "currency",
+    "pattern",
+    "fit",
+    "length",
+    "sleeveLength",
+    "neckline",
+    "aiMetadata"
+  ],
+  "additionalProperties": false
+}

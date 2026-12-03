@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "imageKey": {
+      "type": "string",
+      "pattern": "^IMG-[A-Z0-9-]+$"
+    },
+    "imageFile": {
+      "type": "string",
+      "pattern": "^images/[A-Z0-9]+\\.png$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sku": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{0,39}$"
+    },
+    "productCode": {
+      "type": "string",
+      "pattern": "^PRD-[A-Z0-9-]+$",
+      "maxLength": 32
+    },
+    "color": {
+      "enum": [
+        "WHITE",
+        "BLACK",
+        "GRAY",
+        "CHARCOAL",
+        "BEIGE",
+        "KHAKI",
+        "OLIVE",
+        "BLUE",
+        "SKY_BLUE",
+        "NAVY",
+        "BURGUNDY",
+        "INDIGO",
+        "CHESTNUT",
+        "IVORY",
+        "GREEN"
+      ]
+    }
+  },
+  "required": [
+    "imageKey",
+    "imageFile",
+    "sha256",
+    "sku",
+    "productCode",
+    "color"
+  ],
+  "additionalProperties": false
+}
