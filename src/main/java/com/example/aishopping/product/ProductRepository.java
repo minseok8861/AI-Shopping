@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -115,4 +116,63 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
       @Param("inStock") Boolean inStock,
       @Param("keyword") String keyword,
       Pageable pageable);
+
+  @Modifying(clearAutomatically = true, flushAutomatically = true)
+  @Query("UPDATE Product p SET p.salesCount = p.salesCount + :quantity WHERE p.id = :id")
+  int incrementSalesCount(@Param("id") Long id, @Param("quantity") long quantity);
+
+  @Modifying(clearAutomatically = true, flushAutomatically = true)
+  @Query(
+      """
+      UPDATE Product p
+      SET p.salesCount = p.salesCount - :quantity
+      WHERE p.id = :id AND p.salesCount >= :quantity
+      """)
+  int decrementSalesCount(@Param("id") Long id, @Param("quantity") long quantity);
+
+  @Query(
+      "SELECT DISTINCT p.gender FROM Product p WHERE p.gender IS NOT NULL AND p.gender <> '' ORDER BY p.gender")
+  List<String> findDistinctGenders();
+
+  @Query(
+      "SELECT DISTINCT p.category FROM Product p WHERE p.category IS NOT NULL AND p.category <> '' ORDER BY p.category")
+  List<String> findDistinctCategories();
+
+  @Query(
+      "SELECT DISTINCT p.subCategory FROM Product p WHERE p.subCategory IS NOT NULL AND p.subCategory <> '' ORDER BY p.subCategory")
+  List<String> findDistinctSubCategories();
+
+  @Query(
+      "SELECT DISTINCT p.fit FROM Product p WHERE p.fit IS NOT NULL AND p.fit <> '' ORDER BY p.fit")
+  List<String> findDistinctFits();
+
+  @Query(
+      "SELECT DISTINCT p.pattern FROM Product p WHERE p.pattern IS NOT NULL AND p.pattern <> '' ORDER BY p.pattern")
+  List<String> findDistinctPatterns();
+
+  @Query(
+      "SELECT DISTINCT p.length FROM Product p WHERE p.length IS NOT NULL AND p.length <> '' ORDER BY p.length")
+  List<String> findDistinctLengths();
+
+  @Query(
+      "SELECT DISTINCT p.sleeveLength FROM Product p WHERE p.sleeveLength IS NOT NULL AND p.sleeveLength <> '' ORDER BY p.sleeveLength")
+  List<String> findDistinctSleeveLengths();
+
+  @Query(
+      "SELECT DISTINCT p.neckline FROM Product p WHERE p.neckline IS NOT NULL AND p.neckline <> '' ORDER BY p.neckline")
+  List<String> findDistinctNecklines();
+
+  @Query(
+      "SELECT DISTINCT v.color FROM ProductVariant v WHERE v.color IS NOT NULL AND v.color <> '' ORDER BY v.color")
+  List<String> findDistinctColors();
+
+  @Query(
+      "SELECT DISTINCT v.size FROM ProductVariant v WHERE v.size IS NOT NULL AND v.size <> '' ORDER BY v.size")
+  List<String> findDistinctSizes();
+
+  @Query("SELECT MIN(p.price) FROM Product p")
+  Integer findMinPrice();
+
+  @Query("SELECT MAX(p.price) FROM Product p")
+  Integer findMaxPrice();
 }

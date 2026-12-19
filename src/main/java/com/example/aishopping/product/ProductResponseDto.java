@@ -26,6 +26,7 @@ public class ProductResponseDto {
   private String sleeveLength;
   private String neckline;
   private JsonNode aiMetadata;
+  private Long salesCount;
 
   private String displayName;
   private String color;
@@ -51,6 +52,7 @@ public class ProductResponseDto {
     dto.setSleeveLength(product.getSleeveLength());
     dto.setNeckline(product.getNeckline());
     dto.setAiMetadata(product.getAiMetadata());
+    dto.setSalesCount(product.getSalesCount());
 
     List<ProductVariant> variantEntities =
         product.getVariants() != null ? product.getVariants() : Collections.emptyList();

@@ -60,6 +60,9 @@ public class Product {
   @Column(name = "neckline", length = 30)
   private String neckline;
 
+  @Column(name = "sales_count", nullable = false)
+  private Long salesCount = 0L;
+
   @JdbcTypeCode(SqlTypes.JSON)
   @Column(name = "ai_metadata", columnDefinition = "jsonb", nullable = false)
   private JsonNode aiMetadata = JsonNodeFactory.instance.objectNode();

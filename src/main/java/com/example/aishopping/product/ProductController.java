@@ -17,6 +17,11 @@ public class ProductController {
     return productService.getProducts();
   }
 
+  @GetMapping("/filter-options")
+  public ProductFilterOptionsResponseDto getFilterOptions() {
+    return productService.getFilterOptions();
+  }
+
   @GetMapping("/{id}")
   public ProductResponseDto getProduct(@PathVariable long id) {
     return productService.getProduct(id);

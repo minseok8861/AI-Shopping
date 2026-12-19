@@ -23,14 +23,16 @@ public class ProductService {
   protected Product findProduct(Long id) {
     return productRepository
         .findById(id)
-        .orElseThrow(() -> new IllegalArgumentException("상품을 찾을 수 없습니다."));
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "상품을 찾을 수 없습니다."));
   }
 
   private Sort resolveSort(String sort) {
     return switch (sort) {
-      case "priceAsc" -> Sort.by(Sort.Direction.ASC, "price");
-      case "priceDesc" -> Sort.by(Sort.Direction.DESC, "price");
+      case "priceAsc" ->
+          Sort.by(Sort.Direction.ASC, "price").and(Sort.by(Sort.Direction.ASC, "id"));
+      case "priceDesc" -> Sort.by(Sort.Direction.DESC, "price", "id");
       case "latest" -> Sort.by(Sort.Direction.DESC, "id");
+      case "popular" -> Sort.by(Sort.Direction.DESC, "salesCount", "id");
       default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "잘못된 정렬입니다.");
     };
   }
@@ -93,7 +95,12 @@ public class ProductService {
 
     validateVariantList(variantDtos);
 
-    Product savedProduct = productRepository.save(dto.toProduct());
+    Product product = dto.toProduct();
+    if (productRepository.findByProductCode(product.getProductCode()).isPresent()) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "이미 존재하는 상품 코드입니다.");
+    }
+
+    Product savedProduct = productRepository.save(product);
     List<ProductVariant> variantsToSave =
         variantDtos.stream().map(v -> v.toVariant(savedProduct)).toList();
     List<ProductVariant> savedVariants = productVariantRepository.saveAll(variantsToSave);
@@ -451,5 +458,47 @@ public class ProductService {
 
   private String normalizeRequiredUpper(String value, String message) {
     return normalizeRequired(value, message).toUpperCase();
+  }
+
+  @Transactional
+  public void increaseSalesCount(Long productId, long quantity) {
+    if (quantity <= 0) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "판매 수량은 1개 이상이어야 합니다.");
+    }
+    int updated = productRepository.incrementSalesCount(productId, quantity);
+    if (updated == 0) {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "상품을 찾을 수 없습니다.");
+    }
+  }
+
+  @Transactional
+  public void decreaseSalesCount(Long productId, long quantity) {
+    if (quantity <= 0) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "차감 수량은 1개 이상이어야 합니다.");
+    }
+    int updated = productRepository.decrementSalesCount(productId, quantity);
+    if (updated == 0) {
+      if (!productRepository.existsById(productId)) {
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "상품을 찾을 수 없습니다.");
+      }
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "누적 판매 수보다 많이 차감할 수 없습니다.");
+    }
+  }
+
+  @Transactional(readOnly = true)
+  public ProductFilterOptionsResponseDto getFilterOptions() {
+    return new ProductFilterOptionsResponseDto(
+        productRepository.findDistinctGenders(),
+        productRepository.findDistinctCategories(),
+        productRepository.findDistinctSubCategories(),
+        productRepository.findDistinctFits(),
+        productRepository.findDistinctPatterns(),
+        productRepository.findDistinctLengths(),
+        productRepository.findDistinctSleeveLengths(),
+        productRepository.findDistinctNecklines(),
+        productRepository.findDistinctColors(),
+        productRepository.findDistinctSizes(),
+        productRepository.findMinPrice(),
+        productRepository.findMaxPrice());
   }
 }

@@ -1,359 +1,735 @@
-### ==========================================
-### 1. 상품 등록 / 상세 조회 / 수정 / 삭제 (CRUD)
-### ==========================================
+@baseUrl = http://localhost:8080
 
-### 1-1. 기본 8개 필드만으로 상품 등록 (하위 호환 및 기본값 자동 생성 검증)
-POST http://localhost:8080/products
-Content-Type: application/json
-
-{
-  "productName": "Test T-Shirt",
-  "gender": "MEN",
-  "category": "TOP",
-  "color": "WHITE",
-  "price": 30000,
-  "imageUrl": "https://ai-shopping-bucket.s3.ap-northeast-2.amazonaws.com/images/TOP001.png",
-  "size": "L",
-  "stockQuantity": 10
-}
+### 0-1. 테스트 전 filter-options 스냅샷 저장 (원복 검증용)
+GET {{baseUrl}}/products/filter-options
 
 > {%
-    client.test("기본 상품 등록 성공", function () {
-        client.assert(response.status === 200, "상태 코드는 200이어야 합니다.");
-        client.assert(response.body.productCode != null, "productCode가 자동 생성되어야 합니다.");
-        client.assert(response.body.variants.length === 1, "variants 배열에 옵션 1개가 포함되어야 합니다.");
-        client.assert(response.body.variants[0].sizeUnit === "ALPHA", "의류 사이즈 단위는 ALPHA여야 합니다.");
+    client.test("0-1. 초기 filter-options 저장", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        client.global.set("baselineFilterOptions", JSON.stringify(response.body));
     });
-    client.global.set("createdProductId", response.body.id);
 %}
 
-### 1-2. 전체 스키마 필드(메타데이터 포함)로 상품 등록
-POST http://localhost:8080/products
+### 0-2. 테스트 전 전체 상품 수 저장 (원복 검증용)
+GET {{baseUrl}}/products/filter?page=0&pageSize=1
+
+> {%
+    client.test("0-2. 초기 totalElements 저장", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const total = response.body.totalElements ?? (response.body.page ? response.body.page.totalElements : undefined);
+        client.assert(total !== undefined, "응답에 totalElements 없음");
+        client.global.set("baselineTotalElements", String(total));
+    });
+%}
+
+### 1-1. 다중 옵션 상품 #1 등록 (UNISEX, 59,000원, BLACK/M 재고10 + WHITE/L 재고5)
+< {%
+    const ts = String(Date.now());
+    client.global.set("ts", ts);
+    client.global.set("keywordTag", "ONDOTEST" + ts);
+    client.global.set("product1Code", "ONDO-TEST-A-" + ts);
+    client.global.set("product2Code", "ONDO-TEST-B-" + ts);
+    client.global.set("sku1", "SKU-A1-" + ts);
+    client.global.set("sku2", "SKU-A2-" + ts);
+    client.global.set("sku3", "SKU-B1-" + ts);
+%}
+POST {{baseUrl}}/products
 Content-Type: application/json
 
 {
-  "productCode": "PRD-TEST999",
-  "productName": "테스트 와이드 데님 팬츠",
-  "category": "BOTTOM",
-  "subCategory": "RAW_WIDE_JEANS",
+  "productCode": "{{product1Code}}",
+  "productName": "ONDO 테스트 셔츠 A {{keywordTag}}",
+  "category": "TOP",
+  "subCategory": "SHIRT",
   "gender": "UNISEX",
   "price": 59000,
   "currency": "KRW",
   "pattern": "SOLID",
-  "fit": "WIDE",
-  "length": "FULL_LENGTH",
-  "sleeveLength": null,
-  "neckline": null,
+  "fit": "OVERSIZED",
+  "length": "REGULAR",
+  "sleeveLength": "LONG",
+  "neckline": "COLLAR",
   "aiMetadata": {
-    "description": "테스트용 와이드 생지 데님",
     "styleTags": [
       "CASUAL",
       "MINIMAL"
     ],
     "seasonTags": [
       "SPRING",
-      "AUTUMN"
+      "FALL"
     ]
   },
-  "sku": "TEST999-IND-M",
-  "displayName": "인디고 테스트 와이드 데님 팬츠",
-  "color": "INDIGO",
+  "variants": [
+    {
+      "sku": "{{sku1}}",
+      "displayName": "블랙 / M",
+      "color": "BLACK",
+      "size": "M",
+      "sizeUnit": "ALPHA",
+      "stockQuantity": 10,
+      "imageUrl": "https://example.com/images/test-black-m.jpg",
+      "visualMetadata": {
+        "tone": "DARK"
+      }
+    },
+    {
+      "sku": "{{sku2}}",
+      "displayName": "화이트 / L",
+      "color": "WHITE",
+      "size": "L",
+      "sizeUnit": "ALPHA",
+      "stockQuantity": 5,
+      "imageUrl": "https://example.com/images/test-white-l.jpg",
+      "visualMetadata": {
+        "tone": "LIGHT"
+      }
+    }
+  ]
+}
+
+> {%
+    client.test("1-1. 상품 #1 등록, 옵션 2개 및 JSONB 왕복 확인", function () {
+        client.assert([200, 201].includes(response.status), "응답 코드: " + response.status);
+        const body = response.body;
+        client.assert(body.id !== undefined, "product1 id 없음");
+        client.assert(Array.isArray(body.variants) && body.variants.length === 2, "variants 2개 아님");
+        client.assert(body.aiMetadata && Array.isArray(body.aiMetadata.styleTags)
+            && body.aiMetadata.styleTags.includes("CASUAL"), "aiMetadata JSONB 누락");
+
+        client.global.set("product1Id", String(body.id));
+        const v1 = body.variants.find(v => v.sku === client.global.get("sku1")) ?? body.variants[0];
+        const v2 = body.variants.find(v => v.sku === client.global.get("sku2")) ?? body.variants[1];
+        client.assert(v1.visualMetadata && v1.visualMetadata.tone === "DARK", "visualMetadata JSONB 누락");
+        client.global.set("variant1Id", String(v1.id ?? v1.variantId));
+        client.global.set("variant2Id", String(v2.id ?? v2.variantId));
+    });
+%}
+
+### 1-2. 다중 옵션 상품 #2 등록 (WOMEN, 89,000원, BLACK/S 품절 재고0)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "productCode": "{{product2Code}}",
+  "productName": "ONDO 테스트 자켓 B {{keywordTag}}",
+  "category": "OUTER",
+  "subCategory": "JACKET",
+  "gender": "WOMEN",
+  "price": 89000,
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "fit": "OVERSIZED",
+  "length": "REGULAR",
+  "sleeveLength": "LONG",
+  "neckline": "COLLAR",
+  "aiMetadata": {
+    "styleTags": [
+      "MINIMAL"
+    ],
+    "seasonTags": [
+      "FALL"
+    ]
+  },
+  "variants": [
+    {
+      "sku": "{{sku3}}",
+      "displayName": "블랙 / S",
+      "color": "BLACK",
+      "size": "S",
+      "sizeUnit": "ALPHA",
+      "stockQuantity": 0,
+      "imageUrl": "https://example.com/images/test-black-s.jpg",
+      "visualMetadata": {
+        "tone": "DARK"
+      }
+    }
+  ]
+}
+
+> {%
+    client.test("1-2. 상품 #2(품절) 등록 확인", function () {
+        client.assert([200, 201].includes(response.status), "응답 코드: " + response.status);
+        client.assert(response.body.id !== undefined, "product2 id 없음");
+        client.global.set("product2Id", String(response.body.id));
+    });
+%}
+
+### 1-3. productCode 중복 등록 -> 409
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "productCode": "{{product1Code}}",
+  "productName": "중복 코드 테스트",
+  "category": "TOP",
+  "subCategory": "SHIRT",
+  "gender": "UNISEX",
+  "price": 10000,
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "fit": "OVERSIZED",
+  "length": "REGULAR",
+  "sleeveLength": "LONG",
+  "neckline": "COLLAR",
+  "aiMetadata": {},
+  "variants": [
+    {
+      "sku": "SKU-DUPCODE-{{ts}}",
+      "displayName": "블랙 / M",
+      "color": "BLACK",
+      "size": "M",
+      "sizeUnit": "ALPHA",
+      "stockQuantity": 1,
+      "imageUrl": "https://example.com/images/dup-code.jpg"
+    }
+  ]
+}
+
+> {%
+    client.test("1-3. productCode 중복 409 확인", function () {
+        client.assert(response.status === 409, "기대: 409, 실제: " + response.status);
+    });
+%}
+
+### 1-4. @Valid 검증 (빈 상품명, 음수 가격) -> 400
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "productCode": "ONDO-INVALID-{{ts}}",
+  "productName": "",
+  "category": "TOP",
+  "subCategory": "SHIRT",
+  "gender": "UNISEX",
+  "price": -1000,
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "fit": "OVERSIZED",
+  "length": "REGULAR",
+  "sleeveLength": "LONG",
+  "neckline": "COLLAR",
+  "aiMetadata": {},
+  "variants": [
+    {
+      "sku": "SKU-INVALID-{{ts}}",
+      "displayName": "블랙 / M",
+      "color": "BLACK",
+      "size": "M",
+      "sizeUnit": "ALPHA",
+      "stockQuantity": 1,
+      "imageUrl": "https://example.com/images/invalid.jpg"
+    }
+  ]
+}
+
+> {%
+    client.test("1-4. 잘못된 입력(@Valid) 400 확인", function () {
+        client.assert(response.status === 400, "기대: 400, 실제: " + response.status);
+    });
+%}
+
+### 2. 필터 메타데이터 조회 (GET /products/filter-options)
+GET {{baseUrl}}/products/filter-options
+
+> {%
+    client.test("2. 필터 옵션 배열 및 등록값 포함 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const b = response.body;
+        ["genders", "categories", "subCategories", "fits", "patterns",
+            "lengths", "sleeveLengths", "necklines", "colors", "sizes"]
+            .forEach(k => client.assert(Array.isArray(b[k]), k + "가 배열이 아님"));
+
+        client.assert(b.genders.includes("UNISEX") && b.genders.includes("WOMEN"), "genders 누락");
+        client.assert(b.categories.includes("TOP") && b.categories.includes("OUTER"), "categories 누락");
+        client.assert(b.fits.includes("OVERSIZED"), "fits 누락");
+        client.assert(b.colors.includes("BLACK") && b.colors.includes("WHITE"), "colors 누락");
+        client.assert(b.sizes.includes("S") && b.sizes.includes("M") && b.sizes.includes("L"), "sizes 누락");
+        client.assert(b.minPrice !== null && b.minPrice <= 59000, "minPrice 오류: " + b.minPrice);
+        client.assert(b.maxPrice !== null && b.maxPrice >= 89000, "maxPrice 오류: " + b.maxPrice);
+    });
+%}
+
+### 3-1. 전체 복합 필터 정상 매칭 (13개 조건 모두 포함 + MEN 조회 시 UNISEX 포함)
+GET {{baseUrl}}/products/filter?gender=MEN&category=TOP&subCategory=SHIRT&fit=OVERSIZED&pattern=SOLID&length=REGULAR&
+    sleeveLength=LONG&neckline=COLLAR&color=BLACK&size=M&inStock=true&minPrice=50000&maxPrice=70000&
+    keyword={{keywordTag}}&sort=latest&page=0&pageSize=20
+
+> {%
+    client.test("3-1. 전체 복합 필터 및 UNISEX 포함 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const list = response.body.content ?? response.body;
+        client.assert(list.length === 1, "기대 1건, 실제: " + list.length);
+        client.assert(String(list[0].id) === client.global.get("product1Id"), "잘못된 상품 반환");
+    });
+%}
+
+### 3-2. 교차 옵션(EXISTS) 오탐 방지 (상품 #1은 BLACK/M + WHITE/L -> BLACK/L은 미노출)
+GET {{baseUrl}}/products/filter?color=BLACK&size=L&keyword={{keywordTag}}&page=0&pageSize=20
+
+> {%
+    client.test("3-2. 서로 다른 옵션 조합(BLACK+L) 미포함 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const list = response.body.content ?? response.body;
+        client.assert(list.length === 0, "EXISTS 오탐 발생! 반환 건수: " + list.length);
+    });
+%}
+
+### 3-3. 품절 제외 확인 (상품 #2 BLACK/S 재고 0 + inStock=true)
+GET {{baseUrl}}/products/filter?color=BLACK&size=S&inStock=true&keyword={{keywordTag}}&page=0&pageSize=20
+
+> {%
+    client.test("3-3. inStock=true 시 품절 상품 제외 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const list = response.body.content ?? response.body;
+        client.assert(list.length === 0, "품절 상품이 노출됨! 건수: " + list.length);
+    });
+%}
+
+### 3-4. inStock=false 시 품절 상품 포함 확인
+GET {{baseUrl}}/products/filter?color=BLACK&size=S&inStock=false&keyword={{keywordTag}}&page=0&pageSize=20
+
+> {%
+    client.test("3-4. inStock=false 시 품절 상품 조회 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const list = response.body.content ?? response.body;
+        client.assert(list.length === 1 && String(list[0].id) === client.global.get("product2Id"),
+            "품절 상품 조회 실패");
+    });
+%}
+
+### 3-5. gender=MEN 조회 시 WOMEN 전용 상품 제외 확인
+GET {{baseUrl}}/products/filter?gender=MEN&keyword={{keywordTag}}&page=0&pageSize=20
+
+> {%
+    client.test("3-5. MEN 조회 시 UNISEX만 포함, WOMEN 제외 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const list = response.body.content ?? response.body;
+        client.assert(list.length === 1 && String(list[0].id) === client.global.get("product1Id"),
+            "성별 필터 오류! 건수: " + list.length);
+    });
+%}
+
+### 4-1. 페이징 1페이지 + countQuery(totalElements=2) 검증
+GET {{baseUrl}}/products/filter?keyword={{keywordTag}}&sort=latest&page=0&pageSize=1
+
+> {%
+    client.test("4-1. page=0, pageSize=1 및 totalElements=2 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const list = response.body.content ?? response.body;
+        const total = response.body.totalElements ?? (response.body.page ? response.body.page.totalElements : undefined);
+        client.assert(total === 2, "기대 totalElements=2, 실제: " + total);
+        client.assert(list.length === 1, "1페이지 건수 오류");
+        client.assert(String(list[0].id) === client.global.get("product2Id"), "latest 1페이지 정렬 오류");
+        client.global.set("page0Id", String(list[0].id));
+    });
+%}
+
+### 4-2. 페이징 2페이지 중복·누락 없음 검증
+GET {{baseUrl}}/products/filter?keyword={{keywordTag}}&sort=latest&page=1&pageSize=1
+
+> {%
+    client.test("4-2. page=1, pageSize=1 중복/누락 없음 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const list = response.body.content ?? response.body;
+        const total = response.body.totalElements ?? (response.body.page ? response.body.page.totalElements : undefined);
+        client.assert(total === 2, "기대 totalElements=2, 실제: " + total);
+        client.assert(list.length === 1, "2페이지 건수 오류");
+        client.assert(String(list[0].id) !== client.global.get("page0Id"), "1페이지와 중복됨");
+        client.assert(String(list[0].id) === client.global.get("product1Id"), "latest 2페이지 정렬 오류");
+    });
+%}
+
+### 4-3. 낮은 가격순 정렬 (상품 #1 59,000 -> 상품 #2 89,000)
+GET {{baseUrl}}/products/filter?keyword={{keywordTag}}&sort=priceAsc&page=0&pageSize=10
+
+> {%
+    client.test("4-3. priceAsc 정확도 확인", function () {
+        client.assert(response.status === 200);
+        const list = response.body.content ?? response.body;
+        client.assert(list.length === 2, "건수 오류");
+        client.assert(String(list[0].id) === client.global.get("product1Id")
+            && String(list[1].id) === client.global.get("product2Id"), "priceAsc 순서 오류");
+    });
+%}
+
+### 4-4. 높은 가격순 정렬 (상품 #2 89,000 -> 상품 #1 59,000)
+GET {{baseUrl}}/products/filter?keyword={{keywordTag}}&sort=priceDesc&page=0&pageSize=10
+
+> {%
+    client.test("4-4. priceDesc 정확도 확인", function () {
+        client.assert(response.status === 200);
+        const list = response.body.content ?? response.body;
+        client.assert(list.length === 2, "건수 오류");
+        client.assert(String(list[0].id) === client.global.get("product2Id")
+            && String(list[1].id) === client.global.get("product1Id"), "priceDesc 순서 오류");
+    });
+%}
+
+### 4-5. 인기순 정렬 기본 확인 (실제 비0 sales_count 정렬은 JUnit 테스트로 검증)
+GET {{baseUrl}}/products/filter?sort=popular&page=0&pageSize=20
+
+> {%
+    client.test("4-5. salesCount 필드 및 비감소 정렬 확인", function () {
+        client.assert(response.status === 200);
+        const list = response.body.content ?? response.body;
+        for (let i = 1; i < list.length; i++) {
+            client.assert(list[i - 1].salesCount !== undefined, "salesCount 필드 누락");
+            client.assert(list[i - 1].salesCount >= list[i].salesCount, "인기순 정렬 오류");
+        }
+    });
+%}
+
+### 4-6. 잘못된 정렬 파라미터 -> 400
+GET {{baseUrl}}/products/filter?sort=invalidSort&page=0&pageSize=10
+
+> {%
+    client.test("4-6. 잘못된 sort 400 확인", function () {
+        client.assert(response.status === 400, "기대: 400, 실제: " + response.status);
+    });
+%}
+
+### 5. 옵션 단건 추가 (필수 4필드 + 소문자 자동 보정)
+POST {{baseUrl}}/products/{{product1Id}}/variants
+Content-Type: application/json
+
+{
+  "color": "navy",
+  "size": "s",
+  "stockQuantity": 7,
+  "imageUrl": "https://example.com/images/test-navy-s.jpg"
+}
+
+> {%
+    client.test("5. 옵션 추가 및 대문자 보정 확인", function () {
+        client.assert([200, 201].includes(response.status), "응답 코드: " + response.status);
+        const body = response.body;
+        const v = Array.isArray(body.variants)
+            ? body.variants.find(item =>
+                String(item.color).toUpperCase() === "NAVY"
+                && String(item.size).toUpperCase() === "S")
+            : body;
+        client.assert(v !== undefined, "추가된 NAVY/S 옵션을 응답에서 찾을 수 없음");
+        const vid = v.id ?? v.variantId;
+        client.assert(vid !== undefined, "추가된 옵션의 id 없음");
+        client.global.set("variant3Id", String(vid));
+        client.assert(v.color === "NAVY" && v.size === "S", "대문자 보정 실패: " + v.color + "/" + v.size);
+    });
+%}
+
+### 6-1. 옵션 중복 추가 (color+size) -> 409
+POST {{baseUrl}}/products/{{product1Id}}/variants
+Content-Type: application/json
+
+{
+  "color": "BLACK",
   "size": "M",
-  "sizeUnit": "ALPHA",
-  "stockQuantity": 15,
-  "imageKey": "IMG-TEST999",
-  "imageUrl": "https://ai-shopping-bucket.s3.ap-northeast-2.amazonaws.com/images/BTM001.png",
-  "visualMetadata": {
-    "secondaryColors": [],
-    "description": "짙은 인디고 컬러 데님",
-    "searchKeywords": [
-      "데님",
-      "와이드팬츠"
+  "stockQuantity": 3,
+  "imageUrl": "https://example.com/images/dup-color-size.jpg"
+}
+
+> {%
+    client.test("6-1. color+size 중복 409 확인", function () {
+        client.assert(response.status === 409, "기대: 409, 실제: " + response.status);
+    });
+%}
+
+### 6-2. 옵션 중복 추가 (SKU) -> 409
+POST {{baseUrl}}/products/{{product1Id}}/variants
+Content-Type: application/json
+
+{
+  "sku": "{{sku1}}",
+  "color": "GRAY",
+  "size": "XL",
+  "stockQuantity": 3,
+  "imageUrl": "https://example.com/images/dup-sku.jpg"
+}
+
+> {%
+    client.test("6-2. SKU 중복 409 확인", function () {
+        client.assert(response.status === 409, "기대: 409, 실제: " + response.status);
+    });
+%}
+
+### 7. PUT /products/{id} - variants 생략 시 기존 옵션 3개 & JSONB 보존
+PUT {{baseUrl}}/products/{{product1Id}}
+Content-Type: application/json
+
+{
+  "productCode": "{{product1Code}}",
+  "productName": "ONDO 테스트 셔츠 A {{keywordTag}} (수정)",
+  "category": "TOP",
+  "subCategory": "SHIRT",
+  "gender": "UNISEX",
+  "price": 62000,
+  "currency": "KRW",
+  "pattern": "SOLID",
+  "fit": "OVERSIZED",
+  "length": "REGULAR",
+  "sleeveLength": "LONG",
+  "neckline": "COLLAR",
+  "aiMetadata": {
+    "styleTags": [
+      "CASUAL",
+      "MINIMAL"
+    ],
+    "seasonTags": [
+      "SPRING",
+      "FALL"
     ]
   }
 }
 
 > {%
-    client.test("전체 필드 상품 등록 성공", function () {
-        client.assert(response.status === 200, "상태 코드는 200이어야 합니다.");
-        client.assert(response.body.productCode === "PRD-TEST999", "지정한 productCode가 저장되어야 합니다.");
-        client.assert(response.body.variants[0].sku === "TEST999-IND-M", "지정한 SKU가 저장되어야 합니다.");
+    client.test("7. variants 생략 PUT 시 기존 옵션 3개 및 가격/JSONB 확인", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const body = response.body;
+        client.assert(body.price === 62000, "가격 수정 실패");
+        client.assert(Array.isArray(body.variants) && body.variants.length === 3,
+            "옵션 보존 실패! 현재 개수: " + (body.variants ? body.variants.length : 0));
+        client.assert(body.aiMetadata && body.aiMetadata.styleTags.includes("CASUAL"),
+            "수정 후 aiMetadata 누락");
     });
-    client.global.set("fullProductId", response.body.id);
 %}
 
-### 1-3. 방금 등록한 상품 단건 상세 조회 (variants 및 S3 URL 확인)
-GET http://localhost:8080/products/{{createdProductId}}
-
-### 1-4. 방금 등록한 상품 및 옵션 수정 (시드 데이터 보호)
-PUT http://localhost:8080/products/{{createdProductId}}
+### 8-1. 옵션 개별 수정 (정상)
+PATCH {{baseUrl}}/products/variants/{{variant3Id}}
 Content-Type: application/json
 
 {
-  "productName": "Updated T-Shirt",
-  "gender": "MEN",
-  "category": "TOP",
-  "subCategory": "T_SHIRT",
-  "pattern": "SOLID",
-  "fit": "OVERSIZED",
+  "displayName": "차콜 / S",
+  "color": "CHARCOAL",
+  "size": "S"
+}
+
+> {%
+    client.test("8-1. 옵션 수정 성공", function () {
+        client.assert(response.status === 200, "응답 코드: " + response.status);
+        const body = response.body;
+        const target = Array.isArray(body.variants)
+            ? body.variants.find(v => String(v.id ?? v.variantId) === client.global.get("variant3Id"))
+            : body;
+        client.assert(target && target.color === "CHARCOAL", "color 수정 실패");
+    });
+%}
+
+### 8-2. 옵션 개별 수정 (타 옵션과 color+size 중복) -> 409
+PATCH {{baseUrl}}/products/variants/{{variant3Id}}
+Content-Type: application/json
+
+{
   "color": "BLACK",
-  "price": 35000,
-  "imageUrl": "https://ai-shopping-bucket.s3.ap-northeast-2.amazonaws.com/images/TOP002.png",
-  "size": "M",
-  "stockQuantity": 15
+  "size": "M"
 }
 
-### 1-5. 테스트용 등록 상품 2건 삭제 (DB 50건 원상복구)
-DELETE http://localhost:8080/products/{{createdProductId}}
+> {%
+    client.test("8-2. 수정 시 중복 409 확인", function () {
+        client.assert(response.status === 409, "기대: 409, 실제: " + response.status);
+    });
+%}
 
-### 1-6. 전체 필드 테스트 상품 삭제
-DELETE http://localhost:8080/products/{{fullProductId}}
-
-
-### ==========================================
-### 2. 유효성 검증 (Validation - 모두 400 Bad Request 예상)
-### ==========================================
-
-### 2-1. 잘못된 가격 입력 (음수)
-POST http://localhost:8080/products
+### 8-3. 없는 옵션 수정 -> 404
+PATCH {{baseUrl}}/products/variants/999999999
 Content-Type: application/json
 
 {
-  "productName": "Validation Test",
-  "gender": "MEN",
-  "category": "TOP",
-  "color": "WHITE",
-  "price": -30000,
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "L",
-  "stockQuantity": 0
+  "displayName": "없는 옵션"
 }
 
-### 2-2. 잘못된 상품명 입력 (공백)
-POST http://localhost:8080/products
-Content-Type: application/json
+> {%
+    client.test("8-3. 없는 옵션 404 확인", function () {
+        client.assert(response.status === 404, "기대: 404, 실제: " + response.status);
+    });
+%}
 
-{
-  "productName": "",
-  "gender": "MEN",
-  "category": "TOP",
-  "color": "WHITE",
-  "price": 30000,
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "L",
-  "stockQuantity": 0
-}
-
-### 2-3. 필수 숫자 필드(price, stockQuantity) 누락 (Integer 전환 검증)
-POST http://localhost:8080/products
-Content-Type: application/json
-
-{
-  "productName": "Null Price Test",
-  "gender": "MEN",
-  "category": "TOP",
-  "color": "WHITE",
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "L"
-}
-
-### 2-4. 이미지 URL 누락
-POST http://localhost:8080/products
-Content-Type: application/json
-
-{
-  "productName": "No Image Test",
-  "gender": "MEN",
-  "category": "TOP",
-  "color": "WHITE",
-  "price": 30000,
-  "imageUrl": "",
-  "size": "L",
-  "stockQuantity": 5
-}
-
-### 2-5. 컬럼 최대 길이 초과 (productCode 32자 초과)
-POST http://localhost:8080/products
-Content-Type: application/json
-
-{
-  "productCode": "PRD-THIS-CODE-IS-WAY-TOO-LONG-OVER-32-CHARS",
-  "productName": "Length Limit Test",
-  "gender": "MEN",
-  "category": "TOP",
-  "color": "WHITE",
-  "price": 30000,
-  "imageUrl": "https://example.com/test.jpg",
-  "size": "L",
-  "stockQuantity": 5
-}
-
-
-### ==========================================
-### 3. 시드 데이터 단건·키워드·옵션별 조회
-### ==========================================
-
-### 3-1. 시드 1번 상품 상세 조회 (복수 옵션 variants 배열 확인)
-GET http://localhost:8080/products/1
-
-### 3-2. 상품명 키워드 검색 (데님)
-GET http://localhost:8080/products/search?keyword=데님
-
-### 3-3. 신발 카테고리 조회 (SHOES)
-GET http://localhost:8080/products/category?category=SHOES
-
-### 3-4. 원피스 카테고리 조회 (DRESS)
-GET http://localhost:8080/products/category?category=DRESS
-
-### 3-5. 신규 색상 단건 조회 (INDIGO)
-GET http://localhost:8080/products/color?color=INDIGO
-
-### 3-6. 신발 사이즈 단건 조회 (250mm)
-GET http://localhost:8080/products/size?size=250
-
-
-### ==========================================
-### 4. 필터 조회 (/products/filter)
-### ==========================================
-
-### 4-1. 남성 상품 (MEN + UNISEX 포함)
-GET http://localhost:8080/products/filter?gender=MEN
-
-### 4-2. 남성 상의
-GET http://localhost:8080/products/filter?gender=MEN&category=TOP
-
-### 4-3. 검정색 상품
-GET http://localhost:8080/products/filter?color=BLACK
-
-### 4-4. 여성 하의 (스커트 등)
-GET http://localhost:8080/products/filter?gender=WOMEN&category=BOTTOM
-
-### 4-5. 남성 검정색 상의
-GET http://localhost:8080/products/filter?gender=MEN&category=TOP&color=BLACK
-
-### 4-6. 공용 상품
-GET http://localhost:8080/products/filter?gender=UNISEX
-
-### 4-7. 아우터 + 베이지 색상
-GET http://localhost:8080/products/filter?category=OUTER&color=BEIGE
-
-### 4-8. 신발 + 250 사이즈
-GET http://localhost:8080/products/filter?category=SHOES&size=250
-
-### 4-9. 전체 상품 (필터 없음)
-GET http://localhost:8080/products/filter
-
-### 4-10. 가격 범위 필터 (30,000원 ~ 60,000원)
-GET http://localhost:8080/products/filter?minPrice=30000&maxPrice=60000&sort=priceAsc
-
-### 4-11. 최소 가격만 지정 (50,000원 이상)
-GET http://localhost:8080/products/filter?minPrice=50000
-
-### 4-12. 최대 가격만 지정 (40,000원 이하)
-GET http://localhost:8080/products/filter?maxPrice=40000
-
-### 4-13. 잘못된 가격 범위 (minPrice > maxPrice -> 400 Bad Request)
-GET http://localhost:8080/products/filter?minPrice=70000&maxPrice=30000
-
-### 4-14. 핏 + 패턴 + 재고 보유 상품 필터
-GET http://localhost:8080/products/filter?fit=WIDE&pattern=SOLID&inStock=true
-
-### 4-15. 복합 필터 (남성 + 하의 + 키워드 '데님' + 7만원 이하)
-GET http://localhost:8080/products/filter?gender=MEN&category=BOTTOM&keyword=데님&maxPrice=70000&sort=priceAsc
-
-### 4-16. 기장 필터 (CROPPED / FULL_LENGTH)
-GET http://localhost:8080/products/filter?length=CROPPED
-
-### 4-17. 소매 길이 + 넥라인 조합 필터 (긴팔 + 라운드넥)
-GET http://localhost:8080/products/filter?category=TOP&sleeveLength=LONG&neckline=ROUND
-
-### ==========================================
-### 5. 정렬 및 페이지네이션 (/sort, /page, /filter 조합)
-### ==========================================
-
-### 5-1. 가격 낮은 순
-GET http://localhost:8080/products/sort?sort=priceAsc
-
-### 5-2. 가격 높은 순
-GET http://localhost:8080/products/sort?sort=priceDesc
-
-### 5-3. 최신 등록순
-GET http://localhost:8080/products/sort?sort=latest
-
-### 5-4. 잘못된 정렬 조건 (400 Bad Request)
-GET http://localhost:8080/products/sort?sort=abc
-
-### 5-5. 첫 번째 페이지 (10개)
-GET http://localhost:8080/products/page?page=0&size=10
-
-### 5-6. 두 번째 페이지 (10개)
-GET http://localhost:8080/products/page?page=1&size=10
-
-### 5-7. 첫 번째 페이지 (5개)
-GET http://localhost:8080/products/page?page=0&size=5
-
-### 5-8. 잘못된 페이지 번호 (400 Bad Request)
-GET http://localhost:8080/products/page?page=-1&size=10
-
-### 5-9. 너무 큰 페이지 크기 (400 Bad Request)
-GET http://localhost:8080/products/page?page=0&size=101
-
-### 5-10. 첫 번째 페이지 - 최신순
-GET http://localhost:8080/products/page?page=0&size=10&sort=latest
-
-### 5-11. 첫 번째 페이지 - 가격 낮은 순
-GET http://localhost:8080/products/page?page=0&size=10&sort=priceAsc
-
-### 5-12. 첫 번째 페이지 - 가격 높은 순
-GET http://localhost:8080/products/page?page=0&size=10&sort=priceDesc
-
-### 5-13. 두 번째 페이지 - 가격 낮은 순
-GET http://localhost:8080/products/page?page=1&size=10&sort=priceAsc
-
-### 5-14. 정렬 조건 생략 - 최신순 기본 적용
-GET http://localhost:8080/products/page?page=0&size=10
-
-### 5-15. 잘못된 정렬 조건 (400 Bad Request)
-GET http://localhost:8080/products/page?page=0&size=10&sort=abc
-
-### 5-16. 남성 상품 + 가격 오름차순
-GET http://localhost:8080/products/filter?gender=MEN&sort=priceAsc&page=0&pageSize=10
-
-### 5-17. 여성 상품 + 가격 내림차순
-GET http://localhost:8080/products/filter?gender=WOMEN&sort=priceDesc&page=0&pageSize=10
-
-### 5-18. 여성 + 상의 + 검정색
-GET http://localhost:8080/products/filter?gender=WOMEN&category=TOP&color=BLACK&sort=priceAsc&page=0&pageSize=10
-
-### 5-19. M 사이즈 + 가격 내림차순
-GET http://localhost:8080/products/filter?size=M&sort=priceDesc&page=0&pageSize=10
-
-### 5-20. 남성 + 상의 + 검정색 + M 사이즈
-GET http://localhost:8080/products/filter?gender=MEN&category=TOP&color=BLACK&size=M&sort=priceAsc&page=0&pageSize=10
-
-### 1. 옵션 부분 수정 (표시명만 변경)
-PATCH http://localhost:8080/products/variants/{{variant1Id}}
-Content-Type: application/json
-
-{
-  "displayName": "화이트 L 수정됨"
-}
-
-### 2. 재고 수정 (절대값 변경: 10 -> 20)
-PATCH http://localhost:8080/products/variants/{{variant1Id}}/stock
+### 9-1. 재고 절대값 설정 (20)
+PATCH {{baseUrl}}/products/variants/{{variant1Id}}/stock
 Content-Type: application/json
 
 {
   "stockQuantity": 20
 }
 
-### 2-1. 재고 수정 (상대 차감: 20 -> 15)
-PATCH http://localhost:8080/products/variants/{{variant1Id}}/stock
+> {%
+    client.test("9-1. 재고 절대값 20", function () {
+        client.assert(response.status === 200 && response.body.stockQuantity === 20);
+    });
+%}
+
+### 9-2. 재고 증감 (+5 -> 25)
+PATCH {{baseUrl}}/products/variants/{{variant1Id}}/stock
 Content-Type: application/json
 
 {
-  "delta": -5
+  "delta": 5
 }
 
-### 3. 옵션 단건 삭제 (BLACK/M 1개만 삭제, WHITE/L은 유지)
-DELETE http://localhost:8080/products/variants/{{variant2Id}}
+> {%
+    client.test("9-2. 재고 +5 -> 25", function () {
+        client.assert(response.status === 200 && response.body.stockQuantity === 25);
+    });
+%}
+
+### 9-3. 재고 차감 (-10 -> 15)
+PATCH {{baseUrl}}/products/variants/{{variant1Id}}/stock
+Content-Type: application/json
+
+{
+  "delta": -10
+}
+
+> {%
+    client.test("9-3. 재고 -10 -> 15", function () {
+        client.assert(response.status === 200 && response.body.stockQuantity === 15);
+    });
+%}
+
+### 9-4. 재고 초과 차감 (-999) -> 400 또는 409
+PATCH {{baseUrl}}/products/variants/{{variant1Id}}/stock
+Content-Type: application/json
+
+{
+  "delta": -999
+}
+
+> {%
+    client.test("9-4. 재고 초과 차감 차단", function () {
+        client.assert([400, 409].includes(response.status), "실제: " + response.status);
+    });
+%}
+
+### 9-5. 음수 절대 재고 (-1) -> 400
+PATCH {{baseUrl}}/products/variants/{{variant1Id}}/stock
+Content-Type: application/json
+
+{
+  "stockQuantity": -1
+}
+
+> {%
+    client.test("9-5. 음수 절대 재고 400", function () {
+        client.assert(response.status === 400, "실제: " + response.status);
+    });
+%}
+
+### 9-6. 빈 바디 -> 400
+PATCH {{baseUrl}}/products/variants/{{variant1Id}}/stock
+Content-Type: application/json
+
+{}
+
+> {%
+    client.test("9-6. 빈 바디 400", function () {
+        client.assert(response.status === 400, "실제: " + response.status);
+    });
+%}
+
+### 9-7. stockQuantity와 delta 동시 입력 -> 400
+PATCH {{baseUrl}}/products/variants/{{variant1Id}}/stock
+Content-Type: application/json
+
+{
+  "stockQuantity": 10,
+  "delta": 5
+}
+
+> {%
+    client.test("9-7. 동시 입력 400", function () {
+        client.assert(response.status === 400, "실제: " + response.status);
+    });
+%}
+
+### 10-1. 옵션 3번 삭제
+DELETE {{baseUrl}}/products/variants/{{variant3Id}}
+
+> {%
+    client.test("10-1. 옵션 3 삭제", function () {
+        client.assert([200, 204].includes(response.status));
+    });
+%}
+
+### 10-2. 옵션 2번 삭제
+DELETE {{baseUrl}}/products/variants/{{variant2Id}}
+
+> {%
+    client.test("10-2. 옵션 2 삭제", function () {
+        client.assert([200, 204].includes(response.status));
+    });
+%}
+
+### 10-3. 마지막 남은 옵션 1번 삭제 차단
+DELETE {{baseUrl}}/products/variants/{{variant1Id}}
+
+> {%
+    client.test("10-3. 마지막 옵션 삭제 차단", function () {
+        client.assert([400, 409].includes(response.status), "실제: " + response.status);
+    });
+%}
+
+### 11-1. 테스트 상품 #1 삭제 (원복 정리)
+DELETE {{baseUrl}}/products/{{product1Id}}
+
+> {%
+    client.test("11-1. 상품 #1 삭제", function () {
+        client.assert([200, 204].includes(response.status), "실제: " + response.status);
+    });
+%}
+
+### 11-2. 테스트 상품 #2 삭제 (원복 정리)
+DELETE {{baseUrl}}/products/{{product2Id}}
+
+> {%
+    client.test("11-2. 상품 #2 삭제", function () {
+        client.assert([200, 204].includes(response.status), "실제: " + response.status);
+    });
+%}
+
+### 11-3. 삭제된 상품 #1 재조회 -> 404
+GET {{baseUrl}}/products/{{product1Id}}
+
+> {%
+    client.test("11-3. 상품 #1 삭제 후 404", function () {
+        client.assert(response.status === 404, "실제: " + response.status);
+    });
+%}
+
+### 11-4. 삭제된 상품 #2 재조회 -> 404
+GET {{baseUrl}}/products/{{product2Id}}
+
+> {%
+    client.test("11-4. 상품 #2 삭제 후 404", function () {
+        client.assert(response.status === 404, "실제: " + response.status);
+    });
+%}
+
+### 12-1. 원복 검증 ① filter-options가 테스트 전과 동일한지 비교
+GET {{baseUrl}}/products/filter-options
+
+> {%
+    client.test("12-1. filter-options 테스트 전 상태와 일치", function () {
+        client.assert(response.status === 200);
+        const before = JSON.parse(client.global.get("baselineFilterOptions"));
+        const after = response.body;
+        const keys = ["genders", "categories", "subCategories", "fits", "patterns",
+            "lengths", "sleeveLengths", "necklines", "colors", "sizes"];
+        keys.forEach(k => {
+            const b = JSON.stringify([...before[k]].sort());
+            const a = JSON.stringify([...after[k]].sort());
+            client.assert(b === a, k + " 원복 실패 / 전: " + b + " / 후: " + a);
+        });
+        client.assert(before.minPrice === after.minPrice, "minPrice 원복 실패");
+        client.assert(before.maxPrice === after.maxPrice, "maxPrice 원복 실패");
+    });
+%}
+
+### 12-2. 원복 검증 ② 전체 상품 수가 테스트 전과 동일한지 비교
+GET {{baseUrl}}/products/filter?page=0&pageSize=1
+
+> {%
+    client.test("12-2. totalElements 테스트 전 상태와 일치", function () {
+        client.assert(response.status === 200);
+        const before = Number(client.global.get("baselineTotalElements"));
+        const after = response.body.totalElements ?? (response.body.page ? response.body.page.totalElements : undefined);
+        client.assert(after === before, "원복 실패 / 전: " + before + " / 후: " + after);
+    });
+%}
