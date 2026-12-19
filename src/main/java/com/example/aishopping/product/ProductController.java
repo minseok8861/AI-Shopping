@@ -114,4 +114,27 @@ public class ProductController {
       @RequestParam(defaultValue = "latest") String sort) {
     return productService.getProductsPaged(page, size, sort);
   }
+
+  @PostMapping("/{id}/variants")
+  public ProductResponseDto addVariant(
+      @PathVariable long id, @Valid @RequestBody ProductVariantRequestDto variantRequestDto) {
+    return productService.addVariant(id, variantRequestDto);
+  }
+
+  @PatchMapping("/variants/{variantId}")
+  public ProductResponseDto updateVariant(
+      @PathVariable long variantId, @Valid @RequestBody ProductVariantUpdateRequestDto dto) {
+    return productService.updateVariant(variantId, dto);
+  }
+
+  @PatchMapping("/variants/{variantId}/stock")
+  public ProductResponseDto updateVariantStock(
+      @PathVariable long variantId, @Valid @RequestBody ProductVariantStockRequestDto dto) {
+    return productService.updateVariantStock(variantId, dto);
+  }
+
+  @DeleteMapping("/variants/{variantId}")
+  public ProductResponseDto deleteVariant(@PathVariable long variantId) {
+    return productService.deleteVariant(variantId);
+  }
 }

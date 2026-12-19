@@ -330,3 +330,30 @@ GET http://localhost:8080/products/filter?size=M&sort=priceDesc&page=0&pageSize=
 
 ### 5-20. 남성 + 상의 + 검정색 + M 사이즈
 GET http://localhost:8080/products/filter?gender=MEN&category=TOP&color=BLACK&size=M&sort=priceAsc&page=0&pageSize=10
+
+### 1. 옵션 부분 수정 (표시명만 변경)
+PATCH http://localhost:8080/products/variants/{{variant1Id}}
+Content-Type: application/json
+
+{
+  "displayName": "화이트 L 수정됨"
+}
+
+### 2. 재고 수정 (절대값 변경: 10 -> 20)
+PATCH http://localhost:8080/products/variants/{{variant1Id}}/stock
+Content-Type: application/json
+
+{
+  "stockQuantity": 20
+}
+
+### 2-1. 재고 수정 (상대 차감: 20 -> 15)
+PATCH http://localhost:8080/products/variants/{{variant1Id}}/stock
+Content-Type: application/json
+
+{
+  "delta": -5
+}
+
+### 3. 옵션 단건 삭제 (BLACK/M 1개만 삭제, WHITE/L은 유지)
+DELETE http://localhost:8080/products/variants/{{variant2Id}}

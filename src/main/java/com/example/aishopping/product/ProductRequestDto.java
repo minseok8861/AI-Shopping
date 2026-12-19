@@ -1,6 +1,8 @@
 package com.example.aishopping.product;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import java.util.List;
 import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,8 +14,6 @@ import tools.jackson.databind.node.JsonNodeFactory;
 @Setter
 @NoArgsConstructor
 public class ProductRequestDto {
-
-  // --- product 테이블 필드 ---
   @Size(max = 32, message = "상품 코드는 32자 이하여야 합니다.")
   private String productCode;
 
@@ -56,38 +56,74 @@ public class ProductRequestDto {
 
   private JsonNode aiMetadata;
 
-  // --- product_variant 테이블 필드 ---
+  @Valid private List<ProductVariantRequestDto> variants;
+
   @Size(max = 40, message = "SKU는 40자 이하여야 합니다.")
   private String sku;
 
   @Size(max = 200, message = "옵션 표시명은 200자 이하여야 합니다.")
   private String displayName;
 
-  @NotBlank(message = "색상은 필수입니다.")
   @Size(max = 20, message = "색상은 20자 이하여야 합니다.")
   private String color;
 
-  @NotBlank(message = "사이즈는 필수입니다.")
   @Size(max = 10, message = "사이즈는 10자 이하여야 합니다.")
   private String size;
 
   @Size(max = 10, message = "사이즈 단위는 10자 이하여야 합니다.")
   private String sizeUnit;
 
-  @NotNull(message = "재고 수량은 필수입니다.")
   @PositiveOrZero(message = "재고 수량은 0개 이상이어야 합니다.")
   private Integer stockQuantity;
 
   @Size(max = 64, message = "이미지 키는 64자 이하여야 합니다.")
   private String imageKey;
 
-  @NotBlank(message = "이미지 URL은 필수입니다.")
   private String imageUrl;
 
   @Size(min = 64, max = 64, message = "SHA-256 해시는 64자여야 합니다.")
   private String imageSha256;
 
   private JsonNode visualMetadata;
+
+  public boolean hasVariants() {
+    return this.variants != null && !this.variants.isEmpty();
+  }
+
+  public boolean hasAllRequiredLegacyVariantFields() {
+    return hasText(this.color)
+        && hasText(this.size)
+        && this.stockQuantity != null
+        && hasText(this.imageUrl);
+  }
+
+  public boolean hasAnyLegacyVariantField() {
+    return this.color != null
+        || this.size != null
+        || this.stockQuantity != null
+        || this.imageUrl != null
+        || this.sku != null
+        || this.displayName != null
+        || this.sizeUnit != null
+        || this.imageKey != null
+        || this.imageSha256 != null
+        || this.visualMetadata != null;
+  }
+
+  public ProductVariantRequestDto toLegacyVariantDto() {
+    ProductVariantRequestDto variantDto = new ProductVariantRequestDto();
+    variantDto.setSku(this.sku);
+    variantDto.setDisplayName(this.displayName);
+    variantDto.setColor(this.color);
+    variantDto.setSize(this.size);
+    variantDto.setSizeUnit(this.sizeUnit);
+    variantDto.setStockQuantity(this.stockQuantity);
+    variantDto.setImageKey(this.imageKey);
+    variantDto.setImageUrl(this.imageUrl);
+    variantDto.setImageSha256(this.imageSha256);
+    variantDto.setVisualMetadata(this.visualMetadata);
+    return variantDto;
+  }
 
   public Product toProduct() {
     Product product = new Product();
@@ -115,33 +151,7 @@ public class ProductRequestDto {
   }
 
   public ProductVariant toVariant(Product product) {
-    ProductVariant variant = new ProductVariant();
-    String randomSuffix =
-        UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
-    String normalizedColor = this.color.trim().toUpperCase();
-    String normalizedSize = this.size.trim().toUpperCase();
-
-    variant.setProduct(product);
-    variant.setSku(hasText(this.sku) ? this.sku.trim().toUpperCase() : "SKU-" + randomSuffix);
-    variant.setDisplayName(
-        hasText(this.displayName)
-            ? this.displayName.trim()
-            : normalizedColor + " " + this.productName.trim());
-    variant.setColor(normalizedColor);
-    variant.setSize(normalizedSize);
-    variant.setSizeUnit(
-        hasText(this.sizeUnit)
-            ? this.sizeUnit.trim().toUpperCase()
-            : (normalizedSize.matches("\\d+") ? "MM" : "ALPHA"));
-    variant.setStockQuantity(this.stockQuantity);
-    variant.setImageKey(
-        hasText(this.imageKey) ? this.imageKey.trim().toUpperCase() : "IMG-" + randomSuffix);
-    variant.setImageUrl(this.imageUrl.trim());
-    variant.setImageSha256(
-        hasText(this.imageSha256) ? this.imageSha256.trim().toLowerCase() : "0".repeat(64));
-    variant.setVisualMetadata(
-        this.visualMetadata != null ? this.visualMetadata : JsonNodeFactory.instance.objectNode());
-    return variant;
+    return toLegacyVariantDto().toVariant(product);
   }
 
   private boolean hasText(String value) {
