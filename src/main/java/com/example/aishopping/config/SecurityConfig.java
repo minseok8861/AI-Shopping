@@ -1,71 +1,88 @@
 package com.example.aishopping.config;
 
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-    @Bean
-    PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-    @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+  @Bean
+  PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+  }
 
-        http
-                .csrf(csrf -> csrf.disable())
-                .cors(cors -> {})
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/member/me").authenticated()
-                        .anyRequest().permitAll()
-                )
-                .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) ->
-                        response.sendError(HttpServletResponse.SC_UNAUTHORIZED)))
-                .formLogin(formLogin -> formLogin
-                        .loginProcessingUrl("/login")
-                        .successHandler((request, response, authentication) -> {
-                            response.setStatus(HttpServletResponse.SC_ACCEPTED);
-                        }
-                        )
-                        .failureHandler((request, response, exception) -> {
-                            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                        })
-                )
+  private void respondWithJson(HttpServletResponse res, int statusCode, String text)
+      throws IOException {
+    res.setStatus(statusCode);
+    res.setCharacterEncoding(StandardCharsets.UTF_8.name());
+    res.setContentType(MediaType.APPLICATION_JSON_VALUE);
+    res.getWriter().write("{\"message\":\"" + text + "\"}");
+  }
 
-                .logout((logout) -> logout
-                        .logoutUrl("/logout")
-                        .logoutSuccessHandler((request, response, authentication) -> {
-                            response.setStatus(HttpServletResponse.SC_OK);
-                        })
-                        .invalidateHttpSession(true))
-        ;
+  @Bean
+  SecurityFilterChain appFilterChain(HttpSecurity http) throws Exception {
+    return http.csrf(AbstractHttpConfigurer::disable)
+        .cors(Customizer.withDefaults())
+        .authorizeHttpRequests(rules ->
+            rules.requestMatchers("/member/me/**").authenticated().anyRequest().permitAll())
+        .exceptionHandling(ex ->
+            ex.authenticationEntryPoint((req, res, err) ->
+                    respondWithJson(res, HttpServletResponse.SC_UNAUTHORIZED, "로그인이 필요합니다."))
+                .accessDeniedHandler((req, res, err) ->
+                    respondWithJson(res, HttpServletResponse.SC_FORBIDDEN, "접근 권한이 없습니다.")))
+        .formLogin(login ->
+            login
+                .loginProcessingUrl("/login")
+                .usernameParameter("email")
+                .passwordParameter("password")
+                .successHandler((req, res, auth) ->
+                    respondWithJson(res, HttpServletResponse.SC_OK, "로그인되었습니다."))
+                .failureHandler((req, res, err) ->
+                    respondWithJson(
+                        res, HttpServletResponse.SC_UNAUTHORIZED, "이메일 또는 비밀번호가 올바르지 않습니다.")))
+        .logout(out ->
+            out.logoutUrl("/logout")
+                .invalidateHttpSession(true)
+                .clearAuthentication(true)
+                .deleteCookies("JSESSIONID")
+                .logoutSuccessHandler((req, res, auth) ->
+                    respondWithJson(res, HttpServletResponse.SC_OK, "로그아웃되었습니다.")))
+        .build();
+  }
 
-        return http.build();
-    }
-    @Bean public WebMvcConfigurer corsConfigurer() {
-        return new WebMvcConfigurer() {
-            @Override
-            public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**")
-                        .allowedOrigins("http://localhost:3000")
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                        .allowedHeaders("*") .allowCredentials(true);
-            }
-        };
-    }
-    @Bean
-    AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration)throws Exception {
-        return authenticationConfiguration.getAuthenticationManager();
-    }
-}   
+  @Bean
+  CorsConfigurationSource corsPolicySource() {
+    CorsConfiguration policy = new CorsConfiguration();
+    policy.setAllowedOrigins(List.of("http://localhost:3000", "http://localhost:5173"));
+    policy.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+    policy.setAllowedHeaders(List.of("*"));
+    policy.setAllowCredentials(true);
+
+    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+    source.registerCorsConfiguration("/**", policy);
+    return source;
+  }
+
+  @Bean
+  AuthenticationManager authenticationManager(
+      AuthenticationConfiguration authenticationConfiguration) throws Exception {
+    return authenticationConfiguration.getAuthenticationManager();
+  }
+}

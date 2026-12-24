@@ -1,12 +1,12 @@
 package com.example.aishopping.member;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MemberRepository extends JpaRepository<Member, Long> {
-    boolean existsByName(String name);
-    boolean existsByEmail(String email);
-    Optional<Member> findByName(String name);
+  boolean existsByEmail(String email);
+
+  boolean existsByEmailAndIdNot(String email, Long id);
+
+  Optional<Member> findByEmail(String email);
 }
-
-

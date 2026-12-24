@@ -1,0 +1,341 @@
+@baseUrl = http://localhost:8080
+
+### 1. 비로그인 상태 확인 (기대: 200, loggedIn: false, email: null)
+GET {{baseUrl}}/member/status
+
+### 2. 비로그인 내 정보 접근 차단 확인 (기대: 401, JSON message)
+GET {{baseUrl}}/member/me
+
+### 3. 정상 회원가입 - 대문자 이메일 정규화 확인 (기대: 201, email: "testuser@ondo.com", role: "USER", password 없음)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "홍길동",
+  "email": "TestUser@Ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "1999-05-10",
+  "height": 175,
+  "gender": "MEN",
+  "phone": "010-1234-5678"
+}
+
+### 4. 동명이인 회원가입 - 이름 중복 허용 확인 (기대: 201)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "홍길동",
+  "email": "same.name@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "2001-03-20",
+  "height": 165,
+  "gender": "WOMEN",
+  "phone": "010-2222-3333"
+}
+
+### 5. 보안 확인 - 이름이 "admin"이어도 USER 권한인지 확인 (기대: 201, role: "USER")
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "admin",
+  "email": "fake.admin@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "2000-01-01",
+  "height": 170,
+  "gender": "MEN",
+  "phone": "010-4444-5555"
+}
+
+### 6. 가입 실패 - 이메일 중복 (기대: 400, "이미 등록된 이메일입니다.")
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "email": "testuser@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "1999-05-10",
+  "height": 175,
+  "gender": "MEN",
+  "phone": "010-1234-5678"
+}
+
+### 7. 가입 실패 - 비밀번호 확인 불일치 (기대: 400)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "email": "mismatch@ondo.com",
+  "password": "password1234",
+  "password2": "different123",
+  "birthDate": "1999-05-10",
+  "height": 175,
+  "gender": "MEN",
+  "phone": "010-1234-5678"
+}
+
+### 8. 가입 실패 - 휴대폰 형식 오류 (기대: 400)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "email": "badphone@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "1999-05-10",
+  "height": 175,
+  "gender": "MEN",
+  "phone": "01012345678"
+}
+
+### 9. 가입 실패 - 키 범위 초과 (기대: 400)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "email": "badheight@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "1999-05-10",
+  "height": 300,
+  "gender": "MEN",
+  "phone": "010-1234-5678"
+}
+
+### 10. 가입 실패 - 미래 생년월일 (기대: 400)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "email": "future@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "2099-01-01",
+  "height": 175,
+  "gender": "MEN",
+  "phone": "010-1234-5678"
+}
+
+### 11. 가입 실패 - 잘못된 성별 enum 값 (기대: 400)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "email": "badgender@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "1999-05-10",
+  "height": 175,
+  "gender": "UNISEX",
+  "phone": "010-1234-5678"
+}
+
+### 12. 가입 실패 - 1900년 이전 생년월일 DB CHECK 제약 (기대: 409)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "김철수",
+  "email": "olddate@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "1899-12-31",
+  "height": 175,
+  "gender": "MEN",
+  "phone": "010-1234-5678"
+}
+
+### 13. 로그인 실패 - 비밀번호 오류 (기대: 401)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = testuser@ondo.com &
+password = wrongpassword
+
+### 14. 로그인 성공 - 대문자 입력도 통과하는지 확인 (기대: 200, Set-Cookie: JSESSIONID)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = TestUser@Ondo.com &
+password = password1234
+
+### 15. 로그인 후 상태 확인 (기대: 200, loggedIn: true, email: "testuser@ondo.com")
+GET {{baseUrl}}/member/status
+
+### 16. 로그인 후 내 정보 조회 (기대: 200, MemberInfo 전체 / password 미포함)
+GET {{baseUrl}}/member/me
+
+### 17. 수정 실패 - 현재 비밀번호 불일치 (기대: 400)
+PUT {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "name": "홍길동",
+  "email": "testuser@ondo.com",
+  "birthDate": "1999-05-10",
+  "height": 178,
+  "gender": "MEN",
+  "phone": "010-9876-5432",
+  "currentPassword": "wrongpassword",
+  "newPassword": ""
+}
+
+### 18. 수정 실패 - 다른 회원이 사용 중인 이메일 (기대: 400)
+PUT {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "name": "홍길동",
+  "email": "same.name@ondo.com",
+  "birthDate": "1999-05-10",
+  "height": 178,
+  "gender": "MEN",
+  "phone": "010-9876-5432",
+  "currentPassword": "password1234",
+  "newPassword": ""
+}
+
+### 19. 일반 수정 성공 - 이메일/비밀번호 유지 (기대: 200, 세션 유지)
+PUT {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "name": "홍길동수정",
+  "email": "testuser@ondo.com",
+  "birthDate": "1999-05-10",
+  "height": 178,
+  "gender": "MEN",
+  "phone": "010-9876-5432",
+  "currentPassword": "password1234",
+  "newPassword": ""
+}
+
+### 20. 이메일 + 비밀번호 변경 성공 (기대: 200, 직후 자동 로그아웃)
+PUT {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "name": "홍길동수정",
+  "email": "changed@ondo.com",
+  "birthDate": "1999-05-10",
+  "height": 178,
+  "gender": "MEN",
+  "phone": "010-9876-5432",
+  "currentPassword": "password1234",
+  "newPassword": "newpass1234"
+}
+
+### 21. 이메일 변경 직후 세션 만료 확인 (기대: 401)
+GET {{baseUrl}}/member/me
+
+### 22. 구 이메일 로그인 실패 확인 (기대: 401)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = testuser@ondo.com &
+password = newpass1234
+
+### 23. 새 이메일 + 새 비밀번호 재로그인 성공 (기대: 200)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = changed@ondo.com &
+password = newpass1234
+
+### 24. 로그아웃 (기대: 200, JSESSIONID 삭제)
+POST {{baseUrl}}/logout
+
+### 25. 로그아웃 직후 상태 확인 (기대: 200, loggedIn: false, email: null)
+GET {{baseUrl}}/member/status
+
+### 26. 탈퇴 테스트용 재로그인 (기대: 200)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = changed@ondo.com &
+password = newpass1234
+
+### 27. 탈퇴 실패 - 현재 비밀번호 불일치 (기대: 400)
+DELETE {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "currentPassword": "wrongpassword"
+}
+
+### 28. 정상 탈퇴 (기대: 204 No Content, 자동 로그아웃)
+DELETE {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "currentPassword": "newpass1234"
+}
+
+### 29. 탈퇴 직후 상태 확인 (기대: 200, loggedIn: false, email: null)
+GET {{baseUrl}}/member/status
+
+### 30. 탈퇴 계정 재로그인 실패 확인 (기대: 401)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = changed@ondo.com &
+password = newpass1234
+
+### 31. 정리용 로그인 - 동명이인 계정 (기대: 200)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = same.name@ondo.com &
+password = password1234
+
+### 32. 정리용 삭제 - 동명이인 계정 (기대: 204 No Content)
+DELETE {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "currentPassword": "password1234"
+}
+
+### 33. 정리용 로그인 - fake admin 계정 (기대: 200)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = fake.admin@ondo.com &
+password = password1234
+
+### 34. 정리용 삭제 - fake admin 계정 (기대: 204 No Content)
+DELETE {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "currentPassword": "password1234"
+}
+
+### 35. 삭제 직후 비로그인 상태 확인 (기대: 200, loggedIn: false, email: null)
+GET {{baseUrl}}/member/status
+
+### 36. 동명이인 계정 재로그인 실패 확인 (기대: 401)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = same.name@ondo.com &
+password = password1234
+
+### 37. fake admin 계정 재로그인 실패 확인 (기대: 401)
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = fake.admin@ondo.com &
+password = password1234
+

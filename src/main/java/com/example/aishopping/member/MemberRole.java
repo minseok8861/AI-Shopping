@@ -4,12 +4,12 @@ import lombok.Getter;
 
 @Getter
 public enum MemberRole {
-    MEMBER("ROLE_MEMBER"),
-    ADMIN("ROLE_ADMIN");
+  USER("ROLE_USER"),
+  ADMIN("ROLE_ADMIN");
 
-    MemberRole(String value) {
-        this.value = value;
-    }
+  MemberRole(String value) {
+    this.value = value;
+  }
 
-    private String value;
+  private final String value;
 }
