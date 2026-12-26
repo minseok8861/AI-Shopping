@@ -1,0 +1,94 @@
+@baseUrl = http://localhost:8080
+@variantId = 1
+
+### 1. 비로그인 장바구니 조회 차단 (기대: 401)
+GET {{baseUrl}}/cart
+
+### 2. 테스트용 계정 가입 + 로그인 (기대: 201 -> 200)
+POST {{baseUrl}}/member/signup
+Content-Type: application/json
+
+{
+  "name": "장바구니테스트",
+  "email": "carttest@ondo.com",
+  "password": "password1234",
+  "password2": "password1234",
+  "birthDate": "1999-05-10",
+  "height": 175,
+  "gender": "MEN",
+  "phone": "010-1234-5678"
+}
+
+###
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email = carttest@ondo.com &
+password = password1234
+
+### 3. 빈 장바구니 조회 (기대: 200, items: [], DB cart 행 미생성)
+GET {{baseUrl}}/cart
+
+### 4. 담기 실패 - 수량 0 이하 (기대: 400)
+POST {{baseUrl}}/cart/items
+Content-Type: application/json
+
+{
+  "variantId": {{variantId}},
+  "quantity": 0
+}
+
+### 5. 담기 실패 - 존재하지 않는 옵션 (기대: 404)
+POST {{baseUrl}}/cart/items
+Content-Type: application/json
+
+{
+  "variantId": 999999,
+  "quantity": 1
+}
+
+### 6. 첫 담기 (기대: 200, quantity: 1, imageKey·currency 포함)
+POST {{baseUrl}}/cart/items
+Content-Type: application/json
+
+{
+  "variantId": {{variantId}},
+  "quantity": 1
+}
+
+### 7. 동일 옵션 중복 담기 - 수량 합산 확인 (기대: 200, quantity: 2, 행 1개 유지)
+POST {{baseUrl}}/cart/items
+Content-Type: application/json
+
+{
+  "variantId": {{variantId}},
+  "quantity": 1
+}
+
+### 8. 재고 초과 담기 차단 (기대: 409)
+POST {{baseUrl}}/cart/items
+Content-Type: application/json
+
+{
+  "variantId": {{variantId}},
+  "quantity": 99999
+}
+
+### 9. 수량 변경 (6번 응답의 cartItemId로 교체, 기대: 200)
+PATCH {{baseUrl}}/cart/items/1
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### 10. 장바구니 전체 비우기 (기대: 204)
+DELETE {{baseUrl}}/cart/items
+
+### 11. 정리 - 테스트 계정 삭제 (cart ON DELETE CASCADE 확인, 기대: 204)
+DELETE {{baseUrl}}/member/me
+Content-Type: application/json
+
+{
+  "currentPassword": "password1234"
+}

@@ -41,7 +41,11 @@ public class SecurityConfig {
     return http.csrf(AbstractHttpConfigurer::disable)
         .cors(Customizer.withDefaults())
         .authorizeHttpRequests(rules ->
-            rules.requestMatchers("/member/me/**").authenticated().anyRequest().permitAll())
+            rules
+                .requestMatchers("/member/me/**", "/cart/**")
+                .authenticated()
+                .anyRequest()
+                .permitAll())
         .exceptionHandling(ex ->
             ex.authenticationEntryPoint((req, res, err) ->
                     respondWithJson(res, HttpServletResponse.SC_UNAUTHORIZED, "로그인이 필요합니다."))
